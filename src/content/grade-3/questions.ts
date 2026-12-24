@@ -1,6 +1,7 @@
 import { builders, rng, type Builders, type Question, type Rng } from "../../utils/questions.ts";
 import { ARTS } from "./questions-arts.ts";
 import { LIFE_QUESTIONS } from "./questions-heyat.ts";
+import { TECH_QUESTIONS } from "./questions-informatika.ts";
 
 /** Four exercises and five test questions for every lesson. Sums get new numbers each time. */
 export type Maker = (b: Builders, r: Rng) => Question[];
@@ -13,6 +14,7 @@ const near = (r: Rng, a: number, step = 1) =>
 const QUESTIONS: Record<string, Set2> = {
   ...ARTS,
   ...LIFE_QUESTIONS,
+  ...TECH_QUESTIONS,
   // ---------- Riyaziyyat ----------
   "riy-3-cedvel": {
     practice: ({ c, n, m }, r) => {
@@ -305,7 +307,7 @@ const QUESTIONS: Record<string, Set2> = {
       c("Əvvəlcə nə etmək lazımdır: corab, yoxsa ayaqqabı geyinmək?", "Corab", ["Ayaqqabı", "Fərqi yoxdur"], "Sıranı dəyişsək, alqoritm düzgün işləməz.", { v: "🧦" }),
     ],
     quiz: ({ c, o, n }) => [
-      o("Diş fırçalamaq alqoritmini düz.", ["məcun qoy", "dişləri fırçala", "ağzını yaxala"], "Hər addım öz yerində olmalıdır.", { v: "🪥" }),
+      o("Diş fırçalamaq alqoritmini düz.", ["məcun qoy", "dişləri fırçala", "ağzını yaxala"], "Hər addım öz yerində olmalıdır.", { v: "🦷" }),
       n("Robot \"4 dəfə təkrar et: 1 dəfə tullan\" əmrini aldı. O, neçə dəfə tullanacaq?", 4, "4 × 1 = 4.", { v: "🤖" }),
       c("Hansı alqoritmə oxşayır?", "Yemək resepti", ["Rəngli karandaş", "Bulud"], "Resept yeməyi addım-addım hazırlamağı öyrədir."),
       n("Kvadrat çəkmək üçün \"irəli get, sağa dön\" neçə dəfə təkrarlanır?", 4, "Kvadratın 4 tərəfi var.", { v: "🟦" }),

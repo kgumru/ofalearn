@@ -1,7 +1,7 @@
-import type { Lesson, LessonCard } from "../../types/content.ts";
+import type { Lesson } from "../../types/content.ts";
+import { card, lessonsOfSubject } from "./make.ts";
 
-const card = (title: string, visual: string, text: string): LessonCard => ({ title, visual, text });
-const lesson = (id: string, title: string, about: string, ...cards: LessonCard[]): Lesson => ({ id: `hey-3-${id}`, title, about, cards });
+const lesson = lessonsOfSubject("hey");
 
 /** Həyat bilgisi lessons by unit of the school book. The explanations are our own; byBook puts them in the order of the book. */
 export const LIFE: Record<string, Lesson[]> = {

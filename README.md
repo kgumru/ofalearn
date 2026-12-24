@@ -6,7 +6,7 @@ Azerbaijani learning platform for primary school children. React, TypeScript, Vi
 
 **Run:** double-click `start.cmd`, or `npm ci` then `npm run dev`, and open http://localhost:3000.
 
-**Status:** Phases 1 to 3 of 5 are live: 59 grade 3 lessons with exercises and tests, three games, stars, levels, badges, Ofi's wardrobe, places and progress. Not yet: other grades, real AI (Ofi's talks are prepared). `/dizayn` shows the design system.
+**Status:** Phases 1 to 3 of 5 are live: 86 grade 3 lessons with exercises and tests, three games, stars, levels, badges, Ofi's wardrobe, places and progress. Not yet: other grades, real AI (Ofi's talks are prepared). `/dizayn` shows the design system.
 
 **For children only.** The site has no parent area, reports or accounts, by the owner's decision. Everything stays in the browser (`localStorage`).
 

@@ -38,7 +38,7 @@ export const informatika: Subject = {
     { title: "Alqoritm", lessons: [
       { id: "inf-3-alqoritm", title: "Alqoritm", about: "Addım-addım düşünürük", cards: [
         { title: "Alqoritm nədir?", text: "Bir işi görmək üçün düzgün sıra ilə yazılmış addımlara alqoritm deyilir. Yemək resepti də alqoritmdir!", visual: "1 → 2 → 3" },
-        { title: "Sıra vacibdir", text: "Diş fırçalamaq: fırçanı islat, məcun qoy, dişlərini fırçala, ağzını yaxala. Addımların yeri dəyişsə, iş alınmaz.", visual: "🪥 → 🦷 → 💧" },
+        { title: "Sıra vacibdir", text: "Diş fırçalamaq: fırçanı islat, məcun qoy, dişlərini fırçala, ağzını yaxala. Addımların yeri dəyişsə, iş alınmaz.", visual: "💧 → 🦷 → 💦" },
         { title: "Təkrar", text: "Eyni addımı bir neçə dəfə etmək lazımdırsa, \"4 dəfə təkrar et\" deyirik. Kvadrat çəkmək üçün: irəli get, sağa dön və bunu 4 dəfə təkrar et.", visual: "4 × (irəli, sağa dön)" },
       ] },
     ] },
