@@ -13,7 +13,8 @@ export const heyat: Subject = {
     ] },
     { title: "Təhlükəsizlik", lessons: [
       { id: "hey-3-komek", title: "Təcili yardım nömrələri", about: "Kimə zəng edək?", cards: [
-        { title: "112: yadda saxla", text: "Təhlükə olanda 112 nömrəsinə zəng et. Bu, Azərbaycanda vahid təcili çağırış nömrəsidir.", visual: "112" },
+        { title: "Üç vacib nömrə", text: "101 yanğınsöndürənlər, 102 polis, 103 təcili tibbi yardımdır. Bu üç nömrəni yadda saxla!", visual: "🚒 101 · 🚓 102 · 🚑 103" },
+        { title: "Hansına zəng edim?", text: "Kimsə ağır xəstələnsə və ya yaralansa, 103-ə zəng et. Yanğın olsa, 101-ə, polis lazım olsa, 102-yə. 112 isə Fövqəladə Hallar Nazirliyinin nömrəsidir. Zarafat üçün zəng etmək olmaz!", visual: "🤒 → 103" },
         { title: "Nə deməliyəm?", text: "Sakit ol. Adını, harada olduğunu və nə baş verdiyini de. Operator icazə verməyincə telefonu qapatma.", visual: "Kim? Harada? Nə olub?" },
         { title: "Yanğın olsa", text: "Heç nə götürmə, dərhal çölə çıx və böyükləri çağır. Tüstü varsa, aşağı əyilərək hərəkət et. Liftə minmə.", visual: "🚪 🏃" },
       ] },

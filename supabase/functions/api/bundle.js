@@ -231,9 +231,14 @@ var SUBJECTS = [
 					about: "Kimə zəng edək?",
 					cards: [
 						{
-							title: "112: yadda saxla",
-							text: "Təhlükə olanda 112 nömrəsinə zəng et. Bu, Azərbaycanda vahid təcili çağırış nömrəsidir.",
-							visual: "112"
+							title: "Üç vacib nömrə",
+							text: "101 yanğınsöndürənlər, 102 polis, 103 təcili tibbi yardımdır. Bu üç nömrəni yadda saxla!",
+							visual: "🚒 101 · 🚓 102 · 🚑 103"
+						},
+						{
+							title: "Hansına zəng edim?",
+							text: "Kimsə ağır xəstələnsə və ya yaralansa, 103-ə zəng et. Yanğın olsa, 101-ə, polis lazım olsa, 102-yə. 112 isə Fövqəladə Hallar Nazirliyinin nömrəsidir. Zarafat üçün zəng etmək olmaz!",
+							visual: "🤒 → 103"
 						},
 						{
 							title: "Nə deməliyəm?",
@@ -877,8 +882,12 @@ var QUESTIONS = {
 		]
 	},
 	"hey-3-komek": {
-		practice: ({ c, n, m, o }) => [
-			n("Vahid təcili çağırış nömrəsini yaz.", 112, "112: təhlükə olanda bu nömrəyə zəng edirik."),
+		practice: ({ c, m, o }) => [
+			m("Nömrəni düzgün xidmətlə birləşdir.", [
+				["101", "Yanğınsöndürən"],
+				["102", "Polis"],
+				["103", "Təcili tibbi yardım"]
+			], "101 yanğınsöndürən, 102 polis, 103 təcili tibbi yardımdır."),
 			m("Operatorun sualına nə cavab verək?", [
 				["Kim?", "Adım Aysel"],
 				["Harada?", "Nizami küçəsi 5"],
@@ -887,15 +896,15 @@ var QUESTIONS = {
 			c("Evdə tüstü varsa, necə hərəkət etməliyik?", "Aşağı əyilərək", ["Dik dayanaraq", "Çarpayının altında gizlənərək"], "Tüstü yuxarı qalxır, aşağıda hava daha təmizdir."),
 			o("Düzgün sıra ilə düz.", [
 				"Çölə çıx",
-				"112-yə zəng et",
+				"101-ə zəng et",
 				"Köməyi gözlə"
 			], "Əvvəlcə özünü təhlükəsiz yerə çatdır.")
 		],
 		quiz: ({ c, n }) => [
-			c("112 nömrəsinə nə vaxt zəng edirik?", "Təhlükə olanda", ["Darıxanda", "Zarafat etmək üçün"], "Boş zənglər köməyə ehtiyacı olan insanlara mane olur."),
+			c("103 nömrəsinə nə vaxt zəng edirik?", "Kimsə ağır xəstələnəndə", ["Darıxanda", "Zarafat etmək üçün"], "103 təcili tibbi yardımdır. Boş zənglər köməyə ehtiyacı olan insanlara mane olur.", { v: "🚑" }),
 			c("Yanğın zamanı nədən istifadə etmək olmaz?", "Liftdən", ["Pilləkəndən", "Çıxış qapısından"], "Lift dayana bilər, ona görə pilləkənlə düşürük."),
 			c("Yanğın olanda oyuncaqlarını yığmalısan?", "Xeyr, dərhal çıxmalıyam", ["Bəli, hamısını", "Yalnız ən sevimlisini"], "Heç bir əşya sənin həyatından qiymətli deyil."),
-			n("Vahid təcili çağırış nömrəsi hansıdır?", 112, "112 nömrəsini yadda saxla."),
+			n("Yanğın olanda hansı nömrəyə zəng edirik?", 101, "101 yanğınsöndürənlərin nömrəsidir.", { v: "🚒" }),
 			c("Telefonu nə vaxt qapatmaq olar?", "Operator icazə verəndə", ["Adımı deyən kimi", "Dərhal"], "Operatorun əlavə sualı ola bilər.", { v: "📞" })
 		]
 	},
