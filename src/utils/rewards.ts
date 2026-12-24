@@ -112,7 +112,7 @@ export const BADGES: { id: string; icon: BadgeIcon; name: string; how: string; t
   { id: "test", icon: "shield", name: "Cəsur", how: "İlk testini keç", test: (s) => completedCount(s) >= 1 },
   { id: "qusursuz", icon: "star", name: "Qüsursuz", how: "Bir testdən üç ulduz al", test: (s) => [...s.best.values()].includes(3) },
   { id: "caliskan", icon: "heart", name: "Çalışqan", how: "5 dərsin tapşırıqlarını bitir", test: (s) => s.practiced.size >= 5 },
-  { id: "kesf", icon: "map", name: "Kəşfiyyatçı", how: "Yeddi fənnin hamısından dərs oxu", test: (s) => SUBJECTS.every((x) => !lessonsOf(x).length || lessonsOf(x).some((l) => s.read.has(l.id))) },
+  { id: "kesf", icon: "map", name: "Kəşfiyyatçı", how: "Doqquz fənnin hamısından dərs oxu", test: (s) => SUBJECTS.every((x) => !lessonsOf(x).length || lessonsOf(x).some((l) => s.read.has(l.id))) },
   { id: "oyuncu", icon: "game", name: "Oyun ustası", how: "10 oyun oyna", test: (s) => s.games >= 10 },
   { id: "dost", icon: "chat", name: "Ofinin dostu", how: "Ofi ilə 3 fərqli söhbət et", test: (s) => s.talks.size >= 3 },
   { id: "gunler", icon: "smile", name: "Vərdiş ustası", how: "5 fərqli gündə öyrən", test: (s) => s.days >= 5 },

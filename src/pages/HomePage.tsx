@@ -33,9 +33,9 @@ export function HomePage() {
       </section>
 
       <section>
-        <h2 className="page-title mb-2">Yeddi fənn, bir macəra</h2>
+        <h2 className="page-title mb-2">Doqquz fənn, bir macəra</h2>
         <p className="mb-6 text-lg text-soft">3-cü sinif üçün {lessonCount()} dərs: izah, tapşırıqlar və test.</p>
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
           {SUBJECTS.map((s) => (
             <Link key={s.id} to={`/sinif/${s.id}`} className="grid content-start justify-items-center gap-2 rounded-card bg-white p-5 text-center no-underline shadow-soft transition hover:-translate-y-1">
               <SubjectIcon id={s.id} size={76} /><span className="font-display text-lg font-medium leading-tight">{s.name}</span><span className="text-sm text-soft">{s.about}</span>

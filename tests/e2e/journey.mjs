@@ -120,13 +120,18 @@ export async function journey(page, BASE, check) {
   await check("/macera-2");
   await page.goto(BASE + "/ev", { waitUntil: "networkidle" });
   assert.equal(await page.getByText("Hazırdır!").count(), 3);
-  await page.getByText("1 / 22 dərs tamamlanıb").waitFor();
+  await page.getByText("1 / 34 dərs tamamlanıb").waitFor();
   await page.getByRole("heading", { name: "Səviyyə 2" }).waitFor();
   assert.match(await page.locator("main section img").first().getAttribute("src"), /signpost/);
   await check("/ev-2");
   await page.goto(BASE + "/neticeler", { waitUntil: "networkidle" });
   await page.getByText("Riyaziyyat · Test, nəticə 5 / 5").waitFor();
   await check("/neticeler-2");
+
+  // Təbiət is now inside Həyat bilgisi; old addresses still lead there.
+  await page.goto(BASE + "/sinif/tebiet/teb-3-bitki");
+  await page.getByRole("heading", { name: "Həyat bilgisi" }).waitFor();
+  await page.getByRole("heading", { name: "Materiallar və xassələri" }).waitFor();
 
   // The site is for children only: no parent area, sign-in or links to them.
   for (const p of ["/", "/ev", "/neticeler", "/profil"]) {

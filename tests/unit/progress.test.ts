@@ -89,8 +89,8 @@ test("progress, recommendations and weak topics", () => {
   assert.deepEqual([p.steps, p.total, p.completed, p.lessons], [3, 9, 1, 3]);
   assert.deepEqual(needPractice(s).map((w) => w.lesson.id), ["riy-3-bolme"]);
   assert.deepEqual(needPractice(summarize([quiz("riy-3-bolme", 2), quiz("riy-3-bolme", 4)])), []);
-  const next = recommended(s, 7);
-  assert.equal(next.length, 7);
+  const next = recommended(s, SUBJECTS.length);
+  assert.equal(next.length, SUBJECTS.length);
   assert.equal(next.at(-1)!.lesson.id, "riy-3-bolme");
   assert.deepEqual(recommended(summarize(LESSONS.map((l) => quiz(l.id, 5))), 3), []);
 });

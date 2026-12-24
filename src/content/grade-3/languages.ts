@@ -24,17 +24,19 @@ export const azdili: Subject = {
 export const ingilis: Subject = {
   id: "ingilis", name: "İngilis dili", about: "İlk cümlələr və yeni sözlər",
   topics: [
-    { title: "Cümlə qururuq", lessons: [
+    { title: "Unit 4", lessons: [
       { id: "ing-3-tobe", title: "am, is, are", about: "Kiməm? Kimdir?", cards: [
         { title: "Üç dost", text: "I sözü ilə \"am\" işlənir. He, she, it sözləri ilə \"is\" işlənir. You, we, they sözləri ilə \"are\" işlənir.", visual: "I am · she is · we are", say: "I am. She is. We are." },
         { title: "İnkar", text: "İnkar üçün \"not\" əlavə edirik: \"I am not tired.\" Mən yorğun deyiləm.", visual: "I am not tired.", say: "I am not tired." },
       ] },
+    ] },
+    { title: "Unit 7", lessons: [
       { id: "ing-3-yer", title: "in, on, under", about: "Pişik haradadır?", cards: [
         { title: "Harada?", text: "In: içində. On: üstündə. Under: altında.", visual: "in · on · under", say: "in, on, under" },
         { title: "Nümunə", text: "\"The cat is under the table.\" Pişik stolun altındadır.", visual: "🐱", say: "The cat is under the table." },
       ] },
     ] },
-    { title: "Yeni sözlər", lessons: [
+    { title: "Unit 3", lessons: [
       { id: "ing-3-geyim", title: "Bədən və geyim", about: "Head, shoulders, knees and toes", cards: [
         { title: "Bədən üzvləri", text: "Baş: head. Əl: hand. Ayaq: foot. Göz: eye. Burun: nose.", visual: "👁️ 👃 ✋ 🦶", say: "head, hand, foot, eye, nose" },
         { title: "Geyimlər", text: "Papaq: hat. Köynək: shirt. Ayaqqabı: shoes. Gödəkçə: jacket.", visual: "🎩 👕 👟 🧥", say: "hat, shirt, shoes, jacket" },

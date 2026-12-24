@@ -1,6 +1,6 @@
 import { MotionConfig } from "framer-motion";
 import { useEffect } from "react";
-import { BrowserRouter, Route, Routes, useLocation } from "react-router";
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router";
 import { findLesson, findSubject } from "@/content/grade-3";
 import { PublicLayout } from "@/layouts/PublicLayout";
 import { StudentLayout } from "@/layouts/StudentLayout";
@@ -49,6 +49,8 @@ export function App() {
             <Route path="ev" element={<DashboardPage />} />
             <Route path="profil" element={<ProfilePage />} />
             <Route path="sinif" element={<ClassroomPage />} />
+            {/* Təbiət became part of Həyat bilgisi */}
+            <Route path="sinif/tebiet/*" element={<Navigate to="/sinif/heyat" replace />} />
             <Route path="sinif/:subject" element={<SubjectPage />} />
             <Route path="sinif/:subject/:lesson" element={<LessonPage />} />
             <Route path="sinif/:subject/:lesson/tapsiriq" element={<QuestionsPage key="practice" mode="practice" />} />

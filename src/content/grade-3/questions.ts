@@ -1,14 +1,16 @@
 import { builders, rng, type Builders, type Question, type Rng } from "../../utils/questions.ts";
+import { ARTS } from "./questions-arts.ts";
 
 /** Four exercises and five test questions for every lesson. Sums get new numbers each time. */
-type Maker = (b: Builders, r: Rng) => Question[];
-type Set2 = { practice: Maker; quiz: Maker };
+export type Maker = (b: Builders, r: Rng) => Question[];
+export type Set2 = { practice: Maker; quiz: Maker };
 
 /** Three plausible wrong numbers around the answer */
 const near = (r: Rng, a: number, step = 1) =>
   r.shuffle([a - 2 * step, a - step, a + step, a + 2 * step, a + 3 * step].filter((x) => x >= 0 && x !== a)).slice(0, 3);
 
 const QUESTIONS: Record<string, Set2> = {
+  ...ARTS,
   // ---------- Riyaziyyat ----------
   "riy-3-cedvel": {
     practice: ({ c, n, m }, r) => {
@@ -216,7 +218,6 @@ const QUESTIONS: Record<string, Set2> = {
     ],
   },
 
-  // ---------- Təbiət ----------
   "teb-3-bitki": {
     practice: ({ c, m, o }) => [
       m("Bitkinin hissəsini işi ilə birləşdir.", [["kök", "su alır"], ["gövdə", "suyu yuxarı aparır"], ["yarpaq", "qida hazırlayır"]], "Hər hissənin öz işi var."),

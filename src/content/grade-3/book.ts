@@ -1,0 +1,65 @@
+import type { Subject, SubjectId, Topic } from "../../types/content.ts";
+
+/** Units and topics exactly as in the contents pages (Mündəricat) of the grade 3 school books */
+const BOOKS: Partial<Record<SubjectId, [unit: string, topics: string[]][]>> = {
+  heyat: [
+    ["Mən və cəmiyyət", ["Hüquqlarımız", "Müsbət keyfiyyətlərimiz", "Eşitmək və dinləmək", "Biz və dostlarımız", "Birlikdə yaşamaq", "Milli birlik"]],
+    ["İnsan və sağlamlıq", ["Canlılar və fosillər", "Bədən üzvləri", "Skelet və əzələlər", "Sağlamlıq və qidalanma", "Qida məhsulları", "Xəstəlik və sağlamlıq"]],
+    ["Yer və Ay", ["Yer kürəsi və Ay", "Yerin fırlanması", "İşıq və kölgə", "Kölgənin yerini dəyişməsi"]],
+    ["Materiallar və xassələri", ["Materialların xassələri", "Materialların istifadəsi", "İstilik və temperatur", "İstiliyi yaxşı və pis keçirən materiallar"]],
+    ["Bayramlar və qənaət", ["Bayramlar", "28 May", "Ehtiyaclarımız və istəklərimiz"]],
+    ["Təhlükəsizlik və qaydalar", ["Təbii fəlakətlər", "Diqqətli və ehtiyatlı olaq", "Təhlükəsizlik nişanları", "Danışan nişanlar"]],
+  ],
+  informatika: [
+    ["İnformasiya", ["İnsan və informasiya", "Təbiətdə informasiya", "İnformasiya prosesləri", "İnformasiyanın ötürülməsi", "İnformasiyanın kodlaşdırılması", "Rebus", "İnformasiyanın emalı"]],
+    ["Alqoritm", ["Obyektlər qrupu", "Obyektin fərqləndirici əlamətləri", "“Hamısı”, “heç biri”, “bəzisi”", "Qanunauyğunluq", "Alqoritm", "Xətti alqoritm", "Budaqlanma", "Məqsədəuyğun yolun seçilməsi", "Təkrarlanan hərəkətlər"]],
+    ["Kompüter", ["Kompüter və informasiya", "İş masası", "Qovluq", "Paint proqramı", "Palitra", "Şəklin fraqmenti ilə iş", "Şəkillərin kompüterdə saxlanması", "WordPad proqramı", "Mətnlərlə iş", "Mətnə şəklin əlavə edilməsi", "Mətndə sözlərin əvəz olunması", "Kompüterdə hesablamaların aparılması"]],
+  ],
+  ingilis: [
+    ["Unit 1", ["Days of the Week", "The Alphabet"]],
+    ["Unit 2", ["Class Instructions 1", "Class Instructions 2"]],
+    ["Unit 3", ["Parts of the Body", "Parts of the Face"]],
+    ["Unit 4", ["Professions 1", "Professions 2"]],
+    ["Unit 5", ["Animals", "Adjectives"]],
+    ["Unit 6", ["School Subjects", "School Activities"]],
+    ["Unit 7", ["Places in Town", "Places at Camp"]],
+    ["Unit 8", ["Weather Adjectives", "Seasons and Times of Day"]],
+  ],
+  musiqi: [
+    ["Bayram musiqisi", ["Musiqi Günü", "Sülhün carçıları", "Əziz müəllim", "Müstəqil Azərbaycan"]],
+    ["Mahnıların ritmik müşayiəti", ["“El bilir ki, sən mənimsən”", "“Azərbaycan bayrağı”", "Vətən sağ olsun!"]],
+    ["Musiqi forması", ["Sadə musiqi formaları", "“Musiqili dairə”", "Variasiya"]],
+    ["Musiqi təəssüratları", ["Musiqidə müxtəlif obrazlar", "Bayram ovqatı", "“Gözəl Vətən”", "“El igidləri ilə tanınar”"]],
+    ["Musiqi alətləri", ["Zərb alətləri", "Nəfəs alətləri", "Simli alətlər", "Simli-dartımlı alətlər", "Musiqi ansamblı"]],
+    ["Kino musiqisi", ["“Əzablı yollar” filmi", "“Qərib cinlər diyarında” filmi", "“Sehrli xalat” filmi", "“Bir qalanın sirri” filmi"]],
+    ["Konsert zalında", ["Sevimli Vətən", "Afişa", "Konsertə hazırlıq", "Bayram konserti"]],
+  ],
+  incesenet: [
+    ["Təbiətin emalatxanasında", ["Təbiətin rəng palitrası", "Ağ və qara rənglər", "İsti və soyuq kolorit", "Təbiətdə kontrast rənglər", "Təbiətdə rəngin əhvali-ruhiyyəsi"]],
+    ["İnsan təbiətdən öyrənir", ["İnsanın yaratdığı bəzək əşyaları", "Xalçaları bəzəyən naxışlar", "Dekorativ-tətbiqi sənət", "Evimizdəki qab-qacaq"]],
+    ["Sənətkarın emalatxanasında", ["Formanın müxtəlifliyi", "Yaxın və uzaq", "Təsviri sənətdə kompozisiya", "Rəngkarlıq", "Qrafika", "Rəssam əsərlərində qara rəngin əhəmiyyəti", "Siluet", "Rəssam-illüstrator", "Portret", "Məişət mövzuları", "Mis qablarla natürmort"]],
+    ["Paytaxtımızın incəsənəti", ["Memarlıq inciləri", "Rəssam və teatr", "Küçələrimizin bəzəyi: fənərlər", "Küçədəki heykəllər", "Park, bağ, bulvar", "Muzeylər"]],
+  ],
+  texnologiya: [
+    ["Texnoloji vasitələr", ["Texnologiya bizim əhatəmizdə. Əmək alətləri", "Kəsici və deşici alətlərlə iş", "Detalları nişanlama qaydaları. Pərgar vasitəsilə nişanlama"]],
+    ["Məişət mədəniyyəti", ["Özünəxidmət. Sanitariya-gigiyena qaydaları", "Bitkilər və onların insan sağlamlığında rolu", "Səhər süfrəsi. Nahar süfrəsi", "Şam süfrəsi. Yemək masası arxasında davranış qaydaları"]],
+    ["Plastilindən yapma işləri", ["Plastilindən səkkizayaqlı ilbiz", "Plastilindən tank", "Plastilindən zebr"]],
+    ["Aplikasiya işləri", ["Kağız zolaqlardan çiçək aplikasiyası", "Heyvan siluetləri. Panda", "Simmetrik naxışkəsmə", "Qar dənəciyi aplikasiyasının hazırlanması", "Həndəsi fiqurlardan aplikasiya. Məzəli köpək"]],
+    ["Mozaika işləri", ["Rəngli kağızlardan Azərbaycan bayrağı mozaikası", "Plastilindən xarıbülbül mozaikası", "Muncuqdan tovuzquşu mozaikası", "Pambıqlı çöplərdən quzu mozaikası"]],
+    ["Kağızqatlama", ["Kağız fırlanğıc", "Kağız modullardan ürəkşəkilli çərçivə", "Kağızı qatlayırıq və kəsirik. Mamont fiquru"]],
+    ["İpliklə iş", ["“Kənar” və “ilgək” tikişləri", "İplikdən “Şən aslan” oyuncağı", "Hərəkətli detalları olan oyuncaqlar. Şən ayı balası"]],
+    ["Texnoloji maşınlar və nəqliyyat vasitələri", ["Texnoloji maşınlar. Yerüstü və yeraltı nəqliyyat vasitələri", "Nəqledici maşınlar. Hava nəqliyyatı. Su nəqliyyatı", "Məişət avadanlığı. Elektron maşınlar"]],
+  ],
+};
+
+/** Puts a subject's topics in the order of the book and lists the book topics that have no lesson of that name yet */
+export function byBook(subject: Subject): Subject {
+  const book = BOOKS[subject.id];
+  if (!book) return subject;
+  const own = (title: string) => subject.topics.find((t) => t.title === title)?.lessons ?? [];
+  const units: Topic[] = book.map(([title, names]) => {
+    const lessons = own(title);
+    return { title, lessons, soon: names.filter((n) => !lessons.some((l) => l.title === n)) };
+  });
+  return { ...subject, topics: [...units, ...subject.topics.filter((t) => !book.some(([title]) => title === t.title))] };
+}

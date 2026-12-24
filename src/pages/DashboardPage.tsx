@@ -73,7 +73,7 @@ export function DashboardPage() {
 
       <section>
         <h2 className="section-title mb-3">Fənlərim</h2>
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
           {SUBJECTS.map((s) => {
             const p = subjectProgress(s, summary);
             return (

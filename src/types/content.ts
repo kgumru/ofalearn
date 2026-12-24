@@ -1,4 +1,4 @@
-export type SubjectId = "riyaziyyat" | "azdili" | "ingilis" | "heyat" | "tebiet" | "informatika" | "mentiq";
+export type SubjectId = "riyaziyyat" | "azdili" | "ingilis" | "heyat" | "informatika" | "mentiq" | "musiqi" | "incesenet" | "texnologiya";
 
 export type LessonCard = {
   title: string;
@@ -9,5 +9,6 @@ export type LessonCard = {
   say?: string;
 };
 export type Lesson = { id: string; title: string; about: string; cards: LessonCard[] };
-export type Topic = { title: string; lessons: Lesson[] };
+/** soon: topics of the school book that have no lesson yet */
+export type Topic = { title: string; lessons: Lesson[]; soon?: string[] };
 export type Subject = { id: SubjectId; name: string; about: string; topics: Topic[] };
