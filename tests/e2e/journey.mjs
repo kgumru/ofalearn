@@ -1,0 +1,139 @@
+// Uses the app like a child would. Called by foundation.mjs for each screen size.
+import assert from "node:assert/strict";
+
+/** Works out a sum shown on the screen */
+const sumOf = (s) => {
+  const m = s.match(/(\d+)\s*([+−×:])\s*(\d+)/);
+  if (!m) return null;
+  const [a, b] = [+m[1], +m[3]];
+  return m[2] === "+" ? a + b : m[2] === "−" ? a - b : m[2] === "×" ? a * b : a / b;
+};
+
+export function childOn(page) {
+  const button = (text) => page.getByRole("button", { name: text, exact: true });
+  const type = async (n) => { for (const d of String(n)) await button(d).click(); await button("Yoxla").click(); };
+  /** Answers the multiplication question on the screen correctly */
+  const solve = async () => {
+    const q = await page.locator("main h2").first().innerText();
+    if (q.startsWith("Misalları")) {
+      for (const l of await page.locator("main button[aria-pressed]").all()) { const v = sumOf(await l.innerText()); await l.click(); await button(String(v)).click(); }
+      return;
+    }
+    if (q.includes("hissələrə")) { await button("8 × 5 və 8 × 2").click(); return; }
+    const box = q.match(/▢ × (\d+) = (\d+)/), story = q.match(/^(\d+) .* (\d+) /);
+    const a = box ? +box[2] / +box[1] : sumOf(q) ?? +story[1] * +story[2];
+    if (await page.getByLabel("Cavabını yaz").count()) await type(a); else await button(String(a)).click();
+  };
+  return { button, type, solve };
+}
+
+export async function journey(page, BASE, check) {
+  const { button, type, solve } = childOn(page);
+  const menu = (href) => page.locator(`nav[aria-label="Əsas menyu"]:visible a[href="${href}"]`).click();
+
+  // First visit: a name is required, then the dashboard greets the child.
+  await menu("/ev");
+  await button("Başlayaq!").click();
+  await page.getByText("Əvvəlcə adını yaz.").waitFor();
+  await page.getByLabel("Adın", { exact: true }).fill("Şəhrizad Əliağaqızı");
+  await page.getByRole("radio", { name: "Raket" }).check({ force: true });
+  await button("Başlayaq!").click();
+  await page.getByRole("heading", { name: "Salam, Şəhrizad Əliağaqızı!" }).waitFor();
+
+  // Read a lesson to the end.
+  await menu("/sinif");
+  await page.locator('main a[href="/sinif/riyaziyyat"]').click();
+  await page.locator('main a[href$="riy-3-cedvel"]').click();
+  await button("Növbəti").click(); await button("Növbəti").click(); await button("Geri").click(); await button("Növbəti").click();
+  await button("Oxudum!").click();
+  await page.getByRole("heading", { name: "Dərsi oxudun!" }).waitFor();
+  await page.getByText("+1 ulduz").waitFor();
+
+  // Exercises, then the test.
+  await page.getByRole("link", { name: "Tapşırıqlara keç" }).click();
+  await page.getByText("1 / 4").waitFor();
+  await type(1); await button("Bir də cəhd et").click(); // wrong: another go
+  await type(1); await page.getByText("Düzgün cavab:").waitFor(); await button("Davam et").click(); // wrong again: the solution
+  for (let i = 2; i <= 4; i++) {
+    await page.getByText(`${i} / 4`).waitFor(); await solve();
+    if (i === 3) await check("/tapsiriq");
+    await button(i < 4 ? "Davam et" : "Nəticəyə bax").click();
+  }
+  await page.getByRole("heading", { name: "Tapşırıqları bitirdin!" }).waitFor();
+  await page.getByRole("link", { name: "Testə başla" }).click();
+  for (let i = 1; i <= 5; i++) {
+    await page.getByText(`${i} / 5`).waitFor(); await solve();
+    if (i === 1) await check("/test");
+    await button(i < 5 ? "Davam et" : "Nəticəyə bax").click();
+  }
+  await page.getByRole("heading", { name: "5 sualdan 5 düzgün cavab" }).waitFor();
+  await page.getByText("+15 ulduz").waitFor();
+  await check("/test-netice");
+
+  // Matching and word order in another subject.
+  await page.goto(BASE + "/sinif/ingilis/ing-3-yer/tapsiriq");
+  for (const [l, r] of [["in", "içində"], ["on", "üstündə"], ["under", "altında"]]) { await button(l).click(); await button(r).click(); }
+  await button("Davam et").click(); await button("in").click(); await button("Davam et").click(); await button("on").click(); await button("Davam et").click();
+  for (const w of ["The", "ball", "is", "under", "the", "chair"]) await page.getByRole("group", { name: "Sözlər" }).getByRole("button", { name: w, exact: true }).click();
+  await check("/sira"); await button("Yoxla").click(); await button("Nəticəyə bax").click();
+  await page.getByRole("heading", { name: "Tapşırıqları bitirdin!" }).waitFor();
+
+  // Talk with Ofi: a hint, a wrong answer that gets explained, then right answers to the end.
+  await menu("/ofi");
+  await page.getByRole("button", { name: /6 × 7/ }).click();
+  await button("İpucu ver").click(); await page.getByText("Beş-beş say").waitFor();
+  assert.ok(await button("İpucu ver").isDisabled());
+  await button("11").click(); await page.getByText("toplamısan").waitFor();
+  assert.equal(await button("11").count(), 0);
+  await button("30").click(); await button("30 ilə 12-ni toplayaq").click();
+  await button("48").click(); await page.getByText("dərsini oxu").waitFor();
+  await page.getByText("+7 ulduz").waitFor(); // 2 for the talk, 5 for all missions
+  await check("/sohbet");
+
+  // Games, each played to the end.
+  const openGame = async (id) => { await menu("/oyunlar"); await page.locator(`main a[href="/oyunlar/${id}"]`).click(); await button("Başla").click(); };
+  await openGame("riyaziyyat");
+  for (let i = 0; i < 20; i++) {
+    await page.getByText(`Xal: ${i} / 20`).waitFor();
+    if (i === 8) await check("/oyun-riyaziyyat");
+    await button(String(sumOf(await page.locator("[data-sum]").innerText()))).click();
+    if (i < 19) await page.waitForFunction(() => !document.querySelector("main button.ring-4"));
+  }
+  await page.getByText("Nəticən: 20 / 20").waitFor(); await page.getByText("+4 ulduz").waitFor();
+  await openGame("yaddas");
+  for (let p = 0; p < 6; p++) { for (const c of [0, 1]) await page.locator(`[data-pair="${p}"]`).nth(c).click(); if (p === 2) await check("/oyun-yaddas"); }
+  await page.getByText("Nəticən: 20 / 20").waitFor();
+  await openGame("soz");
+  for (let i = 1; i <= 5; i++) {
+    await page.getByText(`Söz ${i} / 5`).waitFor();
+    if (i === 3) await check("/oyun-soz");
+    const word = await page.locator("[data-hint]").getAttribute("data-hint");
+    for (const l of word) await page.getByRole("group", { name: "Hərflər" }).locator("button:not([disabled])").filter({ hasText: new RegExp(`^${l}$`) }).first().click();
+  }
+  await page.getByText("Nəticən: 20 / 20").waitFor();
+
+  // Spend stars on a hat and choose a new place; everything survives a reload.
+  await menu("/macera");
+  await button("Bayram papağı: 10 ulduza al").click();
+  await button("Antena: geyindir").waitFor();
+  await button("Bilik yolu: seç").click();
+  await check("/macera-2");
+  await page.goto(BASE + "/ev", { waitUntil: "networkidle" });
+  assert.equal(await page.getByText("Hazırdır!").count(), 3);
+  await page.getByText("1 / 22 dərs tamamlanıb").waitFor();
+  await page.getByRole("heading", { name: "Səviyyə 2" }).waitFor();
+  assert.match(await page.locator("main section img").first().getAttribute("src"), /signpost/);
+  await check("/ev-2");
+  await page.goto(BASE + "/neticeler", { waitUntil: "networkidle" });
+  await page.getByText("Riyaziyyat · Test, nəticə 5 / 5").waitFor();
+  await check("/neticeler-2");
+
+  // The site is for children only: no parent area, sign-in or links to them.
+  for (const p of ["/", "/ev", "/neticeler", "/profil"]) {
+    await page.goto(BASE + p, { waitUntil: "networkidle" });
+    assert.equal(await page.locator('a[href*="valideyn"], a[href*="giris"], a[href*="admin"]').count(), 0);
+    assert.doesNotMatch(await page.locator("body").innerText(), /valideyn/i);
+  }
+  await page.goto(BASE + "/valideyn");
+  await page.getByRole("heading", { name: "Bu səhifəni tapa bilmədim" }).waitFor();
+}

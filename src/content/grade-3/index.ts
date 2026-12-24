@@ -1,0 +1,25 @@
+import type { Lesson, Subject } from "../../types/content.ts";
+import { azdili, ingilis } from "./languages.ts";
+import { informatika, mentiq, riyaziyyat } from "./numbers.ts";
+import { heyat, tebiet } from "./world.ts";
+
+/** To add a subject: extend SubjectId, write its topics and add it here. */
+export const SUBJECTS: Subject[] = [azdili, riyaziyyat, ingilis, heyat, tebiet, informatika, mentiq];
+
+// Lessons an admin has hidden. They disappear from lists; results already earned on them stay.
+let hidden: ReadonlySet<string> = new Set();
+const watchers = new Set<() => void>();
+export const hiddenLessons = () => hidden;
+export const watchHidden = (w: () => void) => { watchers.add(w); return () => { watchers.delete(w); }; };
+export const setHiddenLessons = (ids: string[]) => { hidden = new Set(ids); watchers.forEach((w) => w()); };
+
+export const openLessons = (lessons: Lesson[]) => lessons.filter((l) => !hidden.has(l.id));
+/** Lessons of a subject that children can open */
+export const lessonsOf = (s: Subject) => openLessons(s.topics.flatMap((t) => t.lessons));
+export const lessonCount = () => SUBJECTS.reduce((n, s) => n + lessonsOf(s).length, 0);
+
+const byId = new Map(SUBJECTS.flatMap((subject) => lessonsOf(subject).map((lesson) => [lesson.id, { subject, lesson }] as const)));
+/** Also finds hidden lessons, so that old results keep their names */
+export const findLesson = (id: string) => byId.get(id);
+export const findOpenLesson = (id: string) => hidden.has(id) ? undefined : byId.get(id);
+export const findSubject = (id: string | undefined) => SUBJECTS.find((s) => s.id === id);

@@ -1,0 +1,5 @@
+project_id = "ofa-learn"
+
+# The function checks who is calling by itself (src/server/api.ts, userOf) and answers 401 otherwise.
+[functions.api]
+verify_jwt = false

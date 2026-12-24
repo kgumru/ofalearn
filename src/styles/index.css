@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+/* Seven Azerbaijani letters (ə Ə ğ Ğ ş Ş İ) missing from Fredoka and Comic Neue, built from the fonts' own shapes. */
+@font-face { font-family: "Ofa Az Display"; font-weight: 500; font-display: swap; src: url("../assets/fonts/ofa-az-display-500.otf"); unicode-range: U+011E-011F, U+0130, U+015E-015F, U+018F, U+0259; }
+@font-face { font-family: "Ofa Az Display"; font-weight: 600; font-display: swap; src: url("../assets/fonts/ofa-az-display-600.otf"); unicode-range: U+011E-011F, U+0130, U+015E-015F, U+018F, U+0259; }
+@font-face { font-family: "Ofa Az Note"; font-weight: 400; font-display: swap; src: url("../assets/fonts/ofa-az-note-400.otf"); unicode-range: U+011E-011F, U+0130, U+015E-015F, U+018F, U+0259; }
+@font-face { font-family: "Ofa Az Note"; font-weight: 700; font-display: swap; src: url("../assets/fonts/ofa-az-note-700.otf"); unicode-range: U+011E-011F, U+0130, U+015E-015F, U+018F, U+0259; }
+
+/* Design tokens. Every colour, font, radius and shadow in the app comes from here. */
+@theme {
+  /* Brand sheet */
+  --color-royal: #5b21b6;
+  --color-sky: #3b82f6;
+  --color-sunny: #fbbf24;
+  --color-bubble: #ec4899;
+  --color-fresh: #10b981;
+  --color-cream: #fff9f2;
+
+  /* Derived: text, panels, lines, and deep shades that stay readable on light grounds */
+  --color-ink: #2b0f6b;
+  --color-soft: #62548a;
+  --color-panel: #f6effe;
+  --color-line: #e6d9f8;
+  --color-royal-deep: #43148f;
+  --color-violet: #7c3aed;
+  --color-sky-deep: #1d5fd0;
+  --color-sunny-deep: #d9930a;
+  --color-fresh-deep: #04694a;
+  --color-bubble-deep: #b01f68;
+
+  --font-display: "Fredoka", "Ofa Az Display", "Nunito", sans-serif;
+  --font-body: "Nunito", "Segoe UI", sans-serif;
+  --font-note: "Comic Neue", "Ofa Az Note", "Nunito", cursive;
+
+  --radius-card: 1.75rem;
+  --radius-button: 1.25rem;
+
+  --shadow-soft: 0 2px 0 #e9defa, 0 14px 30px -18px rgb(91 33 182 / 0.45);
+  --shadow-press: 0 4px 0 var(--color-royal-deep);
+}
+
+@layer base {
+  html { color-scheme: light; -webkit-text-size-adjust: 100%; }
+  body { background: var(--color-cream); color: var(--color-ink); font-family: var(--font-body); font-size: 1.0625rem; line-height: 1.55; }
+  h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.15; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-sky); outline-offset: 3px; border-radius: 0.6rem; }
+}
+
+@layer components {
+  .page-title { font-size: clamp(1.8rem, 1.4rem + 1.7vw, 2.6rem); }
+  .section-title { font-size: 1.5rem; }
+  .note { font-family: var(--font-note); font-weight: 700; }
+}
+
+/* Ofi's idle motion */
+.ofi-body { animation: ofi-bob 3.6s ease-in-out infinite; }
+.ofi-eyes { transform-origin: 105px 92px; animation: ofi-blink 4.8s infinite; }
+.ofi-arm { transform-origin: 58px 176px; animation: ofi-wave 3.6s ease-in-out infinite; }
+@keyframes ofi-bob { 50% { transform: translateY(-5px); } }
+@keyframes ofi-blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.15); } }
+@keyframes ofi-wave { 0%, 60%, 100% { transform: rotate(0); } 70%, 90% { transform: rotate(9deg); } 80% { transform: rotate(-6deg); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
