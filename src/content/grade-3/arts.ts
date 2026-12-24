@@ -18,21 +18,6 @@ export const musiqi: Subject = {
         { title: "Temp və dinamika", text: "Temp musiqinin sürətidir: tez və ya asta. Dinamika isə səsin gücüdür. Güclü səsə forte, zəif səsə piano deyilir.", visual: "f = güclü · p = zəif" },
       ] },
     ] },
-    { title: "Musiqi forması", lessons: [
-      { id: "mus-3-forma", title: "Musiqi formaları", about: "Mahnı necə qurulur?", cards: [
-        { title: "Hissələr", text: "Musiqi əsəri bir, iki və ya üç hissədən ibarət ola bilər. Hissələri hərflərlə işarə edirik. Eyni hərf eyni musiqi deməkdir.", visual: "A · A-B · A-B-A" },
-        { title: "Rondo", text: "Rondo dairəyə bənzəyir: əsas hissə hər dəfə geri qayıdır. Ona refren deyilir. Refrenlərin arasındakı fərqli hissələr isə epizoddur.", visual: "A-B-A-C-A" },
-        { title: "Variasiya", text: "Variasiyada eyni melodiya dəfələrlə təkrarlanır, amma hər dəfə bir az dəyişir. Elə bil eyni dost hər gün başqa paltar geyinir!", visual: "A → A₁ → A₂ → A₃" },
-      ] },
-    ] },
-    { title: "Musiqi alətləri", lessons: [
-      { id: "mus-3-alet", title: "Musiqi alətləri", about: "Zərb, nəfəs və simli alətlər", cards: [
-        { title: "Zərb və nəfəs", text: "Zərb alətlərini vuraraq və ya silkələyərək çalırıq: nağara, dəf, zəng. Nəfəs alətlərini üfürərək çalırıq: tütək, ney, fleyta.", visual: "🥁 · 🎺" },
-        { title: "Simli alətlər", text: "Kamança və skripka kamanla, tar və gitara isə mizrabla çalınır. Mizrab simlərə toxunmaq üçün kiçik lövhəcikdir.", visual: "🎻 kaman · 🎸 mizrab" },
-        { title: "Çəng və qanun", text: "Çəng və qanun qədim milli alətlərimizdir. Onların simlərinə toxunaraq və ya simləri dartaraq çalırlar. Avropada çəngə bənzəyən alət arfadır.", visual: "çəng ↔ arfa" },
-        { title: "Ansambl", text: "Birlikdə çıxış edən musiqiçilər dəstəsinə ansambl deyilir. Ansamblda hamı bir-birini dinləməlidir.", visual: "👩‍🎤 🎻 🥁" },
-      ] },
-    ] },
   ],
 };
 

@@ -9,6 +9,10 @@ export type LessonCard = {
   big?: boolean;
   /** English text the browser can read aloud */
   say?: string;
+  /** Short tune the child can play, see utils/tune.ts */
+  tune?: string;
+  /** Shows a metallophone to play on */
+  bars?: boolean;
 };
 export type Lesson = { id: string; title: string; about: string; cards: LessonCard[] };
 /** soon: topics of the school book that have no lesson yet */

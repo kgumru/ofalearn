@@ -8,6 +8,8 @@ type Base = {
   big?: boolean;
   /** English text the browser can read aloud */
   say?: string;
+  /** Short tune to listen to, see utils/tune.ts. Only in exercises: a test must also work without sound */
+  tune?: string;
 };
 export type ChoiceQ = Base & { t: "choice"; o: string[]; a: number };
 export type NumberQ = Base & { t: "number"; a: number };
@@ -48,7 +50,7 @@ export function scramble(r: Rng, w: string[]) {
   return s.join("|") === w.join("|") ? [...w.slice(1), w[0]] : s;
 }
 
-type Extra = Pick<Base, "v" | "big" | "say">;
+type Extra = Pick<Base, "v" | "big" | "say" | "tune">;
 export const builders = (r: Rng) => ({
   c: (q: string, right: string | number, wrong: (string | number)[], e: string, x: Extra = {}): ChoiceQ => {
     const o = r.shuffle([right, ...wrong].map(String));

@@ -2,6 +2,7 @@ import { builders, rng, type Builders, type Question, type Rng } from "../../uti
 import { ARTS } from "./questions-arts.ts";
 import { LIFE_QUESTIONS } from "./questions-heyat.ts";
 import { ENGLISH_QUESTIONS } from "./questions-ingilis.ts";
+import { MUSIC_QUESTIONS } from "./questions-musiqi.ts";
 import { TECH_QUESTIONS } from "./questions-informatika.ts";
 
 /** Four exercises and five test questions for every lesson. Sums get new numbers each time. */
@@ -17,6 +18,7 @@ const QUESTIONS: Record<string, Set2> = {
   ...LIFE_QUESTIONS,
   ...TECH_QUESTIONS,
   ...ENGLISH_QUESTIONS,
+  ...MUSIC_QUESTIONS,
   // ---------- Riyaziyyat ----------
   "riy-3-cedvel": {
     practice: ({ c, n, m }, r) => {

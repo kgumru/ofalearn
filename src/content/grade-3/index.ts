@@ -3,13 +3,14 @@ import { incesenet, musiqi, texnologiya } from "./arts.ts";
 import { LIFE } from "./heyat.ts";
 import { TECH } from "./informatika.ts";
 import { ENGLISH } from "./ingilis.ts";
+import { MUSIC } from "./musiqi.ts";
 import { byBook } from "./book.ts";
 import { azdili, ingilis } from "./languages.ts";
 import { informatika, mentiq, riyaziyyat } from "./numbers.ts";
 import { heyat } from "./world.ts";
 
 /** Lessons written for the units of the school books */
-const MORE: Partial<Record<SubjectId, Record<string, Lesson[]>>> = { heyat: LIFE, informatika: TECH, ingilis: ENGLISH };
+const MORE: Partial<Record<SubjectId, Record<string, Lesson[]>>> = { heyat: LIFE, informatika: TECH, ingilis: ENGLISH, musiqi: MUSIC };
 
 /** To add a subject: extend SubjectId, write its topics and add it here. */
 export const SUBJECTS: Subject[] = [azdili, riyaziyyat, ingilis, heyat, informatika, mentiq, musiqi, incesenet, texnologiya].map((s) => byBook(s, MORE[s.id]));

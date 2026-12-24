@@ -1,6 +1,6 @@
 import { type ReactNode } from "react";
 
-// Pictures for English words that have no clear emoji. Content writes them in braces, for example {chin}.
+// Pictures for things that have no clear emoji (Windows shows flags as letters). Content writes them in braces, for example {chin}.
 const PALE = "#ddd2f7", LINE = "#8b74cf", HOT = "#ff7a1a", INK = "#2e1065";
 
 const DAYS: Record<string, string> = { mon: "B.e.", tue: "Ç.a.", wed: "Ç.", thu: "C.a.", fri: "C.", sat: "Ş.", sun: "B." };
@@ -10,7 +10,7 @@ const LABELS: Record<string, string> = {
   mon: "bazar ertəsi", tue: "çərşənbə axşamı", wed: "çərşənbə", thu: "cümə axşamı", fri: "cümə", sat: "şənbə", sun: "bazar",
   head: "baş", tummy: "qarın", arms: "qollar", hands: "əllər", legs: "qıçlar", feet: "ayaqlar",
   eyes: "gözlər", hair: "saç", eyebrows: "qaşlar", ears: "qulaqlar", teeth: "dişlər", chin: "çənə",
-  fat: "kök pişik", thin: "arıq pişik", big: "böyük top", small: "kiçik top", hot: "çox isti", warm: "ilıq", cold: "soyuq", open: "açıq qapı", close: "bağlı qapı",
+  fat: "kök pişik", thin: "arıq pişik", big: "böyük top", small: "kiçik top", hot: "çox isti", warm: "ilıq", cold: "soyuq", open: "açıq qapı", close: "bağlı qapı", flag: "Azərbaycan bayrağı",
 };
 
 const day = (text: string) => (
@@ -61,6 +61,10 @@ function heat(level: number, color: string, face: ReactNode) {
   return <><rect x="14" y="6" width="22" height="66" rx="11" fill="#fff" stroke={LINE} strokeWidth="4" /><circle cx="25" cy="78" r="16" fill={color} stroke={LINE} strokeWidth="4" /><rect x="20" y={72 - level} width="10" height={level + 6} rx="5" fill={color} /><circle cx="70" cy="50" r="24" fill={color} opacity=".35" /><circle cx="62" cy="45" r="3" fill={INK} /><circle cx="78" cy="45" r="3" fill={INK} /><g fill="none" stroke={INK} strokeWidth="3" strokeLinecap="round">{face}</g></>;
 }
 
+/** Flag of Azerbaijan: blue, red and green with a crescent and an eight-pointed star */
+const STAR = Array.from({ length: 16 }, (_, i) => { const r = i % 2 ? 3 : 6, a = (i * Math.PI) / 8; return `${(61 + r * Math.cos(a)).toFixed(1)},${(50 + r * Math.sin(a)).toFixed(1)}`; }).join(" ");
+const flag = <><rect x="3" y="26" width="94" height="16" fill="#00b5e2" /><rect x="3" y="42" width="94" height="16" fill="#ef3340" /><rect x="3" y="58" width="94" height="16" fill="#509e2f" /><circle cx="48" cy="50" r="7.500" fill="#fff" /><circle cx="50.500" cy="50" r="6.200" fill="#ef3340" /><polygon points={STAR} fill="#fff" /></>;
+
 function draw(name: string): ReactNode {
   if (DAYS[name]) return day(DAYS[name]);
   if (BODY.includes(name)) return body(name);
@@ -72,6 +76,7 @@ function draw(name: string): ReactNode {
     case "hot": return heat(56, "#ef4444", <><path d="M62 60q8-7 16 0" /><path d="M92 28v10" stroke="#3b82f6" strokeWidth="6" /></>);
     case "warm": return heat(34, "#fbbf24", <path d="M61 56q9 9 18 0" />);
     case "cold": return heat(8, "#60a5fa", <path d="m60 60 4-4 4 4 4-4 4 4 4-4" />);
+    case "flag": return flag;
     case "open": case "close": return door(name === "open");
     default: return null;
   }

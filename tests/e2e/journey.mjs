@@ -120,7 +120,7 @@ export async function journey(page, BASE, check) {
   await check("/macera-2");
   await page.goto(BASE + "/ev", { waitUntil: "networkidle" });
   assert.equal(await page.getByText("Hazırdır!").count(), 3);
-  await page.getByText("1 / 102 dərs tamamlanıb").waitFor();
+  await page.getByText("1 / 126 dərs tamamlanıb").waitFor();
   await page.getByRole("heading", { name: "Səviyyə 2" }).waitFor();
   assert.match(await page.locator("main section img").first().getAttribute("src"), /signpost/);
   await check("/ev-2");
@@ -132,6 +132,18 @@ export async function journey(page, BASE, check) {
   await page.goto(BASE + "/sinif/tebiet/teb-3-bitki");
   await page.getByRole("heading", { name: "Həyat bilgisi" }).waitFor();
   await page.getByRole("heading", { name: "Materiallar və xassələri" }).waitFor();
+
+  // Music lessons play tunes, and the metallophone can be played.
+  await page.goto(BASE + "/sinif/musiqi/mus-3-bayram", { waitUntil: "networkidle" });
+  await page.getByRole("button", { name: "Dinlə", exact: true }).click();
+  await page.getByRole("button", { name: "Dayandır" }).click();
+  await page.getByRole("button", { name: "Dinlə", exact: true }).click();
+  await page.getByRole("button", { name: "Dayandır" }).waitFor();
+  await page.getByRole("button", { name: "Dinlə", exact: true }).waitFor(); // the tune ends by itself
+  await page.getByRole("button", { name: "Növbəti" }).click();
+  assert.equal(await page.getByRole("group", { name: "Metallofon" }).getByRole("button").count(), 8);
+  await page.getByRole("button", { name: "sol", exact: true }).click();
+  await check("/metallofon");
 
   // The site is for children only: no parent area, sign-in or links to them.
   for (const p of ["/", "/ev", "/neticeler", "/profil"]) {

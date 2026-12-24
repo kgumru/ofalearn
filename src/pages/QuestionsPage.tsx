@@ -4,6 +4,7 @@ import { useParams } from "react-router";
 import { MyOfi } from "@/components/brand/MyOfi";
 import { LessonTabs } from "@/components/lesson/LessonTabs";
 import { QuestionView } from "@/components/lesson/QuestionView";
+import { Listen } from "@/components/lesson/Sound";
 import { Pictures } from "@/components/lesson/WordArt";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Card, ProgressBar } from "@/components/ui/Card";
@@ -66,6 +67,7 @@ function Runner({ subject, lesson, mode, again }: { subject: Subject; lesson: Le
         <Card className="grid gap-5 sm:p-8">
           <h2 className="text-2xl">{q.q}</h2>
           {q.v && <p className="rounded-3xl bg-panel px-4 py-5 text-center font-display text-[clamp(1.6rem,1.2rem+2vw,2.6rem)] font-medium text-royal"><span className={q.big ? "text-[2em]" : ""}><Pictures text={q.v} /></span></p>}
+          {q.tune && <Listen tune={q.tune} />}
           {q.say && canSpeak && (q.t !== "order" || (verdict !== null && !retry)) && <Button look="outline" className="justify-self-start" onClick={() => speakEnglish(q.say!)}><Icon name="sound" />İngiliscə dinlə</Button>}
           <QuestionView key={`${i}-${tries - (verdict !== null ? 1 : 0)}`} q={q} done={verdict !== null} reveal={!retry}
             answer={(a) => { const ok = isCorrect(q, a); setVerdict(ok); setTries(tries + 1); setAnswers([...answers, a]); if (ok) setScore(score + 1); }} />

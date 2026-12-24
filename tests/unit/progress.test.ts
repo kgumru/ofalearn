@@ -7,6 +7,7 @@ import { parseState } from "../../src/services/student/parseState.ts";
 import type { StudentEvent } from "../../src/types/student.ts";
 import { historyOf, lastWeek, missionsToday, needPractice, recommended, subjectProgress } from "../../src/utils/progress.ts";
 import { isCorrect } from "../../src/utils/questions.ts";
+import { parseTune } from "../../src/utils/tune.ts";
 import { BADGES, balanceOf, gainBetween, levelOf, ratingOf, summarize } from "../../src/utils/rewards.ts";
 
 const now = Date.UTC(2026, 11, 23, 11), yesterday = now - 864e5;
@@ -33,6 +34,19 @@ test("every lesson has 4 exercises and 5 test questions that can be solved, what
       if (q.t === "number") { assert.ok(Number.isInteger(q.a) && q.a >= 0 && q.a < 1e5, at); assert.ok(isCorrect(q, q.a) && !isCorrect(q, q.a + 1), at); }
       if (q.t === "order") { assert.deepEqual([...q.s].sort(), [...q.w].sort(), at); assert.ok(isCorrect(q, q.w) && !isCorrect(q, q.s), at); }
       if (q.t === "match") { assert.equal(new Set(q.r).size, q.p.length, at); assert.ok(isCorrect(q, 1) && !isCorrect(q, 2), at); }
+    }
+  }
+});
+
+test("every tune can be played, and tests never need sound", () => {
+  const { notes, length } = parseTune("nefes 60 p: a c5*2 - k");
+  assert.deepEqual([Math.round(notes[0].hz), Math.round(notes[1].hz), notes.length, length], [440, 523, 3, 5]);
+  assert.throws(() => parseTune("metal: c h"));
+  for (const l of LESSONS) {
+    for (const c of l.cards) if (c.tune) assert.ok(parseTune(c.tune).length < 25, l.id);
+    for (let seed = 1; seed <= 50; seed++) {
+      for (const q of questionsFor(l.id, "practice", seed * 7919)) if (q.tune) assert.ok(parseTune(q.tune).length < 25, l.id);
+      assert.ok(questionsFor(l.id, "quiz", seed * 7919).every((q) => !q.tune), l.id);
     }
   }
 });

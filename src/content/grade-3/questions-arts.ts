@@ -33,36 +33,6 @@ export const ARTS: Record<string, Set2> = {
       c("Əsgərlər hansı musiqi ilə addımlayır?", "Marş", ["Layla", "Variasiya"], "Marş aydın ritmli yürüş musiqisidir.", { v: "🥁" }),
     ],
   },
-  "mus-3-forma": {
-    practice: ({ c, m, n, o }) => [
-      n("A-B-A forması neçə hissədən ibarətdir?", 3, "A, B və yenə A: üç hissə."),
-      o("Rondonu düz: refrendən başla, eyni epizod təkrarlanmasın.", ["refren", "1-ci epizod", "yenə refren", "2-ci epizod", "sonda refren"], "Refren hər epizoddan sonra geri qayıdır: A-B-A-C-A."),
-      m("Formanı izahı ilə birləşdir.", [["rondo", "refren geri qayıdır"], ["variasiya", "melodiya hər dəfə dəyişir"], ["A-B", "iki fərqli hissə"]], "Hər formanın öz quruluşu var."),
-      c("Rondoda təkrarlanan hissə necə adlanır?", "Refren", ["Epizod", "Mizrab"], "Refren ən azı üç dəfə səslənir."),
-    ],
-    quiz: ({ c, n }) => [
-      c("A-B-A formasında hansı hissələr eynidir?", "Birinci və üçüncü", ["Birinci və ikinci", "İkinci və üçüncü"], "Eyni hərf eyni musiqi deməkdir."),
-      n("A-B-A-C-A rondosunda refren neçə dəfə səslənir?", 3, "A hərfi üç dəfə yazılıb."),
-      c("Eyni melodiya hər dəfə bir az dəyişirsə, bu nədir?", "Variasiya", ["Himn", "Refren"], "Variasiya \"dəyişiklik\" deməkdir."),
-      c("Rondoda refrenlərin arasında nə səslənir?", "Epizod", ["Afişa", "Himn"], "Epizodlar bir-birindən fərqlənir."),
-      c("İki fərqli hissəli əsəri necə işarə edirik?", "A-B", ["A", "A-A"], "Fərqli hissələrə fərqli hərf qoyuruq."),
-    ],
-  },
-  "mus-3-alet": {
-    practice: ({ c, m }) => [
-      m("Aləti növü ilə birləşdir.", [["nağara", "zərb"], ["tütək", "nəfəs"], ["kamança", "simli"]], "Nağaranı vururuq, tütəyi üfürürük, kamançanın simləri var."),
-      c("Hansı alət üfürərək çalınır?", "Ney", ["Tar", "Dəf"], "Ney nəfəs alətidir.", { v: "🌬️" }),
-      c("Tar nə ilə çalınır?", "Mizrabla", ["Kamanla", "Çubuqla"], "Mizrabla tarın simlərinə toxunurlar."),
-      m("Milli alətimizə bənzəyən Avropa alətini tap.", [["çəng", "arfa"], ["kamança", "skripka"], ["tar", "gitara"]], "Çəng və arfanın simləri dartılır, kamança və skripka kamanla, tar və gitara mizrabla çalınır."),
-    ],
-    quiz: ({ c }) => [
-      c("Hansı zərb alətidir?", "Dəf", ["Kamança", "Fleyta"], "Dəfi əllə vururlar."),
-      c("Kamança nə ilə çalınır?", "Kamanla", ["Mizrabla", "Nəfəslə"], "Skripka kimi kamança da kamanla çalınır.", { v: "🎻" }),
-      c("Birlikdə çıxış edən musiqiçilər dəstəsi nədir?", "Ansambl", ["Afişa", "Epizod"], "Ansambl birgə ifa deməkdir."),
-      c("Hansı qədim milli simli alətimizdir?", "Qanun", ["Skripka", "Baraban"], "Qanunun çoxlu simi var."),
-      c("Üfürməyi dayandırsaq, hansı alət susar?", "Tütək", ["Nağara", "Tar"], "Tütək nəfəslə səslənir."),
-    ],
-  },
 
   // ---------- Təsviri incəsənət ----------
   "inc-3-reng": {
