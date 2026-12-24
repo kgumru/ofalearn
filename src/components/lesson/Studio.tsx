@@ -55,3 +55,41 @@ export function CarpetBoard() {
     </div>
   );
 }
+
+// The folded paper is one twelfth of a hexagon. A point is its distance from the centre and its place between the two folds, from 0 to 1.
+const place = ([r, t]: readonly [number, number]) => { const a = ((t * 30 - 90) * Math.PI) / 180; return `${(r * Math.cos(a)).toFixed(2)},${(r * Math.sin(a)).toFixed(2)}`; };
+const shape = (...points: [number, number][]) => points.map(place).join(" ");
+const PAPER = shape([0, 0], [46, 0], [39.8, 1]);
+const CUTS = [
+  shape([47, 0], [43, 0.4], [38, 0]), shape([38, 1], [33, 0.35], [30, 1]), shape([31, 0], [26, 0.6], [22, 0]),
+  shape([24, 1], [20, 0.35], [17, 1]), shape([17, 0], [13, 0.65], [10, 0]), shape([0, 0], [8, 0], [5, 1]),
+];
+const SPOT: [number, number][] = [[49, 0.22], [35, 1.13], [26, -0.17], [20.5, 1.22], [13.5, -0.32], [5, 1.9]];
+
+/** Cut the folded paper, then open it and see the snowflake */
+export function SnowCutter() {
+  const [cuts, setCuts] = useState<number[]>([]);
+  const [open, setOpen] = useState(false);
+  const snip = (i: number) => { setOpen(false); setCuts((x) => (x.includes(i) ? x.filter((k) => k !== i) : [...x, i])); };
+  const folded = <><polygon points={PAPER} fill="#fff" stroke="#fff" strokeWidth=".3" />{cuts.map((i) => <polygon key={i} points={CUTS[i]} fill="#2b4fa8" stroke="#2b4fa8" strokeWidth=".6" />)}</>;
+  return (
+    <div role="group" aria-label="Qar dənəciyi kəsirik" className="grid justify-items-center gap-4 rounded-3xl bg-panel p-3 sm:p-4">
+      <svg role="img" aria-label={open ? "Açılmış qar dənəciyi" : `Qatlanmış kağız, ${cuts.length} kəsik`} viewBox={open ? "-50 -50 100 100" : "-14 -51 50 53"} className="w-full max-w-[300px] rounded-2xl" style={{ background: "#2b4fa8" }}>
+        {open ? [0, 60, 120, 180, 240, 300].map((d) => <g key={d} transform={`rotate(${d})`}>{folded}<g transform="scale(-1 1)">{folded}</g></g>) : <>
+          {folded}
+          {CUTS.map((c, i) => <g key={i} onClick={() => snip(i)} className="cursor-pointer">
+            <polygon points={c} fill="transparent" stroke="#f97316" strokeWidth=".6" strokeDasharray="1.500 1" />
+            <text x={place(SPOT[i]).split(",")[0]} y={place(SPOT[i]).split(",")[1]} dy="1.200" textAnchor="middle" fontSize="3.600" fontWeight="800" fill="#ffd27a">{i + 1}</text>
+          </g>)}
+        </>}
+      </svg>
+      <div className="flex flex-wrap justify-center gap-2">
+        {CUTS.map((_, i) => <button key={i} type="button" aria-label={`${i + 1}-ci kəsik`} aria-pressed={cuts.includes(i)} onClick={() => snip(i)} className={`size-11 rounded-full border-3 font-display text-lg font-semibold ${cuts.includes(i) ? "border-violet bg-violet text-white" : "border-line bg-white text-royal"}`}>{i + 1}</button>)}
+      </div>
+      <div className="flex flex-wrap justify-center gap-2">
+        <Button onClick={() => setOpen(!open)}>{open ? "Yenə qatla" : "Kağızı aç!"}</Button>
+        <Button look="outline" onClick={() => { setCuts([]); setOpen(false); }}>Yeni kağız</Button>
+      </div>
+    </div>
+  );
+}

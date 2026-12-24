@@ -13,7 +13,7 @@ const problems = [];
 let browser;
 try {
   browser = await chromium.launch({ channel: "chrome" }).catch(() => chromium.launch({ channel: "msedge" }));
-  const pages = ["/", "/dizayn", "/ev", "/profil", "/sinif", "/sinif/heyat", "/sinif/musiqi", "/sinif/musiqi/mus-3-zerb", "/sinif/ingilis", "/sinif/ingilis/ing-3-pese1", "/sinif/informatika", "/sinif/informatika/inf-3-budaq", "/sinif/heyat/hey-3-kecirme", "/sinif/heyat/hey-3-nisan/test", "/sinif/texnologiya", "/sinif/incesenet", "/sinif/incesenet/inc-3-kontrast", "/sinif/texnologiya/tex-3-alet", "/sinif/ingilis/ing-3-tobe", "/ofi", "/oyunlar", "/macera", "/neticeler", "/sinif/heyat/hey-3-komek/test", "/oyunlar/soz", "/yoxdur", "/sinif/yoxdur", "/oyunlar/yoxdur"];
+  const pages = ["/", "/dizayn", "/ev", "/profil", "/sinif", "/sinif/heyat", "/sinif/musiqi", "/sinif/musiqi/mus-3-zerb", "/sinif/ingilis", "/sinif/ingilis/ing-3-pese1", "/sinif/informatika", "/sinif/informatika/inf-3-budaq", "/sinif/heyat/hey-3-kecirme", "/sinif/heyat/hey-3-nisan/test", "/sinif/texnologiya", "/sinif/incesenet", "/sinif/incesenet/inc-3-kontrast", "/sinif/texnologiya/tex-3-alet", "/sinif/texnologiya/tex-3-qar", "/sinif/ingilis/ing-3-tobe", "/ofi", "/oyunlar", "/macera", "/neticeler", "/sinif/heyat/hey-3-komek/test", "/oyunlar/soz", "/yoxdur", "/sinif/yoxdur", "/oyunlar/yoxdur"];
   const sizes = { desktop: [1280, 860], tablet: [820, 1100], phone: [360, 740] };
   await Promise.all(Object.entries(sizes).map(async ([name, [width, height]]) => {
     const page = await browser.newPage({ viewport: { width, height }, reducedMotion: "reduce" });

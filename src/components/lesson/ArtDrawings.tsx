@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { CRAFT_DRAW } from "@/components/lesson/CraftDrawings";
 
 // Drawings for the art lessons. Content writes them in braces like the ones in WordArt, for example {wheel}.
 const INK = "#2e1065";
@@ -28,6 +29,7 @@ const pine = (x: number, y: number, s: number, c: string) => <g transform={`tran
 const pencil = { stroke: INK, strokeWidth: 3, strokeLinecap: "round" as const, fill: "none" };
 
 const DRAW: Record<string, [label: string, art: ReactNode]> = {
+  ...CRAFT_DRAW,
   wheel: ["rəng dairəsi", wheel],
   warm_scene: ["isti rəngli mənzərə", scene(SCENES.warm_scene)],
   cold_scene: ["soyuq rəngli mənzərə", scene(SCENES.cold_scene)],

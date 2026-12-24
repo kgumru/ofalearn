@@ -120,7 +120,7 @@ export async function journey(page, BASE, check) {
   await check("/macera-2");
   await page.goto(BASE + "/ev", { waitUntil: "networkidle" });
   assert.equal(await page.getByText("Hazırdır!").count(), 3);
-  await page.getByText("1 / 149 dərs tamamlanıb").waitFor();
+  await page.getByText("1 / 174 dərs tamamlanıb").waitFor();
   await page.getByRole("heading", { name: "Səviyyə 2" }).waitFor();
   assert.match(await page.locator("main section img").first().getAttribute("src"), /signpost/);
   await check("/ev-2");

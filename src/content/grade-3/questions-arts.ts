@@ -52,39 +52,6 @@ export const ARTS: Record<string, Set2> = {
   },
 
   // ---------- Texnologiya ----------
-  "tex-3-alet": {
-    practice: ({ c, m }, r) => {
-      const a = r.int(2, 9);
-      return [
-        m("Aləti işi ilə birləşdir.", [["xətkeş", "ölçür"], ["qayçı", "kəsir"], ["pərgar", "dairə çəkir"]], "Hər işin öz aləti var."),
-        c("Qayçını dostuna necə verirsən?", "Dəstəyi ona tərəf", ["Ucu ona tərəf", "Ataraq"], "Belə versən, heç kim əlini kəsməz.", { v: "✂️" }),
-        c("İynəni harada saxlayırıq?", "İynə qabında", ["Ağzımızda", "Cibimizdə"], "İynə itsə, kiməsə bata bilər.", { v: "🧵" }),
-        c(`Pərgarın ayaqlarını ${a} sm açıb dairə çəkdik. Dairənin radiusu neçədir?`, `${a} sm`, [`${a * 2} sm`, `${a + 1} sm`], "Pərgarın açılışı dairənin radiusuna bərabərdir."),
-      ];
-    },
-    quiz: ({ c }) => [
-      c("Mismarı nə ilə vururuq?", "Çəkiclə", ["Xətkeşlə", "İynə ilə"], "Çəkic zərbə alətidir.", { v: "🔨" }),
-      c("Radius hansı məsafədir?", "Mərkəzdən kənara qədər", ["Dairənin ətrafı", "Vərəqin uzunluğu"], "Radius mərkəzi çevrə ilə birləşdirir.", { v: "⭕" }),
-      c("Yapışqanla işləyəndən sonra nə edirik?", "Əllərimizi yuyuruq", ["Gözümüzü ovuşdururuq", "Yemək yeyirik"], "Yapışqan gözə və ağıza düşməməlidir."),
-      c("Hansı hərəkət təhlükəlidir?", "Qayçı ilə qaçmaq", ["Masada oturub kəsmək", "Qayçını qutuya qoymaq"], "Yıxılsan, yaralana bilərsən."),
-      c("Hansı deşici alətdir?", "İynə", ["Xətkeş", "Fırça"], "İynənin ucu itidir."),
-    ],
-  },
-  "tex-3-meiset": {
-    practice: ({ c, m, n }) => [
-      n("Gündə ən azı neçə dəfə diş fırçalamaq lazımdır?", 2, "Səhər və yatmazdan əvvəl.", { v: "🦷" }),
-      m("Süfrədə yerini tap.", [["çəngəl", "solda"], ["bıçaq", "sağda"], ["boşqab", "ortada"]], "Çəngəl solda, bıçaq və qaşıq sağda olur."),
-      c("Əlləri nə vaxt yuyuruq?", "Yeməkdən əvvəl", ["Yalnız bayramda", "Yalnız yayda"], "Yeməkdən əvvəl və gəzintidən sonra əlləri sabunla yuyuruq.", { v: "🧼" }),
-      c("Duz uzaqdadır. Nə edirsən?", "Xahiş edirəm, versinlər", ["Masanın üstündən dartınıram", "Qışqırıram"], "Nəzakətli xahiş hamının xoşuna gəlir.", { v: "🧂" }),
-    ],
-    quiz: ({ c }) => [
-      c("Ağzında yemək var, sənə sual verdilər. Nə edirsən?", "Əvvəlcə uduram", ["Dərhal danışıram", "Süfrədən qaçıram"], "Dolu ağızla danışmaq həm ədəbsizlik, həm də təhlükəlidir."),
-      c("Əlimizi yumasaq, nə ola bilər?", "Xəstələnə bilərik", ["Boyumuz uzanar", "Heç nə"], "Mikroblar əldən ağıza keçir.", { v: "🦠" }),
-      c("Çəngəl boşqabın hansı tərəfinə qoyulur?", "Soluna", ["Sağına", "Altına"], "Çəngəl solda, bıçaq sağda olur.", { v: "🍴" }),
-      c("Artıq qalan çörəyi nə edək?", "Saxlayıb sonra yeyək", ["Zibilə ataq", "Yerə ataq"], "Çörəkdə çox insanın əməyi var.", { v: "🍞" }),
-      c("Hansı iş özünə xidmətdir?", "Yatağını yığmaq", ["Televizora baxmaq", "Yatmaq"], "Öz işini özün görmək böyüməkdir.", { v: "🛏️" }),
-    ],
-  },
   "tex-3-elisi": {
     practice: ({ c, m, o }) => [
       m("İşi materialı ilə birləşdir.", [["yapma", "plastilin"], ["tikiş", "iynə və sap"], ["origami", "bütöv kağız"]], "Hər əl işinin öz materialı var."),
@@ -98,21 +65,6 @@ export const ARTS: Record<string, Set2> = {
       c("Hansı fiqur həcmlidir?", "Plastilindən zebr", ["Karandaşla çəkilən zebr", "Kitabdakı zebr şəkli"], "Yapma fiquruna hər tərəfdən baxmaq olar.", { v: "🦓" }),
       c("Muncuqdan nə düzəltmək olar?", "Mozaika", ["Origami", "Mis qazan"], "Muncuqları yan-yana düzürük."),
       c("Parçanın qırağına kənar tikişi niyə vururuq?", "Sökülməsin deyə", ["Uzansın deyə", "İslansın deyə"], "Kənar tikişi qırağı möhkəm saxlayır.", { v: "🧵" }),
-    ],
-  },
-  "tex-3-neqliyyat": {
-    practice: ({ c, m }) => [
-      m("Harada hərəkət edir?", [["təyyarə", "havada"], ["gəmi", "suda"], ["avtobus", "yolda"]], "Nəqliyyat yerdə, suda və havada olur."),
-      c("Metro qatarı əsasən harada gedir?", "Yerin altında", ["Suda", "Havada"], "Metro yeraltı nəqliyyatdır.", { v: "🚇" }),
-      m("Evdəki köməkçini işi ilə birləşdir.", [["soyuducu", "yeməyi qoruyur"], ["tozsoran", "tozu yığır"], ["paltaryuyan", "paltarı yuyur"]], "Bu maşınlar ev işini asanlaşdırır."),
-      c("Elektrik cihazına necə toxunmaq olmaz?", "Yaş əllə", ["Quru əllə", "Böyüklərin yanında"], "Su cərəyanı keçirir, bu çox təhlükəlidir.", { v: "🔌" }),
-    ],
-    quiz: ({ c }) => [
-      c("Tanker nə daşıyır?", "Neft", ["Yalnız sərnişin", "Qar"], "Tanker maye yük daşıyan gəmidir.", { v: "🚢" }),
-      c("Hansı hava nəqliyyatıdır?", "Vertolyot", ["Qatar", "Qayıq"], "Vertolyot pərləri ilə uçur."),
-      c("Hansı su nəqliyyatıdır?", "Yelkənli", ["Metro", "Hava şarı"], "Yelkənlini külək hərəkət etdirir.", { v: "🌊" }),
-      c("Yemək yayda xarab olmasın deyə hara qoyuruq?", "Soyuducuya", ["Pəncərəyə", "Paltaryuyana"], "Soyuqda yemək uzun müddət qalır."),
-      c("Tikintidə ağır yükü yuxarı nə qaldırır?", "Qaldırıcı kran", ["Tozsoran", "Velosiped"], "Kran ağır yükləri hündürə qaldırır.", { v: "🏗️" }),
     ],
   },
 };

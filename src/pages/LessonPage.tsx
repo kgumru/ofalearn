@@ -4,7 +4,7 @@ import { useParams } from "react-router";
 import { MyOfi } from "@/components/brand/MyOfi";
 import { LessonTabs } from "@/components/lesson/LessonTabs";
 import { Listen, Metallophone } from "@/components/lesson/Sound";
-import { CarpetBoard, PaintMixer } from "@/components/lesson/Studio";
+import { CarpetBoard, PaintMixer, SnowCutter } from "@/components/lesson/Studio";
 import { Pictures } from "@/components/lesson/WordArt";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Card, ProgressBar } from "@/components/ui/Card";
@@ -52,6 +52,7 @@ function Reader({ subject, lesson }: { subject: Subject; lesson: Lesson }) {
           <p className="text-xl leading-relaxed">{card.text}</p>
           {card.tool === "mix" && <PaintMixer />}
           {card.tool === "carpet" && <CarpetBoard />}
+          {card.tool === "snow" && <SnowCutter />}
           {card.bars && <Metallophone />}
           {card.tune && <Listen tune={card.tune} />}
           {card.say && canSpeak && <Button look="outline" className="justify-self-start" onClick={() => speakEnglish(card.say!)}><Icon name="sound" />İngiliscə dinlə</Button>}

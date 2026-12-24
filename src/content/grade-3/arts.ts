@@ -38,34 +38,12 @@ export const incesenet: Subject = {
 export const texnologiya: Subject = {
   id: "texnologiya", name: "Texnologiya", about: "Alətlər, əl işləri və maşınlar",
   topics: [
-    { title: "Texnoloji vasitələr", lessons: [
-      { id: "tex-3-alet", title: "Alətlər və təhlükəsizlik", about: "Ustanın köməkçiləri", cards: [
-        { title: "Hər işin öz aləti", text: "Alət işimizi asanlaşdırır. Xətkeşlə ölçürük, qayçı ilə kəsirik, çəkiclə mismar vururuq, pərgarla dairə çəkirik.", visual: "📏 ✂️ 🔨" },
-        { title: "Qayçı ilə iş", text: "Qayçını yoldaşına ağzı bağlı, dəstəyi ona tərəf ver. Qayçı ilə yerimə və onu açıq qoyma.", visual: "✂️ → dəstəyi irəli" },
-        { title: "İynə və yapışqan", text: "İynəni yalnız iynə qabında saxla, ağzına alma və paltara sancma. Yapışqanla işləyəndən sonra əllərini yu.", visual: "🧵 · 🧴" },
-        { title: "Pərgar və radius", text: "Pərgarla səliqəli dairə çəkirik. Dairənin mərkəzindən kənarına qədər olan məsafəyə radius deyilir.", visual: "R = 3 sm" },
-      ] },
-    ] },
-    { title: "Məişət mədəniyyəti", lessons: [
-      { id: "tex-3-meiset", title: "Özümə xidmət edirəm", about: "Təmizlik və süfrə qaydaları", cards: [
-        { title: "Təmizlik", text: "Dişlərini səhər və yatmazdan əvvəl fırçala. Yeməkdən əvvəl və gəzintidən qayıdanda əllərini sabunla yu. Mikroblar təmizliyi sevmir!", visual: "🦷 🧼" },
-        { title: "Süfrə düzürük", text: "Çəngəl boşqabın soluna, bıçaq və qaşıq sağına qoyulur. Salfeti də unutma.", visual: "🍴 🍽️ 🥄" },
-        { title: "Süfrədə davranış", text: "Ağzında yemək olanda danışma, telefonla oynama. Uzaqdakı qabı götürmək üçün dartınma, nəzakətlə xahiş et. Çörəyi israf etmə.", visual: "🍞" },
-      ] },
-    ] },
     { title: "Plastilindən yapma işləri", lessons: [
       { id: "tex-3-elisi", title: "Əllərim nə bacarır?", about: "Plastilin, aplikasiya, mozaika", cards: [
         { title: "Yapma və aplikasiya", text: "Plastilindən həcmli fiqurlar yapırıq. Kağız və ya parça hissələrini kəsib fona yapışdıranda isə aplikasiya alınır.", visual: "🐙 · ✂️ + 📄" },
         { title: "Mozaika", text: "Çoxlu kiçik hissəni yan-yana düzüb bir şəkil yaratmaq mozaikadır. Rəngli kağız, plastilin və ya muncuqdan mozaika düzəltmək olar.", visual: "🟦🟥🟩" },
         { title: "Kağızqatlama", text: "Kağızı qatlayaraq fiqur düzəltməyə origami də deyilir. Bu iş üçün səbir və dəqiqlik lazımdır.", visual: "📄 → 🐦" },
         { title: "Tikiş", text: "İynə və sapla tikirik. Kənar tikişi parçanın qırağını möhkəm saxlayır ki, sökülməsin.", visual: "🧵 ✂️" },
-      ] },
-    ] },
-    { title: "Texnoloji maşınlar və nəqliyyat vasitələri", lessons: [
-      { id: "tex-3-neqliyyat", title: "Nəqliyyat və maşınlar", about: "Yerdə, suda və havada", cards: [
-        { title: "Yerüstü və yeraltı", text: "Avtobus, qatar və yük maşını yerin üstü ilə gedir. Metro qatarları isə əsasən yerin altı ilə hərəkət edir.", visual: "🚌 🚆 · 🚇" },
-        { title: "Hava və su", text: "Təyyarə, vertolyot və hava şarı havada uçur. Gəmi, qayıq və tanker suda üzür. Tanker neft daşıyan gəmidir.", visual: "✈️ 🚁 · 🚢 ⛵" },
-        { title: "Evdəki köməkçilər", text: "Soyuducu yeməyi xarab olmaqdan qoruyur, paltaryuyan paltarları yuyur, tozsoran tozu yığır. Elektriklə işləyən cihazlara yaş əllə toxunma!", visual: "🔌 🚫 💧" },
       ] },
     ] },
   ],
