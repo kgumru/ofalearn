@@ -1,4 +1,4 @@
-import type { Subject, SubjectId, Topic } from "../../types/content.ts";
+import type { Lesson, Subject, SubjectId, Topic } from "../../types/content.ts";
 
 /** Units and topics exactly as in the contents pages (Mündəricat) of the grade 3 school books */
 const BOOKS: Partial<Record<SubjectId, [unit: string, topics: string[]][]>> = {
@@ -52,13 +52,14 @@ const BOOKS: Partial<Record<SubjectId, [unit: string, topics: string[]][]>> = {
   ],
 };
 
-/** Puts a subject's topics in the order of the book and lists the book topics that have no lesson of that name yet */
-export function byBook(subject: Subject): Subject {
+/** Adds the lessons written for the book units, puts a subject's topics in the order of the book and lists the book topics that have no lesson of that name yet */
+export function byBook(subject: Subject, more: Record<string, Lesson[]> = {}): Subject {
   const book = BOOKS[subject.id];
   if (!book) return subject;
-  const own = (title: string) => subject.topics.find((t) => t.title === title)?.lessons ?? [];
+  const own = (title: string) => [...(subject.topics.find((t) => t.title === title)?.lessons ?? []), ...(more[title] ?? [])];
   const units: Topic[] = book.map(([title, names]) => {
-    const lessons = own(title);
+    const place = (l: Lesson) => (names.indexOf(l.title) + names.length + 1) % (names.length + 1); // lessons outside the book go last
+    const lessons = own(title).sort((a, b) => place(a) - place(b));
     return { title, lessons, soon: names.filter((n) => !lessons.some((l) => l.title === n)) };
   });
   return { ...subject, topics: [...units, ...subject.topics.filter((t) => !book.some(([title]) => title === t.title))] };

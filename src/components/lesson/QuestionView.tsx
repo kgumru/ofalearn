@@ -77,9 +77,9 @@ function Match({ q, done, answer }: Props<MatchQ>) {
   return (
     <div className="grid gap-3">
       <p className="text-soft">Əvvəl soldan, sonra sağdan seç.</p>
-      <div className="grid grid-cols-2 gap-3">
-        <div className="grid content-start gap-3">{q.p.map(([l], i) => <button key={l} type="button" aria-pressed={left === i} disabled={done || found.includes(i)} className={`${BOX} ${LOOK[found.includes(i) ? "right" : left === i ? "on" : "idle"]}`} onClick={() => setLeft(i)}>{l}</button>)}</div>
-        <div className="grid content-start gap-3">{q.r.map((r) => { const got = found.some((i) => q.p[i][1] === r); return <button key={r} type="button" disabled={done || got} className={`${BOX} ${LOOK[got ? "right" : miss === r ? "wrong" : "idle"]}`} onClick={() => tryRight(r)}>{r}</button>; })}</div>
+      <div className="grid grid-cols-2 gap-2 sm:gap-3">
+        <div className="grid min-w-0 content-start gap-3">{q.p.map(([l], i) => <button key={l} type="button" aria-pressed={left === i} disabled={done || found.includes(i)} className={`${BOX} max-sm:px-1.5! [overflow-wrap:anywhere] ${LOOK[found.includes(i) ? "right" : left === i ? "on" : "idle"]}`} onClick={() => setLeft(i)}>{l}</button>)}</div>
+        <div className="grid min-w-0 content-start gap-3">{q.r.map((r) => { const got = found.some((i) => q.p[i][1] === r); return <button key={r} type="button" disabled={done || got} className={`${BOX} max-sm:px-1.5! [overflow-wrap:anywhere] ${LOOK[got ? "right" : miss === r ? "wrong" : "idle"]}`} onClick={() => tryRight(r)}>{r}</button>; })}</div>
       </div>
     </div>
   );

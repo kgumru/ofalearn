@@ -1,5 +1,6 @@
 import { builders, rng, type Builders, type Question, type Rng } from "../../utils/questions.ts";
 import { ARTS } from "./questions-arts.ts";
+import { LIFE_QUESTIONS } from "./questions-heyat.ts";
 
 /** Four exercises and five test questions for every lesson. Sums get new numbers each time. */
 export type Maker = (b: Builders, r: Rng) => Question[];
@@ -11,6 +12,7 @@ const near = (r: Rng, a: number, step = 1) =>
 
 const QUESTIONS: Record<string, Set2> = {
   ...ARTS,
+  ...LIFE_QUESTIONS,
   // ---------- Riyaziyyat ----------
   "riy-3-cedvel": {
     practice: ({ c, n, m }, r) => {

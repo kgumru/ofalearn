@@ -1,12 +1,13 @@
 import type { Lesson, Subject } from "../../types/content.ts";
 import { incesenet, musiqi, texnologiya } from "./arts.ts";
+import { LIFE } from "./heyat.ts";
 import { byBook } from "./book.ts";
 import { azdili, ingilis } from "./languages.ts";
 import { informatika, mentiq, riyaziyyat } from "./numbers.ts";
 import { heyat } from "./world.ts";
 
 /** To add a subject: extend SubjectId, write its topics and add it here. */
-export const SUBJECTS: Subject[] = [azdili, riyaziyyat, ingilis, heyat, informatika, mentiq, musiqi, incesenet, texnologiya].map(byBook);
+export const SUBJECTS: Subject[] = [azdili, riyaziyyat, ingilis, heyat, informatika, mentiq, musiqi, incesenet, texnologiya].map((s) => byBook(s, s.id === "heyat" ? LIFE : {}));
 
 // Lessons an admin has hidden. They disappear from lists; results already earned on them stay.
 let hidden: ReadonlySet<string> = new Set();
