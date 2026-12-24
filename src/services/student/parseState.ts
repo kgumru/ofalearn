@@ -21,7 +21,7 @@ export function parseState(raw: string | null): StudentState {
     const owned = Array.isArray(d.owned) ? ITEMS.filter((i) => d.owned.includes(i.id)).map((i) => i.id) : [];
     const worn = (kind: "color" | "hat", fallback: string) => ITEMS.find((i) => i.kind === kind && i.id === d.look?.[kind] && owns(owned, i.id))?.id ?? fallback;
     return {
-      profile: p && typeof p.name === "string" && p.name.trim() && AVATARS.includes(p.avatar) ? { name: p.name.slice(0, 20), avatar: p.avatar, grade: 3 } : null,
+      profile: p && typeof p.name === "string" && p.name.trim() ? { name: p.name.slice(0, 20), avatar: AVATARS.includes(p.avatar) ? p.avatar : "qiz", grade: 3 } : null,
       events: Array.isArray(d.events) ? d.events.filter(isEvent) : [],
       owned,
       look: { color: worn("color", DEFAULT_LOOK.color), hat: worn("hat", DEFAULT_LOOK.hat), place: PLACES.find((x) => x.id === d.look?.place)?.id ?? DEFAULT_LOOK.place },

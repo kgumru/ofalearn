@@ -128,19 +128,6 @@ export async function journey(page, BASE, check) {
   await page.getByText("Riyaziyyat · Test, nəticə 5 / 5").waitFor();
   await check("/neticeler-2");
 
-  // All twelve pictures can be chosen; a new one is shown on the dashboard and survives a reload.
-  await page.goto(BASE + "/ev"); await page.getByRole("link", { name: "Profilimi dəyiş" }).click();
-  assert.equal(await page.getByRole("radio").count(), 12);
-  await page.waitForFunction(() => [...document.querySelectorAll("fieldset img")].every((i) => i.complete && i.naturalWidth > 0));
-  assert.equal(await page.locator("fieldset img").count(), 9);
-  await page.getByRole("radio", { name: "Sehrbaz" }).check({ force: true });
-  await check("/profil-2");
-  await button("Yadda saxla").click();
-  await page.getByRole("heading", { name: /^Salam/ }).waitFor();
-  await page.goto(BASE + "/ev", { waitUntil: "networkidle" });
-  assert.match(await page.locator('main a[href="/profil"] img').getAttribute("src"), /sehrbaz/);
-  await check("/ev-3");
-
   // The site is for children only: no parent area, sign-in or links to them.
   for (const p of ["/", "/ev", "/neticeler", "/profil"]) {
     await page.goto(BASE + p, { waitUntil: "networkidle" });

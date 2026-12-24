@@ -108,4 +108,6 @@ test("damaged saved data never breaks the app, and Phase 2 data still loads", ()
   for (const raw of ["", "{", "5", "[]", '{"profile":{"name":"","avatar":"qiz"},"events":[null,{"kind":"x"},{"kind":"quiz","ref":"a","at":1,"score":9,"total":5},{"kind":"game","ref":"soz","at":1,"score":999}],"owned":["yox-bele"],"look":{"hat":"tac"}}']) assert.deepEqual(parseState(raw), empty);
   const old = parseState('{"profile":{"name":"Aysel","avatar":"ofi","grade":3},"events":[{"kind":"read","ref":"az-3-isim","at":5}]}');
   assert.equal(old.profile?.name, "Aysel"); assert.equal(old.events.length, 1); assert.equal(old.look.hat, "yox");
+  // A picture that was removed from the site becomes the girl; the name stays.
+  assert.deepEqual(parseState('{"profile":{"name":"Aysel","avatar":"sehrbaz","grade":3}}').profile, { name: "Aysel", avatar: "qiz", grade: 3 });
 });

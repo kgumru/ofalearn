@@ -1399,13 +1399,7 @@ var AVATARS = [
 	"ulduz",
 	"raket",
 	"kubok",
-	"qesr",
-	"kesfiyyatci",
-	"xeyalperest",
-	"astronavt",
-	"kitabsever",
-	"cempion",
-	"sehrbaz"
+	"qesr"
 ];
 var GAME_IDS = [
 	"riyaziyyat",
@@ -1642,9 +1636,9 @@ function parseState(raw) {
 		const owned = Array.isArray(d.owned) ? ITEMS.filter((i) => d.owned.includes(i.id)).map((i) => i.id) : [];
 		const worn = (kind, fallback) => ITEMS.find((i) => i.kind === kind && i.id === d.look?.[kind] && owns(owned, i.id))?.id ?? fallback;
 		return {
-			profile: p && typeof p.name === "string" && p.name.trim() && AVATARS.includes(p.avatar) ? {
+			profile: p && typeof p.name === "string" && p.name.trim() ? {
 				name: p.name.slice(0, 20),
-				avatar: p.avatar,
+				avatar: AVATARS.includes(p.avatar) ? p.avatar : "qiz",
 				grade: 3
 			} : null,
 			events: Array.isArray(d.events) ? d.events.filter(isEvent) : [],
