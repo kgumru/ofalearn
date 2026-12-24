@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useParams } from "react-router";
 import { MyOfi } from "@/components/brand/MyOfi";
 import { LessonTabs } from "@/components/lesson/LessonTabs";
+import { Pictures } from "@/components/lesson/WordArt";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Card, ProgressBar } from "@/components/ui/Card";
 import { Icon } from "@/components/ui/Icon";
@@ -45,7 +46,7 @@ function Reader({ subject, lesson }: { subject: Subject; lesson: Lesson }) {
       <motion.div key={step} initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.25 }} aria-live="polite">
         <Card className="grid gap-5 sm:p-9">
           <h2 className="section-title">{card.title}</h2>
-          {card.visual && <p className="rounded-3xl bg-panel px-4 py-7 text-center font-display text-[clamp(1.5rem,1.1rem+2vw,2.4rem)] font-medium leading-snug text-royal">{card.visual}</p>}
+          {card.visual && <p className="rounded-3xl bg-panel px-4 py-7 text-center font-display text-[clamp(1.5rem,1.1rem+2vw,2.4rem)] font-medium leading-snug text-royal"><span className={card.big ? "text-[2.2em]" : ""}><Pictures text={card.visual} /></span></p>}
           <p className="text-xl leading-relaxed">{card.text}</p>
           {card.say && canSpeak && <Button look="outline" className="justify-self-start" onClick={() => speakEnglish(card.say!)}><Icon name="sound" />İngiliscə dinlə</Button>}
         </Card>

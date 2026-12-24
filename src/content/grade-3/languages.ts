@@ -22,7 +22,7 @@ export const azdili: Subject = {
 };
 
 export const ingilis: Subject = {
-  id: "ingilis", name: "İngilis dili", about: "İlk cümlələr və yeni sözlər",
+  id: "ingilis", name: "İngilis dili", about: "Yeni sözlər və şəkillər",
   topics: [
     { title: "Unit 4", lessons: [
       { id: "ing-3-tobe", title: "am, is, are", about: "Kiməm? Kimdir?", cards: [
@@ -34,12 +34,6 @@ export const ingilis: Subject = {
       { id: "ing-3-yer", title: "in, on, under", about: "Pişik haradadır?", cards: [
         { title: "Harada?", text: "In: içində. On: üstündə. Under: altında.", visual: "in · on · under", say: "in, on, under" },
         { title: "Nümunə", text: "\"The cat is under the table.\" Pişik stolun altındadır.", visual: "🐱", say: "The cat is under the table." },
-      ] },
-    ] },
-    { title: "Unit 3", lessons: [
-      { id: "ing-3-geyim", title: "Bədən və geyim", about: "Head, shoulders, knees and toes", cards: [
-        { title: "Bədən üzvləri", text: "Baş: head. Əl: hand. Ayaq: foot. Göz: eye. Burun: nose.", visual: "👁️ 👃 ✋ 🦶", say: "head, hand, foot, eye, nose" },
-        { title: "Geyimlər", text: "Papaq: hat. Köynək: shirt. Ayaqqabı: shoes. Gödəkçə: jacket.", visual: "🎩 👕 👟 🧥", say: "hat, shirt, shoes, jacket" },
       ] },
     ] },
   ],

@@ -4,6 +4,8 @@ type Base = {
   e: string;
   /** Large visual shown above the question */
   v?: string;
+  /** Shows v as a large picture */
+  big?: boolean;
   /** English text the browser can read aloud */
   say?: string;
 };
@@ -46,7 +48,7 @@ export function scramble(r: Rng, w: string[]) {
   return s.join("|") === w.join("|") ? [...w.slice(1), w[0]] : s;
 }
 
-type Extra = Pick<Base, "v" | "say">;
+type Extra = Pick<Base, "v" | "big" | "say">;
 export const builders = (r: Rng) => ({
   c: (q: string, right: string | number, wrong: (string | number)[], e: string, x: Extra = {}): ChoiceQ => {
     const o = r.shuffle([right, ...wrong].map(String));

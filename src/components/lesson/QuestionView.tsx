@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { isPicture, Pictures } from "@/components/lesson/WordArt";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { useLater } from "@/hooks/useLater";
@@ -9,14 +10,16 @@ type Props<T> = { q: T; done: boolean; reveal: boolean; answer: (a: Answer) => v
 
 const BOX = "flex min-h-14 w-full items-center justify-center gap-2 rounded-button border-3 px-4 py-2 text-center text-lg font-bold transition";
 const LOOK = { idle: "border-line bg-white hover:border-violet hover:bg-panel", on: "border-royal bg-panel", right: "border-fresh bg-fresh/15 text-fresh-deep", wrong: "border-bubble bg-bubble/10 text-bubble-deep", off: "border-line bg-white opacity-60" };
+/** Pictures and single letters are easier to see when large */
+const size = (s: string) => (isPicture(s) ? "text-4xl!" : s.length === 1 ? "text-2xl!" : "");
 
 function Choice({ q, done, reveal, answer }: Props<ChoiceQ>) {
   const [picked, setPicked] = useState<number | null>(null);
   return (
-    <div className={`grid gap-3 ${q.o.every((o) => o.length <= 14) ? "grid-cols-2" : ""}`}>
+    <div className={`grid gap-3 ${q.o.every((o) => o.length <= 14 || isPicture(o)) ? "grid-cols-2" : ""}`}>
       {q.o.map((o, i) => {
         const look = !done ? "idle" : i === q.a && (reveal || i === picked) ? "right" : i === picked ? "wrong" : "off";
-        return <button key={o} type="button" disabled={done} onClick={() => { setPicked(i); answer(i); }} className={`${BOX} ${LOOK[look]}`}>{o}{look === "right" && <Icon name="check" />}{look === "wrong" && <Icon name="close" />}</button>;
+        return <button key={o} type="button" disabled={done} onClick={() => { setPicked(i); answer(i); }} className={`${BOX} ${size(o)} ${LOOK[look]}`}><span><Pictures text={o} /></span>{look === "right" && <Icon name="check" />}{look === "wrong" && <Icon name="close" />}</button>;
       })}
     </div>
   );
@@ -78,8 +81,8 @@ function Match({ q, done, answer }: Props<MatchQ>) {
     <div className="grid gap-3">
       <p className="text-soft">Əvvəl soldan, sonra sağdan seç.</p>
       <div className="grid grid-cols-2 gap-2 sm:gap-3">
-        <div className="grid min-w-0 content-start gap-3">{q.p.map(([l], i) => <button key={l} type="button" aria-pressed={left === i} disabled={done || found.includes(i)} className={`${BOX} max-sm:px-1.5! [overflow-wrap:anywhere] ${LOOK[found.includes(i) ? "right" : left === i ? "on" : "idle"]}`} onClick={() => setLeft(i)}>{l}</button>)}</div>
-        <div className="grid min-w-0 content-start gap-3">{q.r.map((r) => { const got = found.some((i) => q.p[i][1] === r); return <button key={r} type="button" disabled={done || got} className={`${BOX} max-sm:px-1.5! [overflow-wrap:anywhere] ${LOOK[got ? "right" : miss === r ? "wrong" : "idle"]}`} onClick={() => tryRight(r)}>{r}</button>; })}</div>
+        <div className="grid min-w-0 content-start gap-3">{q.p.map(([l], i) => <button key={l} type="button" aria-pressed={left === i} disabled={done || found.includes(i)} className={`${BOX} max-sm:px-1.5! [overflow-wrap:anywhere] ${size(l)} ${LOOK[found.includes(i) ? "right" : left === i ? "on" : "idle"]}`} onClick={() => setLeft(i)}><span><Pictures text={l} /></span></button>)}</div>
+        <div className="grid min-w-0 content-start gap-3">{q.r.map((r) => { const got = found.some((i) => q.p[i][1] === r); return <button key={r} type="button" disabled={done || got} className={`${BOX} max-sm:px-1.5! [overflow-wrap:anywhere] ${size(r)} ${LOOK[got ? "right" : miss === r ? "wrong" : "idle"]}`} onClick={() => tryRight(r)}><span><Pictures text={r} /></span></button>; })}</div>
       </div>
     </div>
   );

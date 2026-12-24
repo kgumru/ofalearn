@@ -5,6 +5,8 @@ export type LessonCard = {
   text: string;
   /** Large example shown under the title */
   visual?: string;
+  /** Shows the visual as a large picture */
+  big?: boolean;
   /** English text the browser can read aloud */
   say?: string;
 };

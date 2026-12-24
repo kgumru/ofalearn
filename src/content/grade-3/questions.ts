@@ -1,6 +1,7 @@
 import { builders, rng, type Builders, type Question, type Rng } from "../../utils/questions.ts";
 import { ARTS } from "./questions-arts.ts";
 import { LIFE_QUESTIONS } from "./questions-heyat.ts";
+import { ENGLISH_QUESTIONS } from "./questions-ingilis.ts";
 import { TECH_QUESTIONS } from "./questions-informatika.ts";
 
 /** Four exercises and five test questions for every lesson. Sums get new numbers each time. */
@@ -15,6 +16,7 @@ const QUESTIONS: Record<string, Set2> = {
   ...ARTS,
   ...LIFE_QUESTIONS,
   ...TECH_QUESTIONS,
+  ...ENGLISH_QUESTIONS,
   // ---------- Riyaziyyat ----------
   "riy-3-cedvel": {
     practice: ({ c, n, m }, r) => {
@@ -157,21 +159,6 @@ const QUESTIONS: Record<string, Set2> = {
       c("\"Where is my bag?\" nə deməkdir?", "Çantam haradadır?", ["Çantam nədir?", "Çantam kimindir?"], "Where: harada.", { say: "Where is my bag?" }),
       o("Cümlə qur: Papaq stulun üstündədir.", ["The", "hat", "is", "on", "the", "chair"], "The hat is on the chair.", { say: "The hat is on the chair." }),
       c("\"On\" nə deməkdir?", "üstündə", ["altında", "içində"], "On: üstündə.", { say: "on" }),
-    ],
-  },
-  "ing-3-geyim": {
-    practice: ({ c, m, o }) => [
-      c("\"Hand\" nədir?", "Əl", ["Baş", "Ayaq", "Göz"], "Hand: əl.", { say: "hand" }),
-      m("Geyimləri birləşdir.", [["shoes", "👟"], ["hat", "🎩"], ["shirt", "👕"], ["jacket", "🧥"]], "Əla geyindik!"),
-      c("Nə ilə görürük?", "eyes", ["nose", "hands"], "Eyes: gözlər.", { v: "👀" }),
-      o("Cümlə qur: Mənim papağım qırmızıdır.", ["My", "hat", "is", "red"], "My hat is red.", { say: "My hat is red." }),
-    ],
-    quiz: ({ c }) => [
-      c("\"Head\" nədir?", "Baş", ["Əl", "Burun", "Ayaq"], "Head: baş.", { say: "head" }),
-      c("Ayağımıza nə geyinirik?", "shoes", ["hat", "shirt"], "Shoes: ayaqqabı.", { v: "🦶" }),
-      c("\"Burun\" ingiliscə necədir?", "nose", ["eye", "hand"], "Nose: burun.", { v: "👃" }),
-      c("Soyuq havada nə geyinirik?", "jacket", ["T-shirt", "shorts"], "Jacket isti saxlayır.", { v: "❄️" }),
-      c("\"Shirt\" nədir?", "Köynək", ["Papaq", "Ayaqqabı"], "Shirt: köynək.", { say: "shirt" }),
     ],
   },
 

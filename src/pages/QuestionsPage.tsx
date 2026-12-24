@@ -4,6 +4,7 @@ import { useParams } from "react-router";
 import { MyOfi } from "@/components/brand/MyOfi";
 import { LessonTabs } from "@/components/lesson/LessonTabs";
 import { QuestionView } from "@/components/lesson/QuestionView";
+import { Pictures } from "@/components/lesson/WordArt";
 import { Button, ButtonLink } from "@/components/ui/Button";
 import { Card, ProgressBar } from "@/components/ui/Card";
 import { Icon } from "@/components/ui/Icon";
@@ -64,7 +65,7 @@ function Runner({ subject, lesson, mode, again }: { subject: Subject; lesson: Le
       <motion.div key={i} initial={{ opacity: 0, x: 12 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.25 }}>
         <Card className="grid gap-5 sm:p-8">
           <h2 className="text-2xl">{q.q}</h2>
-          {q.v && <p className="rounded-3xl bg-panel px-4 py-5 text-center font-display text-[clamp(1.6rem,1.2rem+2vw,2.6rem)] font-medium text-royal">{q.v}</p>}
+          {q.v && <p className="rounded-3xl bg-panel px-4 py-5 text-center font-display text-[clamp(1.6rem,1.2rem+2vw,2.6rem)] font-medium text-royal"><span className={q.big ? "text-[2em]" : ""}><Pictures text={q.v} /></span></p>}
           {q.say && canSpeak && (q.t !== "order" || (verdict !== null && !retry)) && <Button look="outline" className="justify-self-start" onClick={() => speakEnglish(q.say!)}><Icon name="sound" />İngiliscə dinlə</Button>}
           <QuestionView key={`${i}-${tries - (verdict !== null ? 1 : 0)}`} q={q} done={verdict !== null} reveal={!retry}
             answer={(a) => { const ok = isCorrect(q, a); setVerdict(ok); setTries(tries + 1); setAnswers([...answers, a]); if (ok) setScore(score + 1); }} />
@@ -76,7 +77,7 @@ function Runner({ subject, lesson, mode, again }: { subject: Subject; lesson: Le
             <MyOfi size={84} mood={verdict ? "wow" : "kind"} />
             <div className="min-w-0 flex-1 basis-52">
               <strong className="font-display text-xl font-semibold">{verdict ? PRAISE[i % PRAISE.length] : retry ? "Hələ alınmadı. Bir də düşün!" : "Az qaldı! Birlikdə baxaq."}</strong>
-              {!verdict && !retry && <p>Düzgün cavab: <b>{answerText(q)}</b></p>}
+              {!verdict && !retry && <p>Düzgün cavab: <b><Pictures text={answerText(q)} /></b></p>}
               {!retry && <p>{q.e}</p>}
             </div>
             <Button ref={go} size="lg" className="scroll-mb-28" onClick={next}>{retry ? "Bir də cəhd et" : last ? "Nəticəyə bax" : "Davam et"}</Button>
