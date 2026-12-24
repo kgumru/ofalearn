@@ -1,4 +1,5 @@
-import { type ReactNode } from "react";
+import type { ReactNode } from "react";
+import { artLabel, drawArt } from "@/components/lesson/ArtDrawings";
 
 // Pictures for things that have no clear emoji (Windows shows flags as letters). Content writes them in braces, for example {chin}.
 const PALE = "#ddd2f7", LINE = "#8b74cf", HOT = "#ff7a1a", INK = "#2e1065";
@@ -78,7 +79,7 @@ function draw(name: string): ReactNode {
     case "cold": return heat(8, "#60a5fa", <path d="m60 60 4-4 4 4 4-4 4 4 4-4" />);
     case "flag": return flag;
     case "open": case "close": return door(name === "open");
-    default: return null;
+    default: return drawArt(name);
   }
 }
 
@@ -88,7 +89,7 @@ export function Pictures({ text }: { text: string }) {
   return <>{text.split("\n").map((row, i, rows) => (
     <span key={i} className={rows.length > 1 ? `block ${isPicture(row) ? "text-[1.8em] leading-tight" : ""}` : undefined}>{row.split(/(\{\w+\})/).map((part, k) => {
       const name = /^\{(\w+)\}$/.exec(part)?.[1];
-      return name ? <svg key={k} role="img" aria-label={LABELS[name]} viewBox="0 0 100 100" className="inline-block size-[1.7em] align-middle">{draw(name)}</svg> : part;
+      return name ? <svg key={k} role="img" aria-label={LABELS[name] ?? artLabel(name)} viewBox="0 0 100 100" className="inline-block size-[1.7em] align-middle">{draw(name)}</svg> : part;
     })}</span>
   ))}</>;
 }

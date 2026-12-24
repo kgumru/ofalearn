@@ -11,6 +11,8 @@ export type LessonCard = {
   say?: string;
   /** Short tune the child can play, see utils/tune.ts */
   tune?: string;
+  /** Something to try: mixing paints or making a carpet pattern */
+  tool?: "mix" | "carpet";
   /** Shows a metallophone to play on */
   bars?: boolean;
 };

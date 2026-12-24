@@ -58,113 +58,36 @@ var incesenet = {
 	id: "incesenet",
 	name: "Təsviri incəsənət",
 	about: "Rənglər, naxışlar və rəsm",
-	topics: [
-		{
-			title: "Təbiətin emalatxanasında",
-			lessons: [{
-				id: "inc-3-reng",
-				title: "Rənglərin sirri",
-				about: "Qarışıq, isti və soyuq rənglər",
-				cards: [
-					{
-						title: "Əsas və qarışıq rənglər",
-						text: "Sarı, qırmızı və göy əsas rənglərdir. Onları qarışdıranda yeni rənglər yaranır: narıncı, yaşıl, bənövşəyi.",
-						visual: "🟡 + 🔵 = 🟢"
-					},
-					{
-						title: "İsti və soyuq rənglər",
-						text: "Qırmızı, narıncı və sarı günəşi, odu xatırladır. Bunlar isti rənglərdir. Göy və bənövşəyi buzu, dənizi xatırladır. Bunlar soyuq rənglərdir.",
-						visual: "☀️ 🟠 · ❄️ 🔵"
-					},
-					{
-						title: "Kontrast rənglər",
-						text: "Bir-birindən kəskin fərqlənən rənglərə kontrast rənglər deyilir. Yanaşı duranda ikisi də daha parlaq görünür.",
-						visual: "🔴 🟢 · 🟡 🟣 · 🔵 🟠"
-					}
-				]
-			}]
-		},
-		{
-			title: "İnsan təbiətdən öyrənir",
-			lessons: [{
-				id: "inc-3-xalca",
-				title: "Xalçalar və naxışlar",
-				about: "İlmə-ilmə gözəllik",
-				cards: [
-					{
-						title: "Xalça necə toxunur?",
-						text: "Xalçanı hana adlanan dəzgahda yun iplərdən toxuyurlar. Uzununa çəkilən iplər ərişdir. Ərişə bağlanan kiçik düyünə ilmə deyilir.",
-						visual: "hana · əriş · ilmə"
-					},
-					{
-						title: "Naxış və ornament",
-						text: "Naxış ardıcıl təkrarlananda ornament yaranır. Forma və rənglərin növbələşməsi ritmdir. Ritm yalnız musiqidə yox, rəsmdə də var!",
-						visual: "🔷🔶🔷🔶🔷🔶"
-					},
-					{
-						title: "Lətif Kərimov",
-						text: "Lətif Kərimov məşhur xalçaçı rəssamımızdır. O, çoxlu xalça naxışı yaradıb. Bakıda Xalça Muzeyi onun təşəbbüsü ilə açılıb.",
-						visual: "🏛️"
-					}
-				]
-			}]
-		},
-		{
-			title: "Sənətkarın emalatxanasında",
-			lessons: [{
-				id: "inc-3-janr",
-				title: "Rəssam nə çəkir?",
-				about: "Portret, mənzərə, natürmort",
-				cards: [
-					{
-						title: "Üç janr",
-						text: "Portretdə insan, mənzərədə təbiət, natürmortda isə əşyalar, meyvələr və güllər çəkilir.",
-						visual: "👧 · 🏞️ · 🍎"
-					},
-					{
-						title: "Rəngkarlıq və qrafika",
-						text: "Boyalarla çəkilən əsər rəngkarlıqdır. Karandaş, kömür və ya qələmlə, xətlərlə çəkilən əsər qrafikadır.",
-						visual: "🖌️ · ✏️"
-					},
-					{
-						title: "Yaxın və uzaq",
-						text: "Yaxındakı əşya böyük və aydın görünür. Uzaqdakı isə kiçik və solğun görünür. Rəsm çəkəndə bunu yadda saxla!",
-						visual: "🌳 🌳 🌲"
-					},
-					{
-						title: "Kompozisiya",
-						text: "Rəsmin hissələrini vərəqdə düzgün yerləşdirmək kompozisiyadır. Rəsm nə çox böyük, nə çox kiçik olmalı, nə də kənara sürüşməlidir.",
-						visual: "🖼️"
-					}
-				]
-			}]
-		},
-		{
-			title: "Paytaxtımızın incəsənəti",
-			lessons: [{
-				id: "inc-3-seher",
-				title: "Şəhərin inciləri",
-				about: "Memarlıq, heykəl və muzey",
-				cards: [
-					{
-						title: "Memarlıq inciləri",
-						text: "Qız qalası və Şirvanşahlar sarayı İçərişəhərdədir. Binaların görünüşünü düşünən sənətkara memar deyilir.",
-						visual: "🏰"
-					},
-					{
-						title: "Heykəl və abidə",
-						text: "Heykəl daşdan, metaldan və ya gildən düzəldilən həcmli təsvirdir. Tarixi şəxsə həsr olunan heykəl abidədir. Onun altlığına pyedestal deyilir.",
-						visual: "🗿"
-					},
-					{
-						title: "Muzey",
-						text: "Muzeydə qiymətli əsərlər saxlanılır və göstərilir. Orada nümayiş olunan əşyaya eksponat deyilir. Muzeydə sakit danışır, eksponatlara toxunmuruq.",
-						visual: "🏛️ 🤫"
-					}
-				]
-			}]
-		}
-	]
+	topics: [{
+		title: "Sənətkarın emalatxanasında",
+		lessons: [{
+			id: "inc-3-janr",
+			title: "Rəssam nə çəkir?",
+			about: "Portret, mənzərə, natürmort",
+			cards: [
+				{
+					title: "Üç janr",
+					text: "Portretdə insan, mənzərədə təbiət, natürmortda isə əşyalar, meyvələr və güllər çəkilir.",
+					visual: "👧 · 🏞️ · 🍎"
+				},
+				{
+					title: "Rəngkarlıq və qrafika",
+					text: "Boyalarla çəkilən əsər rəngkarlıqdır. Karandaş, kömür və ya qələmlə, xətlərlə çəkilən əsər qrafikadır.",
+					visual: "🖌️ · ✏️"
+				},
+				{
+					title: "Yaxın və uzaq",
+					text: "Yaxındakı əşya böyük və aydın görünür. Uzaqdakı isə kiçik və solğun görünür. Rəsm çəkəndə bunu yadda saxla!",
+					visual: "🌳 🌳 🌲"
+				},
+				{
+					title: "Kompozisiya",
+					text: "Rəsmin hissələrini vərəqdə düzgün yerləşdirmək kompozisiyadır. Rəsm nə çox böyük, nə çox kiçik olmalı, nə də kənara sürüşməlidir.",
+					visual: "🖼️"
+				}
+			]
+		}]
+	}]
 };
 var texnologiya = {
 	id: "texnologiya",
@@ -299,45 +222,95 @@ var lessonsOfSubject = (prefix) => (id, title, about, ...cards) => ({
 	cards
 });
 // src/content/grade-3/heyat.ts
-var lesson$3 = lessonsOfSubject("hey");
+var lesson$4 = lessonsOfSubject("hey");
 /** Həyat bilgisi lessons by unit of the school book. The explanations are our own; byBook puts them in the order of the book. */
 var LIFE = {
 	"Mən və cəmiyyət": [
-		lesson$3("huquq", "Hüquqlarımız", "Hər uşağın haqqı var", card("Hüquq nədir?", "📚 🏥 ⚽", "Hüquq hər insana məxsus olan haqdır. Sənin təhsil almaq, sağlamlığını qorumaq, istirahət etmək və oynamaq hüququn var."), card("Hüquq və vəzifə", "hüquq + vəzifə", "Hüququn yanında vəzifə də var. Təhsil almaq hüququndur, dərslərini oxumaq isə vəzifəndir. Öz hüququnu qoruyanda başqasının hüququnu da unutma."), card("Hüquq pozulsa", "🗣️ → 🤝", "Kimsə səni dərsdən yayındırırsa, incidirsə və ya dincəlməyə qoymursa, susma. Etibar etdiyin böyüyə, məsələn, valideyninə və ya sinif rəhbərinə danış.")),
-		lesson$3("keyfiyyet", "Müsbət keyfiyyətlərimiz", "İçimizdəki gözəl güclər", card("Keyfiyyət nədir?", "mehriban · səbirli · cəsarətli", "Keyfiyyət insanın xasiyyətini göstərir. Mehribanlıq, səbir, cəsarət və təvazökarlıq müsbət keyfiyyətlərdir."), card("Təvazökar, yoxsa lovğa?", "🏆 🙂", "Təvazökar insan uğuru ilə öyünmür, dostlarını da tərifləyir. Lovğa insan isə özünü hamıdan üstün sayır."), card("Səbri necə böyüdək?", "dayan → nəfəs al → düşün", "Hirslənəndə dayan, dərindən nəfəs al və düşün: hərəkətim başqasına necə təsir edəcək? Səhvini boynuna almaq da cəsarətdir.")),
-		lesson$3("dinlemek", "Eşitmək və dinləmək", "Qulaqla eşit, diqqətlə dinlə", card("Fərq nədədir?", "👂 və 💭", "Eşitmək səsin qulağımıza çatmasıdır. Dinləmək isə diqqət yetirib mənanı anlamaqdır. Pəncərədən maşın səsini eşidirik, dostumuzu isə dinləyirik."), card("Yaxşı dinləyici", "👀 🤫 ❓", "Yaxşı dinləyici danışana baxır, sözünü kəsmir, sonra sual verir: “Niyə belə düşünürsən?”"), card("Fikirlər fərqli ola bilər", "☀️ 🙂 ❄️", "Sən yayı sevirsən, dostun qışı. Razılaşmaya bilərsən, amma onun fikrinə hörmət et. Dinləmək fikrini dəyişmək demək deyil.")),
-		lesson$3("dost", "Biz və dostlarımız", "Əsl dost necə olur?", card("Tanış və dost", "👋 🤗", "Görəndə salamlaşdığımız insanlar tanışlarımızdır. Dost isə sevincini və kədərini bölüşdüyün, etibar etdiyin insandır."), card("Dost nə edir?", "kömək · sədaqət · düzlük", "Dost çətin gündə yanında olur, sözünün üstündə durur və səni aldatmır. Səhvini görəndə bunu mehribanlıqla sənə deyir."), card("Dostluğu qoruyaq", "😕 → 💬 → 😊", "Dostlar bəzən inciyir. Sakitcə danış, onu dinlə, səhvin varsa, üzr istə. Tapşırığı dostunun yerinə yazmaq kömək deyil, başa salmaq köməkdir.")),
-		lesson$3("birge", "Birlikdə yaşamaq", "Bir əldə çox güc", card("Cəmiyyət nədir?", "ailə · sinif · məhəllə", "İnsanlar birlikdə yaşayır, işləyir və əylənir. Ümumi məqsədi olan, bir-birinə bağlı insanlar cəmiyyət yaradır. Sinfin də balaca bir cəmiyyətdir."), card("Birlikdə asandır", "🐜 🐜 🐜", "Bir qarışqa iri qırıntını tərpədə bilmir, bir neçəsi isə onu yuvaya aparır. İnsanlar da işi bölüşəndə çətin iş asanlaşır."), card("Qaydalar hamı üçündür", "növbə · kömək · hörmət", "Birlikdə yaşamaq üçün qaydalara ehtiyac var: növbəni gözləmək, ətrafı təmiz saxlamaq, köməyə ehtiyacı olana əl uzatmaq.")),
-		lesson$3("milli", "Milli birlik", "Xalq bir olanda", card("Milli birlik", "bir xalq · bir Vətən", "Xalqın çətin anda bir yerə toplaşıb bir məqsəd üçün çalışması milli birlikdir. “El bir olsa, dağ oynadar yerindən” deyirik."), card("17 noyabr", "1988", "17 noyabr Milli Dirçəliş Günüdür. 1988-ci ildə Topxana meşəsinin qırılması xəbərinə görə insanlar Bakının mərkəzi meydanına toplaşdı və azadlıq tələb etdi. Həmin yer indi Azadlıq meydanı adlanır."), card("Zəfər Günü", "8 noyabr", "2020-ci ildə Vətən müharibəsində xalqımız yenə birləşdi. “Dəmir yumruq” birliyin rəmzi oldu. 8 noyabrda Zəfər Gününü qeyd edirik."))
+		lesson$4("huquq", "Hüquqlarımız", "Hər uşağın haqqı var", card("Hüquq nədir?", "📚 🏥 ⚽", "Hüquq hər insana məxsus olan haqdır. Sənin təhsil almaq, sağlamlığını qorumaq, istirahət etmək və oynamaq hüququn var."), card("Hüquq və vəzifə", "hüquq + vəzifə", "Hüququn yanında vəzifə də var. Təhsil almaq hüququndur, dərslərini oxumaq isə vəzifəndir. Öz hüququnu qoruyanda başqasının hüququnu da unutma."), card("Hüquq pozulsa", "🗣️ → 🤝", "Kimsə səni dərsdən yayındırırsa, incidirsə və ya dincəlməyə qoymursa, susma. Etibar etdiyin böyüyə, məsələn, valideyninə və ya sinif rəhbərinə danış.")),
+		lesson$4("keyfiyyet", "Müsbət keyfiyyətlərimiz", "İçimizdəki gözəl güclər", card("Keyfiyyət nədir?", "mehriban · səbirli · cəsarətli", "Keyfiyyət insanın xasiyyətini göstərir. Mehribanlıq, səbir, cəsarət və təvazökarlıq müsbət keyfiyyətlərdir."), card("Təvazökar, yoxsa lovğa?", "🏆 🙂", "Təvazökar insan uğuru ilə öyünmür, dostlarını da tərifləyir. Lovğa insan isə özünü hamıdan üstün sayır."), card("Səbri necə böyüdək?", "dayan → nəfəs al → düşün", "Hirslənəndə dayan, dərindən nəfəs al və düşün: hərəkətim başqasına necə təsir edəcək? Səhvini boynuna almaq da cəsarətdir.")),
+		lesson$4("dinlemek", "Eşitmək və dinləmək", "Qulaqla eşit, diqqətlə dinlə", card("Fərq nədədir?", "👂 və 💭", "Eşitmək səsin qulağımıza çatmasıdır. Dinləmək isə diqqət yetirib mənanı anlamaqdır. Pəncərədən maşın səsini eşidirik, dostumuzu isə dinləyirik."), card("Yaxşı dinləyici", "👀 🤫 ❓", "Yaxşı dinləyici danışana baxır, sözünü kəsmir, sonra sual verir: “Niyə belə düşünürsən?”"), card("Fikirlər fərqli ola bilər", "☀️ 🙂 ❄️", "Sən yayı sevirsən, dostun qışı. Razılaşmaya bilərsən, amma onun fikrinə hörmət et. Dinləmək fikrini dəyişmək demək deyil.")),
+		lesson$4("dost", "Biz və dostlarımız", "Əsl dost necə olur?", card("Tanış və dost", "👋 🤗", "Görəndə salamlaşdığımız insanlar tanışlarımızdır. Dost isə sevincini və kədərini bölüşdüyün, etibar etdiyin insandır."), card("Dost nə edir?", "kömək · sədaqət · düzlük", "Dost çətin gündə yanında olur, sözünün üstündə durur və səni aldatmır. Səhvini görəndə bunu mehribanlıqla sənə deyir."), card("Dostluğu qoruyaq", "😕 → 💬 → 😊", "Dostlar bəzən inciyir. Sakitcə danış, onu dinlə, səhvin varsa, üzr istə. Tapşırığı dostunun yerinə yazmaq kömək deyil, başa salmaq köməkdir.")),
+		lesson$4("birge", "Birlikdə yaşamaq", "Bir əldə çox güc", card("Cəmiyyət nədir?", "ailə · sinif · məhəllə", "İnsanlar birlikdə yaşayır, işləyir və əylənir. Ümumi məqsədi olan, bir-birinə bağlı insanlar cəmiyyət yaradır. Sinfin də balaca bir cəmiyyətdir."), card("Birlikdə asandır", "🐜 🐜 🐜", "Bir qarışqa iri qırıntını tərpədə bilmir, bir neçəsi isə onu yuvaya aparır. İnsanlar da işi bölüşəndə çətin iş asanlaşır."), card("Qaydalar hamı üçündür", "növbə · kömək · hörmət", "Birlikdə yaşamaq üçün qaydalara ehtiyac var: növbəni gözləmək, ətrafı təmiz saxlamaq, köməyə ehtiyacı olana əl uzatmaq.")),
+		lesson$4("milli", "Milli birlik", "Xalq bir olanda", card("Milli birlik", "bir xalq · bir Vətən", "Xalqın çətin anda bir yerə toplaşıb bir məqsəd üçün çalışması milli birlikdir. “El bir olsa, dağ oynadar yerindən” deyirik."), card("17 noyabr", "1988", "17 noyabr Milli Dirçəliş Günüdür. 1988-ci ildə Topxana meşəsinin qırılması xəbərinə görə insanlar Bakının mərkəzi meydanına toplaşdı və azadlıq tələb etdi. Həmin yer indi Azadlıq meydanı adlanır."), card("Zəfər Günü", "8 noyabr", "2020-ci ildə Vətən müharibəsində xalqımız yenə birləşdi. “Dəmir yumruq” birliyin rəmzi oldu. 8 noyabrda Zəfər Gününü qeyd edirik."))
 	],
 	"İnsan və sağlamlıq": [
-		lesson$3("fosil", "Canlılar və fosillər", "Həyatın əlamətləri və qədim izlər", card("Canlını necə tanıyaq?", "🌱 🐦 🧒", "Bütün canlılar qidalanır, nəfəs alır, böyüyür, çoxalır, hərəkət edir və ətrafdakı dəyişikliyə cavab verir. Bunlar həyati proseslərdir."), card("Cavab vermək", "✋ → 🌿", "Küsdüm gülünə toxunanda yarpaqlarını yığır. Sən də isti əşyaya toxunanda əlini dərhal çəkirsən. Bu, qıcıqlanmadır."), card("Fosil nədir?", "🦴 🐚 🦖", "Fosillər çox qədimdə yaşamış canlıların qorunub qalan qalıqları və izləridir. Alimlər onlara baxıb dinozavrların necə göründüyünü öyrənirlər.")),
-		lesson$3("skelet", "Skelet və əzələlər", "Bədənin dayağı və mühərriki", card("Skelet", "🦴", "Sümüklər birləşib skeleti əmələ gətirir. Skelet bədəni dik saxlayır, ona forma verir. Böyüklərin bədənində 206 sümük var."), card("Qoruyucu sümüklər", "kəllə → beyin · qabırğa → ürək", "Kəllə beyni qoruyur. Qabırğalar isə ürəyi və ağciyərləri bir qəfəs kimi əhatə edir."), card("Əzələlər", "yığılır ↔ boşalır", "Əzələlər yığılıb boşalaraq sümükləri hərəkət etdirir. Qolunu bükəndə bir əzələ yığılır, o biri boşalır. Ürək də əzələli orqandır.")),
-		lesson$3("qidalanma", "Sağlamlıq və qidalanma", "Bədənin yanacağı", card("Qida qrupları", "🍞 🥦 🍎 🥛 🐟", "Çörək və taxıl enerji verir. Süd və pendir sümükləri, ət, balıq və yumurta böyüməyi dəstəkləyir. Meyvə-tərəvəz vitaminlə doludur."), card("Qida piramidası", "altda çox · üstdə az", "Piramidanın geniş altındakı qidalardan çox, dar üstündəkilərdən az yeyirik. Yağlı və şirin yeməklər ən üstdədir."), card("Dişlər və yuxu", "🦷 😴 ⚽", "Dişlərini səhər və axşam fırçala. Şirniyyat dişlərin çürüməsinə səbəb ola bilər. Məktəbli gecə 9–12 saat yatmalı, gündüz isə hərəkət etməlidir.")),
-		lesson$3("qida", "Qida məhsulları", "Etiketi oxuyan detektiv", card("Tarixə bax", "istehsal → son istifadə", "Qabın üstündə məhsulun nə vaxt hazırlandığı və nə vaxta qədər yararlı olduğu yazılır. Vaxtı keçibsə, onu yemə."), card("Görünüşü də danışır", "əzik · şişkin · kifli", "Qabı şişibsə, qapağı açıqdırsa və ya üstündə kif varsa, tarixi keçməsə də, məhsul xarabdır. Belə qida zəhərləyə bilər."), card("Düzgün saxlayaq", "🥛 → soyuducu", "Süd, ət və balıq soyuducuda saxlanır. Qidanı yuyucu maddələrdən ayrı qoy. Yeməkdən sonra ürəyin bulanır və ya qarnın ağrıyırsa, dərhal böyüklərə de.")),
-		lesson$3("xestelik", "Xəstəlik və sağlamlıq", "Mikroblara yol yoxdur!", card("Xəstəliyin əlamətləri", "🤒 🤧", "Öskürək, asqırma, yüksək hərarət, səpgi, halsızlıq xəstəliyin əlaməti ola bilər. Belə olanda böyüklərə de. Müalicəni həkim təyin edir."), card("Necə yayılır?", "🤧 → 🧍", "Bəzi xəstəliklər gözlə görünməyən mikroblarla yayılır. Asqıranda ağzını və burnunu salfetlə və ya dirsəyinlə ört. Xəstə adamla məsafə saxla."), card("Özümüzü qoruyaq", "🧼 💧 20 saniyə", "Əllərini sabunla ən azı 20 saniyə yu. Yaxşı yat, düzgün qidalan, havaya uyğun geyin. Dərmanı özbaşına içmək olmaz."))
+		lesson$4("fosil", "Canlılar və fosillər", "Həyatın əlamətləri və qədim izlər", card("Canlını necə tanıyaq?", "🌱 🐦 🧒", "Bütün canlılar qidalanır, nəfəs alır, böyüyür, çoxalır, hərəkət edir və ətrafdakı dəyişikliyə cavab verir. Bunlar həyati proseslərdir."), card("Cavab vermək", "✋ → 🌿", "Küsdüm gülünə toxunanda yarpaqlarını yığır. Sən də isti əşyaya toxunanda əlini dərhal çəkirsən. Bu, qıcıqlanmadır."), card("Fosil nədir?", "🦴 🐚 🦖", "Fosillər çox qədimdə yaşamış canlıların qorunub qalan qalıqları və izləridir. Alimlər onlara baxıb dinozavrların necə göründüyünü öyrənirlər.")),
+		lesson$4("skelet", "Skelet və əzələlər", "Bədənin dayağı və mühərriki", card("Skelet", "🦴", "Sümüklər birləşib skeleti əmələ gətirir. Skelet bədəni dik saxlayır, ona forma verir. Böyüklərin bədənində 206 sümük var."), card("Qoruyucu sümüklər", "kəllə → beyin · qabırğa → ürək", "Kəllə beyni qoruyur. Qabırğalar isə ürəyi və ağciyərləri bir qəfəs kimi əhatə edir."), card("Əzələlər", "yığılır ↔ boşalır", "Əzələlər yığılıb boşalaraq sümükləri hərəkət etdirir. Qolunu bükəndə bir əzələ yığılır, o biri boşalır. Ürək də əzələli orqandır.")),
+		lesson$4("qidalanma", "Sağlamlıq və qidalanma", "Bədənin yanacağı", card("Qida qrupları", "🍞 🥦 🍎 🥛 🐟", "Çörək və taxıl enerji verir. Süd və pendir sümükləri, ət, balıq və yumurta böyüməyi dəstəkləyir. Meyvə-tərəvəz vitaminlə doludur."), card("Qida piramidası", "altda çox · üstdə az", "Piramidanın geniş altındakı qidalardan çox, dar üstündəkilərdən az yeyirik. Yağlı və şirin yeməklər ən üstdədir."), card("Dişlər və yuxu", "🦷 😴 ⚽", "Dişlərini səhər və axşam fırçala. Şirniyyat dişlərin çürüməsinə səbəb ola bilər. Məktəbli gecə 9–12 saat yatmalı, gündüz isə hərəkət etməlidir.")),
+		lesson$4("qida", "Qida məhsulları", "Etiketi oxuyan detektiv", card("Tarixə bax", "istehsal → son istifadə", "Qabın üstündə məhsulun nə vaxt hazırlandığı və nə vaxta qədər yararlı olduğu yazılır. Vaxtı keçibsə, onu yemə."), card("Görünüşü də danışır", "əzik · şişkin · kifli", "Qabı şişibsə, qapağı açıqdırsa və ya üstündə kif varsa, tarixi keçməsə də, məhsul xarabdır. Belə qida zəhərləyə bilər."), card("Düzgün saxlayaq", "🥛 → soyuducu", "Süd, ət və balıq soyuducuda saxlanır. Qidanı yuyucu maddələrdən ayrı qoy. Yeməkdən sonra ürəyin bulanır və ya qarnın ağrıyırsa, dərhal böyüklərə de.")),
+		lesson$4("xestelik", "Xəstəlik və sağlamlıq", "Mikroblara yol yoxdur!", card("Xəstəliyin əlamətləri", "🤒 🤧", "Öskürək, asqırma, yüksək hərarət, səpgi, halsızlıq xəstəliyin əlaməti ola bilər. Belə olanda böyüklərə de. Müalicəni həkim təyin edir."), card("Necə yayılır?", "🤧 → 🧍", "Bəzi xəstəliklər gözlə görünməyən mikroblarla yayılır. Asqıranda ağzını və burnunu salfetlə və ya dirsəyinlə ört. Xəstə adamla məsafə saxla."), card("Özümüzü qoruyaq", "🧼 💧 20 saniyə", "Əllərini sabunla ən azı 20 saniyə yu. Yaxşı yat, düzgün qidalan, havaya uyğun geyin. Dərmanı özbaşına içmək olmaz."))
 	],
 	"Yer və Ay": [
-		lesson$3("firlanma", "Yerin fırlanması", "Gecə və gündüzün sirri", card("Xəyali ox", "🌍", "Yerin mərkəzindən keçən bir çubuq təsəvvür et. Bu, xəyali oxdur, əslində belə çubuq yoxdur. Yer onun ətrafında firfira kimi fırlanır."), card("Gecə və gündüz", "☀️ → 🌍 ← 🌙", "Yerin Günəşə baxan tərəfində gündüz, əks tərəfində gecə olur. Bir tam dövr təxminən 24 saat, yəni bir sutka çəkir."), card("Saatlar niyə fərqlidir?", "Bakı 12:00 · Tokio 17:00", "Yer qərbdən şərqə fırlanır. Ona görə Günəş Tokioda Bakıdan tez doğur. Bakıda günorta olanda Tokioda artıq axşama yaxındır.")),
-		lesson$3("kolge", "İşıq və kölgə", "Kölgə teatrı", card("İşığı kim keçirir?", "şəffaf · qeyri-şəffaf", "Şüşə və təmiz su şəffafdır, işığı keçirir. Taxta, dəmir, karton isə qeyri-şəffafdır, işığı saxlayır."), card("Kölgə necə yaranır?", "🔦 → ✋ → ⬛", "Qeyri-şəffaf əşya işığın yolunu kəsəndə arxasında qaranlıq sahə yaranır. Bu, kölgədir. İşıq yoxdursa, kölgə də yoxdur."), card("Böyük və kiçik kölgə", "yaxın → böyük · uzaq → kiçik", "Əlini fənərə yaxınlaşdır: divardakı kölgə böyüyəcək. Fənərdən uzaqlaşdır: kölgə kiçiləcək. İndi divarda bir dovşan düzəlt!")),
-		lesson$3("kolgeyeri", "Kölgənin yerini dəyişməsi", "Günəş saatı necə işləyir?", card("Kölgə gəzir", "🌅 🌳 🌇", "Ağac yerindən tərpənmir, amma kölgəsi gün ərzində yerini dəyişir. Səhər kölgə bir tərəfdə, axşamüstü o biri tərəfdədir."), card("Səbəb nədir?", "Yer fırlanır → kölgə dəyişir", "Yer öz oxu ətrafında fırlanır, ona görə bizə elə gəlir ki, Günəş göydə hərəkət edir. İşıq başqa tərəfdən düşür və kölgənin yeri dəyişir."), card("Uzun və qısa kölgə", "səhər uzun · günorta qısa", "Günəş alçaqda olanda kölgə uzun, günorta yüksəkdə olanda qısadır. Qədimdə insanlar vaxtı günəş saatındakı çubuğun kölgəsinə görə bilirdilər."))
+		lesson$4("firlanma", "Yerin fırlanması", "Gecə və gündüzün sirri", card("Xəyali ox", "🌍", "Yerin mərkəzindən keçən bir çubuq təsəvvür et. Bu, xəyali oxdur, əslində belə çubuq yoxdur. Yer onun ətrafında firfira kimi fırlanır."), card("Gecə və gündüz", "☀️ → 🌍 ← 🌙", "Yerin Günəşə baxan tərəfində gündüz, əks tərəfində gecə olur. Bir tam dövr təxminən 24 saat, yəni bir sutka çəkir."), card("Saatlar niyə fərqlidir?", "Bakı 12:00 · Tokio 17:00", "Yer qərbdən şərqə fırlanır. Ona görə Günəş Tokioda Bakıdan tez doğur. Bakıda günorta olanda Tokioda artıq axşama yaxındır.")),
+		lesson$4("kolge", "İşıq və kölgə", "Kölgə teatrı", card("İşığı kim keçirir?", "şəffaf · qeyri-şəffaf", "Şüşə və təmiz su şəffafdır, işığı keçirir. Taxta, dəmir, karton isə qeyri-şəffafdır, işığı saxlayır."), card("Kölgə necə yaranır?", "🔦 → ✋ → ⬛", "Qeyri-şəffaf əşya işığın yolunu kəsəndə arxasında qaranlıq sahə yaranır. Bu, kölgədir. İşıq yoxdursa, kölgə də yoxdur."), card("Böyük və kiçik kölgə", "yaxın → böyük · uzaq → kiçik", "Əlini fənərə yaxınlaşdır: divardakı kölgə böyüyəcək. Fənərdən uzaqlaşdır: kölgə kiçiləcək. İndi divarda bir dovşan düzəlt!")),
+		lesson$4("kolgeyeri", "Kölgənin yerini dəyişməsi", "Günəş saatı necə işləyir?", card("Kölgə gəzir", "🌅 🌳 🌇", "Ağac yerindən tərpənmir, amma kölgəsi gün ərzində yerini dəyişir. Səhər kölgə bir tərəfdə, axşamüstü o biri tərəfdədir."), card("Səbəb nədir?", "Yer fırlanır → kölgə dəyişir", "Yer öz oxu ətrafında fırlanır, ona görə bizə elə gəlir ki, Günəş göydə hərəkət edir. İşıq başqa tərəfdən düşür və kölgənin yeri dəyişir."), card("Uzun və qısa kölgə", "səhər uzun · günorta qısa", "Günəş alçaqda olanda kölgə uzun, günorta yüksəkdə olanda qısadır. Qədimdə insanlar vaxtı günəş saatındakı çubuğun kölgəsinə görə bilirdilər."))
 	],
 	"Materiallar və xassələri": [
-		lesson$3("xasse", "Materialların xassələri", "Dartılan, əyilən, sınan", card("Elastiklik", "rezin ↔", "Rezini dartanda uzanır, buraxanda əvvəlki formasına qayıdır. Bu xassə elastiklik adlanır."), card("Kövrəklik", "🥛 → 💥", "Şüşə və keramika bərkdir, amma zərbədən sınır. Belə materiallar kövrəkdir. Sınmış şüşəyə toxunma, böyükləri çağır."), card("Plastiklik", "məftil · plastilin", "Plastilini əzəndə, mis məftili əyəndə yeni formada qalır. Bu xassə plastiklikdir. Ehtiyatlı ol, onu “plastik” adlanan materialla qarışdırma.")),
-		lesson$3("istifade", "Materialların istifadəsi", "Niyə çətir kağızdan deyil?", card("Xassəyə görə seçirik", "👓 → şüşə", "Əşyanı düzəldəndə uyğun material seçilir. Eynək və pəncərə üçün şəffaf şüşə, saç bağı üçün elastik rezin lazımdır."), card("Kağız, parça, metal", "📄 👕 🍳", "Kağız suyu hopdurur, ona görə salfet düzəldirik. Parça yumşaqdır, ondan geyim tikirik. Metal istiyə davamlıdır, ondan tava hazırlanır."), card("Plastik və təbiət", "♻️", "Plastik yüngül və ucuzdur, zərbədən asan sınmır. Amma təbiətdə çox uzun müddət qalır. Butulkanı yenidən istifadə et və ya xüsusi qutuya at.")),
-		lesson$3("istilik", "İstilik və temperatur", "Termometr nə deyir?", card("İstilik haradan gəlir?", "🔥 ☀️", "Qaz, odun və kömür yanacaqdır. Onlar yananda ətrafa istilik və işıq yayılır. Günəş də bizi isidir."), card("Termometr", "🌡️ °C", "Temperatur əşyanın nə qədər isti və ya soyuq olduğunu göstərir. Onu termometrlə ölçür, dərəcə Selsi ilə yazırıq. 20 °C “iyirmi dərəcə Selsi” oxunur."), card("Yadda saxla", "0 °C · 100 °C", "Su 0 °C-də donur, təxminən 100 °C-də qaynayır. Ocağa, kibritə və qaynar suya böyüklər olmadan yaxınlaşma.")),
-		lesson$3("kecirme", "İstiliyi yaxşı və pis keçirən materiallar", "Qazanın qulpu niyə taxtadır?", card("İsti soyuğa keçir", "🔴 → 🔵", "İsti və soyuq əşya bir-birinə toxunanda isti soyuyur, soyuq isinir. Sonda temperaturları bərabərləşir. Masadakı isti çay buna görə soyuyur."), card("Yaxşı keçirənlər", "🥄 🍳", "Metal istiliyi yaxşı keçirir. Ona görə qazan tez qızır, isti çayda metal qaşıq da istiləşir."), card("Pis keçirənlər", "taxta · plastik · yun", "Taxta, plastik və yun istiliyi pis keçirir. Qazanın qulpu əlimizi yandırmasın deyə belə materialdan olur. Yun şərf də bədənin istiliyini saxlayır."))
+		lesson$4("xasse", "Materialların xassələri", "Dartılan, əyilən, sınan", card("Elastiklik", "rezin ↔", "Rezini dartanda uzanır, buraxanda əvvəlki formasına qayıdır. Bu xassə elastiklik adlanır."), card("Kövrəklik", "🥛 → 💥", "Şüşə və keramika bərkdir, amma zərbədən sınır. Belə materiallar kövrəkdir. Sınmış şüşəyə toxunma, böyükləri çağır."), card("Plastiklik", "məftil · plastilin", "Plastilini əzəndə, mis məftili əyəndə yeni formada qalır. Bu xassə plastiklikdir. Ehtiyatlı ol, onu “plastik” adlanan materialla qarışdırma.")),
+		lesson$4("istifade", "Materialların istifadəsi", "Niyə çətir kağızdan deyil?", card("Xassəyə görə seçirik", "👓 → şüşə", "Əşyanı düzəldəndə uyğun material seçilir. Eynək və pəncərə üçün şəffaf şüşə, saç bağı üçün elastik rezin lazımdır."), card("Kağız, parça, metal", "📄 👕 🍳", "Kağız suyu hopdurur, ona görə salfet düzəldirik. Parça yumşaqdır, ondan geyim tikirik. Metal istiyə davamlıdır, ondan tava hazırlanır."), card("Plastik və təbiət", "♻️", "Plastik yüngül və ucuzdur, zərbədən asan sınmır. Amma təbiətdə çox uzun müddət qalır. Butulkanı yenidən istifadə et və ya xüsusi qutuya at.")),
+		lesson$4("istilik", "İstilik və temperatur", "Termometr nə deyir?", card("İstilik haradan gəlir?", "🔥 ☀️", "Qaz, odun və kömür yanacaqdır. Onlar yananda ətrafa istilik və işıq yayılır. Günəş də bizi isidir."), card("Termometr", "🌡️ °C", "Temperatur əşyanın nə qədər isti və ya soyuq olduğunu göstərir. Onu termometrlə ölçür, dərəcə Selsi ilə yazırıq. 20 °C “iyirmi dərəcə Selsi” oxunur."), card("Yadda saxla", "0 °C · 100 °C", "Su 0 °C-də donur, təxminən 100 °C-də qaynayır. Ocağa, kibritə və qaynar suya böyüklər olmadan yaxınlaşma.")),
+		lesson$4("kecirme", "İstiliyi yaxşı və pis keçirən materiallar", "Qazanın qulpu niyə taxtadır?", card("İsti soyuğa keçir", "🔴 → 🔵", "İsti və soyuq əşya bir-birinə toxunanda isti soyuyur, soyuq isinir. Sonda temperaturları bərabərləşir. Masadakı isti çay buna görə soyuyur."), card("Yaxşı keçirənlər", "🥄 🍳", "Metal istiliyi yaxşı keçirir. Ona görə qazan tez qızır, isti çayda metal qaşıq da istiləşir."), card("Pis keçirənlər", "taxta · plastik · yun", "Taxta, plastik və yun istiliyi pis keçirir. Qazanın qulpu əlimizi yandırmasın deyə belə materialdan olur. Yun şərf də bədənin istiliyini saxlayır."))
 	],
 	"Bayramlar və qənaət": [
-		lesson$3("bayram", "Bayramlar", "Sevinci bölüşən günlər", card("Novruz", "🌱 🔥 🥚", "Novruz yazın gəlişini qeyd edən bayramdır. Səməni cücərdir, yumurta boyayır, tonqal qalayır, Kosa ilə Keçələ gülürük. Ondan əvvəl dörd çərşənbə olur: su, od, yel, torpaq."), card("Dini bayramlar", "🌙 🍎 🔔", "Müsəlmanlar Ramazan və Qurban, xristianlar Pasxa, yəhudilər Roş ha-Şana bayramını qeyd edirlər. Azərbaycanda bütün bu insanlar dostluqda yaşayır."), card("Bayramları nə birləşdirir?", "sevinc · barış · paylaşmaq", "Adlar və yeməklər fərqlidir, mənası isə oxşar: insanlar bir yerə yığışır, küsülülər barışır, ehtiyacı olanlara pay verilir.")),
-		lesson$3("may28", "28 May", "Cümhuriyyətin doğum günü", card("Müstəqillik Günü", "28 may 1918", "1918-ci il mayın 28-də Azərbaycan Xalq Cümhuriyyəti quruldu. Müstəqil dövlət öz qərarlarını özü verir."), card("Qurucular", "Rəsulzadə · Xoyski · Topçubaşov", "Məhəmməd Əmin Rəsulzadə, Fətəli xan Xoyski, Əlimərdan bəy Topçubaşov və onların silahdaşları bu dövlət üçün çalışdılar."), card("Bizə qalan miras", "bayraq · gerb · himn", "Üçrəngli bayrağımız Cümhuriyyətdən yadigardır. Himnimizin sözlərini Əhməd Cavad, musiqisini Üzeyir Hacıbəyli yazıb. Bugünkü dövlətimiz Cümhuriyyətin varisidir.")),
-		lesson$3("ehtiyac", "Ehtiyaclarımız və istəklərimiz", "Lazımdır, yoxsa istəyirəm?", card("Ehtiyac və istək", "💧 🍞 🏠 · 🎮 🍭", "Ehtiyac yaşamaq üçün lazım olandır: su, yemək, geyim, ev. İstək isə olsa, sevindirən, olmasa da, yaşaya biləcəyimiz şeydir: yeni oyuncaq, konfet."), card("İsraf və qənaət", "🚰 💡", "Lazım olandan artıq sərf etmək israfdır. Diş fırçalayanda kranı bağla, otaqdan çıxanda işığı söndür. Qənaət lazım olanı qədərində işlətməkdir."), card("Pul və vaxt", "💰 ⏰", "Cib xərcliyini almazdan əvvəl düşün: bu mənə lazımdırmı? Vaxt da qiymətlidir. Onu dərsə, oyuna və dincəlməyə ağılla böl."))
+		lesson$4("bayram", "Bayramlar", "Sevinci bölüşən günlər", card("Novruz", "🌱 🔥 🥚", "Novruz yazın gəlişini qeyd edən bayramdır. Səməni cücərdir, yumurta boyayır, tonqal qalayır, Kosa ilə Keçələ gülürük. Ondan əvvəl dörd çərşənbə olur: su, od, yel, torpaq."), card("Dini bayramlar", "🌙 🍎 🔔", "Müsəlmanlar Ramazan və Qurban, xristianlar Pasxa, yəhudilər Roş ha-Şana bayramını qeyd edirlər. Azərbaycanda bütün bu insanlar dostluqda yaşayır."), card("Bayramları nə birləşdirir?", "sevinc · barış · paylaşmaq", "Adlar və yeməklər fərqlidir, mənası isə oxşar: insanlar bir yerə yığışır, küsülülər barışır, ehtiyacı olanlara pay verilir.")),
+		lesson$4("may28", "28 May", "Cümhuriyyətin doğum günü", card("Müstəqillik Günü", "28 may 1918", "1918-ci il mayın 28-də Azərbaycan Xalq Cümhuriyyəti quruldu. Müstəqil dövlət öz qərarlarını özü verir."), card("Qurucular", "Rəsulzadə · Xoyski · Topçubaşov", "Məhəmməd Əmin Rəsulzadə, Fətəli xan Xoyski, Əlimərdan bəy Topçubaşov və onların silahdaşları bu dövlət üçün çalışdılar."), card("Bizə qalan miras", "bayraq · gerb · himn", "Üçrəngli bayrağımız Cümhuriyyətdən yadigardır. Himnimizin sözlərini Əhməd Cavad, musiqisini Üzeyir Hacıbəyli yazıb. Bugünkü dövlətimiz Cümhuriyyətin varisidir.")),
+		lesson$4("ehtiyac", "Ehtiyaclarımız və istəklərimiz", "Lazımdır, yoxsa istəyirəm?", card("Ehtiyac və istək", "💧 🍞 🏠 · 🎮 🍭", "Ehtiyac yaşamaq üçün lazım olandır: su, yemək, geyim, ev. İstək isə olsa, sevindirən, olmasa da, yaşaya biləcəyimiz şeydir: yeni oyuncaq, konfet."), card("İsraf və qənaət", "🚰 💡", "Lazım olandan artıq sərf etmək israfdır. Diş fırçalayanda kranı bağla, otaqdan çıxanda işığı söndür. Qənaət lazım olanı qədərində işlətməkdir."), card("Pul və vaxt", "💰 ⏰", "Cib xərcliyini almazdan əvvəl düşün: bu mənə lazımdırmı? Vaxt da qiymətlidir. Onu dərsə, oyuna və dincəlməyə ağılla böl."))
 	],
 	"Təhlükəsizlik və qaydalar": [
-		lesson$3("felaket", "Təbii fəlakətlər", "Külək, ildırım və dolu", card("Güclü hava hadisələri", "🌪️ ⚡", "Külək havanın hərəkətidir. Güclü külək ağacı aşıra, damı uçura bilər. Dolu isə buludda donmuş buz dənələridir."), card("Şimşək və ildırım", "⚡ … 🔊", "Şimşək səmada parlayan elektrik işığıdır. Yerə düşəndə ona ildırım deyirik. Əvvəlcə işığı görür, sonra göy gurultusunu eşidirik, çünki işıq səsdən sürətlidir."), card("Özünü qoru", "evə gir · pəncərəni bağla", "Tufanda binaya gir. Hündür ağacın, dirəyin və elektrik xəttinin altında durma. Sudan çıx. Evdə pəncərələri bağla və onlardan uzaq dur.")),
-		lesson$3("ehtiyat", "Diqqətli və ehtiyatlı olaq", "Hava çirklənəndə, su daşanda", card("Çirkli hava", "🏭 😷", "Yanğın və qəza zamanı havaya tüstü, toz və zəhərli qazlar yayıla bilər. Onlar nəfəs yollarına və təbiətə zərər vurur."), card("Zəhərli hava yayılsa", "pəncərəni bağla · ağzını ört", "Çöldə zəhərli maddə yayılıbsa, binaya gir, qapı-pəncərəni bağla. Maska tax və ya burnunu nəm parça ilə ört. Böyüklərin dediyinə əməl et."), card("Su bəndi dağılsa", "🌊 → ⛰️", "Bəndin dağılması ilə suyun basması hidrodinamik qəzadır. Dərhal hündür yerə qalx, axan suya girmə. Əvvəlcədən hazır çanta kömək edər: su, fənər, dərman, sənədlər.")),
-		lesson$3("nisan", "Təhlükəsizlik nişanları", "Rənglər bizi xəbərdar edir", card("Təhlükəli yerlər", "🏗️ 🌊", "Tikinti sahəsi, coşqun çayın sahili, su kanalının kənarı oyun yeri deyil. Orada yıxılmaq, zədə almaq və ya suya düşmək olar."), card("Sarı və qırmızı", "⚠️ 🚫", "Sarı nişan xəbərdarlıq edir: “Ehtiyatlı ol, təhlükə var!” Qırmızı nişan qadağan edir: “Olmaz!” Nişanı görəndə qaydaya əməl et."), card("Mina təhlükəsi", "DAYAN! MİNA!", "Müharibə olmuş ərazilərdə minalar qala bilər. Nişanı olan yerə girmə. Naməlum əşyaya toxunma, onu götürmə, yaxınlaşma. Dərhal böyüklərə və ya polisə (102) xəbər ver.")),
-		lesson$3("danisan", "Danışan nişanlar", "Yol nişanlarının dili", card("Göy düzbucaqlı", "göy · məlumat", "Məlumatverici nişanlar göy rəngli dördbucaq olur. Onlar piyada keçidini, avtobus dayanacağını göstərir."), card("Qırmızı dairə", "⭕ qadağan", "Qırmızı haşiyəli dairə nəyisə qadağan edir. İçində velosiped varsa, oradan velosipedlə keçmək olmaz."), card("Qırmızı üçbucaq", "🔺 diqqət", "Qırmızı haşiyəli üçbucaq xəbərdarlıq edir: qarşıda dönmə, dəmir yolu və ya uşaqların keçdiyi yer var. Yolu keçəndə yaşıl işığı gözlə, sola və sağa bax."))
+		lesson$4("felaket", "Təbii fəlakətlər", "Külək, ildırım və dolu", card("Güclü hava hadisələri", "🌪️ ⚡", "Külək havanın hərəkətidir. Güclü külək ağacı aşıra, damı uçura bilər. Dolu isə buludda donmuş buz dənələridir."), card("Şimşək və ildırım", "⚡ … 🔊", "Şimşək səmada parlayan elektrik işığıdır. Yerə düşəndə ona ildırım deyirik. Əvvəlcə işığı görür, sonra göy gurultusunu eşidirik, çünki işıq səsdən sürətlidir."), card("Özünü qoru", "evə gir · pəncərəni bağla", "Tufanda binaya gir. Hündür ağacın, dirəyin və elektrik xəttinin altında durma. Sudan çıx. Evdə pəncərələri bağla və onlardan uzaq dur.")),
+		lesson$4("ehtiyat", "Diqqətli və ehtiyatlı olaq", "Hava çirklənəndə, su daşanda", card("Çirkli hava", "🏭 😷", "Yanğın və qəza zamanı havaya tüstü, toz və zəhərli qazlar yayıla bilər. Onlar nəfəs yollarına və təbiətə zərər vurur."), card("Zəhərli hava yayılsa", "pəncərəni bağla · ağzını ört", "Çöldə zəhərli maddə yayılıbsa, binaya gir, qapı-pəncərəni bağla. Maska tax və ya burnunu nəm parça ilə ört. Böyüklərin dediyinə əməl et."), card("Su bəndi dağılsa", "🌊 → ⛰️", "Bəndin dağılması ilə suyun basması hidrodinamik qəzadır. Dərhal hündür yerə qalx, axan suya girmə. Əvvəlcədən hazır çanta kömək edər: su, fənər, dərman, sənədlər.")),
+		lesson$4("nisan", "Təhlükəsizlik nişanları", "Rənglər bizi xəbərdar edir", card("Təhlükəli yerlər", "🏗️ 🌊", "Tikinti sahəsi, coşqun çayın sahili, su kanalının kənarı oyun yeri deyil. Orada yıxılmaq, zədə almaq və ya suya düşmək olar."), card("Sarı və qırmızı", "⚠️ 🚫", "Sarı nişan xəbərdarlıq edir: “Ehtiyatlı ol, təhlükə var!” Qırmızı nişan qadağan edir: “Olmaz!” Nişanı görəndə qaydaya əməl et."), card("Mina təhlükəsi", "DAYAN! MİNA!", "Müharibə olmuş ərazilərdə minalar qala bilər. Nişanı olan yerə girmə. Naməlum əşyaya toxunma, onu götürmə, yaxınlaşma. Dərhal böyüklərə və ya polisə (102) xəbər ver.")),
+		lesson$4("danisan", "Danışan nişanlar", "Yol nişanlarının dili", card("Göy düzbucaqlı", "göy · məlumat", "Məlumatverici nişanlar göy rəngli dördbucaq olur. Onlar piyada keçidini, avtobus dayanacağını göstərir."), card("Qırmızı dairə", "⭕ qadağan", "Qırmızı haşiyəli dairə nəyisə qadağan edir. İçində velosiped varsa, oradan velosipedlə keçmək olmaz."), card("Qırmızı üçbucaq", "🔺 diqqət", "Qırmızı haşiyəli üçbucaq xəbərdarlıq edir: qarşıda dönmə, dəmir yolu və ya uşaqların keçdiyi yer var. Yolu keçəndə yaşıl işığı gözlə, sola və sağa bax."))
+	]
+};
+// src/content/grade-3/incesenet.ts
+var lesson$3 = lessonsOfSubject("inc");
+/** Card whose picture is shown large. Names in braces are drawings from ArtDrawings.tsx */
+var seen = (title, visual, text) => ({
+	...card(title, visual, text),
+	big: true
+});
+/** Təsviri incəsənət lessons by unit of the school book. The explanations and drawings are our own; byBook puts them in the order of the book. */
+var ART = {
+	"Təbiətin emalatxanasında": [
+		lesson$3("reng", "Təbiətin rəng palitrası", "Əsas və qarışıq rənglər", seen("Təbiət rəssamdır", "🦋🌺🦜", "Kəpənəyin qanadına, gülün ləçəyinə, tutuquşunun lələyinə bax. Təbiət onları min bir rəngə boyayıb. Rəssam da rəngləri təbiətdən öyrənir."), card("Əsas və qarışıq rənglər", "🟡 + 🔵 = 🟢", "Sarı, qırmızı və göy əsas rənglərdir. Onları qarışdıranda qarışıq rənglər yaranır: narıncı, yaşıl, bənövşəyi."), {
+			...card("Özün qarışdır", "🎨", "İki boya seç və nə alındığına bax. Ağ əlavə edəndə rəng açılır, qara əlavə edəndə tündləşir. Sonra bunu kağızda da yoxla!"),
+			tool: "mix"
+		}),
+		lesson$3("agqara", "Ağ və qara rənglər", "Gecə, qar və zebr", seen("Təbiətdə ağ və qara", "🦢 🌑", "Qar, pambıq və qu quşu ağdır. Gecə, kömür və qarğa qaradır. Zebrdə və pandada isə hər ikisi yan-yana durur."), card("Rəngin əhvalı", "⬜ yüngül · ⬛ ağır", "Ağ rəng rəsmi incə və yüngül göstərir. Qara çox olanda rəsm sərt və sirli görünür. Boz isə sakitlik gətirir."), card("Çəkək", "✏️ 🐼", "Panda çəkmək üçün üç dairə bəs edir: baş və iki qulaq. Gözlərin ətrafını qarala, qalanını ağ saxla. Ağ kağız burada sənə boya olur!")),
+		lesson$3("kolorit", "İsti və soyuq kolorit", "Rəsmin temperaturu", card("İsti və soyuq rənglər", "🔥 🔴🟠🟡 · ❄️ 🔵🟣", "Qırmızı, narıncı və sarı odu, günəşi xatırladır, bunlar isti rənglərdir. Göy və bənövşəyi buzu, dənizi xatırladır, bunlar soyuqdur."), seen("Eyni yer, iki əhval", "{warm_scene} {cold_scene}", "Rəsmdəki rənglərin uyğunluğuna kolorit deyilir. Bu iki mənzərə eynidir, amma birində isti, o birində soyuq kolorit var. Hansında gəzmək istərdin?"), card("Fon", "🍐 + arxa hissə", "Rəsmin arxa hissəsinə fon deyilir. Payız meyvələrini çək: isti koloritdə fonu sarı, soyuq koloritdə mavi et. Meyvələr elə bil başqalaşır!")),
+		lesson$3("kontrast", "Təbiətdə kontrast rənglər", "Yan-yana parlayanlar", seen("Rəng dairəsi", "{wheel}", "Dairədə üz-üzə duran rənglər bir-birindən ən çox fərqlənir: sarı və bənövşəyi, qırmızı və yaşıl, göy və narıncı. Bunlar kontrast rənglərdir."), card("Niyə parlaq görünür?", "🟢🔴🟢", "Yaşıl kolda qırmızı giləmeyvə uzaqdan seçilir. Kontrast rənglər yanaşı duranda ikisi də daha parlaq görünür."), card("Ton kontrastı", "⬜⬛ · 🌕 🌃", "Açıq və tünd rənglərin fərqi ton kontrastıdır. Ay gecə səmasında buna görə aydın görünür. Gündüz isə solğundur, çünki səma da açıq rəngdədir.")),
+		lesson$3("ovqat", "Təbiətdə rəngin əhvali-ruhiyyəsi", "Təbiət də gülür, küsür", seen("Şən və tutqun", "{happy_scene} {storm_scene}", "Günəşli gündə rənglər parlaqdır, təbiət sanki gülür. Tufandan əvvəl hər şey tündləşir, adam həyəcanlanır. Bu, rəngin əhvalıdır."), card("Rəssamın sirri", "+ 🟡 → şən · + ⬛ → zəhmli", "Boyalara sarı qatanda rəsm gümrahlaşır, qara qatanda zəhmli olur. Böyükağa Mirzəzadənin kənd və dəniz mənzərələrində bu fərqi görmək olar."), card("Bugünkü hava", "☀️ 🌧️ 🌬️", "Pəncərədən bax: təbiət bu gün necədir? Üç rəng seç və bu əhvalı çək. Rəsmin altına bir söz yaz: “şən”, “sakit” və ya “küsülü”."))
+	],
+	"İnsan təbiətdən öyrənir": [
+		lesson$3("bezek", "İnsanın yaratdığı bəzək əşyaları", "Nar sırğa, kəpənək sancaq", card("Qədim bəzəklər", "🐚 🦷 → 💎", "İlk insanlar bəzəyi balıqqulağından, heyvan dişindən və gildən düzəldirdi. Sonra metal, şüşə və qiymətli daşlardan istifadə etdilər."), card("Təbiətdən bəzəyə", "🐞 → ✏️ → 💍", "Zərgər əvvəlcə parabüzənə diqqətlə baxır, onu çəkir və hissələrə ayırır. Sonra material seçir və bəzəyi düzəldir."), card("Döyüşçünün bəzəyi", "🛡️ ⚔️", "Qalxan və dəbilqələri də naxışlayırdılar. Mərasim üçün bəzəkli, döyüş üçün isə sadə və möhkəm dəbilqə geyinirdilər. Sən də kartondan bir döş nişanı düzəlt!")),
+		lesson$3("xalca", "Xalçaları bəzəyən naxışlar", "İlmə-ilmə gözəllik", seen("Xalça necə toxunur?", "{loom}", "Xalçanı hana adlanan dəzgahda yun iplərdən toxuyurlar. Uzununa çəkilən iplər ərişdir. Ərişə bağlanan kiçik düyünə ilmə deyilir."), card("Naxış və ornament", "🔷🔶🔷🔶🔷🔶", "Naxış ardıcıl təkrarlananda ornament yaranır. Forma və rənglərin növbələşməsi ritmdir. Ritm yalnız musiqidə yox, rəsmdə də var!"), seen("Lətif Kərimov", "{carpet}", "Lətif Kərimov dünyada tanınan xalçaçı-rəssamımızdır. O, naxışları əvvəlcə damalı kağızda çəkirdi. Bakıda Xalça Muzeyi onun təşəbbüsü ilə yaradılıb."), {
+			...card("Öz xalçanı toxu", "🧶", "İp seç və xanalara toxun. Hər ilmə dörd tərəfdə təkrarlanır, ona görə naxış simmetrik alınır. Bəyəndiyini damalı dəftərə köçür."),
+			tool: "carpet"
+		}),
+		lesson$3("dekor", "Dekorativ-tətbiqi sənət", "Həm gözəl, həm lazımlı", card("Bu nə sənətdir?", "🏺 🧣 🛋️", "Qab, geyim, parça və mebel hər gün lazımdır. Sənətkar onları bəzəyəndə həm faydalı, həm də gözəl olur. Bu, dekorativ-tətbiqi sənətdir."), card("Üç növ", "oyma · keramika · döymə", "Oymada naxış ağacın və ya daşın üzərində oyulur. Keramika bişmiş gildir. Döymədə naxış metal üzərinə xüsusi alətlə vurulur."), card("Dekor qur", "🟣🟡🟣🟡", "Cəmi iki kontrast rənglə gözəl dekor alınar. Salfetin kənarına dairə və üçbucaqları növbə ilə düz. Fiqurların kəsişdiyi yeri üçüncü rənglə boya.")),
+		lesson$3("qab", "Evimizdəki qab-qacaq", "Gil, şüşə və ağac", card("Gil qablar", "🏺 → 🔥", "Fincan və boşqab çox vaxt keramikadır. Yumşaq gilə forma verirlər, sonra sobada bişirirlər. Bişəndən sonra o, bərkiyir və möhkəm olur."), card("Şüşə və ağac", "🌬️ 🔥 · 🌳 🥄", "Şüşəüfürən qızmar şüşə damcısını üfürüb vaza düzəldir. Ağac qaşığı isə yonurlar. Ağacın öz xətləri də naxış kimi gözəldir."), card("Təbiətə oxşayan qab", "🌷 → 🏺 · 🍐 → 🏺", "Vaza lalə, küp armud formasında ola bilər. Plastilindən yarpağa və ya balıqqulağına oxşayan bir boşqab yap."))
+	],
+	"Sənətkarın emalatxanasında": [
+		lesson$3("forma", "Formanın müxtəlifliyi", "Hər şey fiqurlardan qurulur", seen("Fiqurları tap", "{shapes}", "Bu maşına bax: kvadrat, üçbucaq və dairələr! Əşyanın hissələrdən ibarət quruluşuna konstruksiya deyilir."), card("Sadə və mürəkkəb", "🏀 · 🏠 = 🔲 + 🔺", "Top bir formadan ibarətdir. Ev isə kvadrat və üçbucaqdan qurulur. Mürəkkəb əşya bir neçə sadə fiqurun birləşməsidir."), card("Rəssamın fəndi", "⚪ + 🔺 = 🐱", "Pişik çəkmək çətindir? Əvvəlcə başı dairə, qulaqları üçbucaq kimi çək. Sonra xətləri yumşalt, bığ əlavə et, pişik hazırdır!")),
+		lesson$3("yaxin", "Yaxın və uzaq", "Uzaqdakı niyə kiçikdir?", seen("Yol boyu ağaclar", "{near_far}", "Yaxındakı əşya böyük və aydın, uzaqdakı kiçik və solğun görünür. Əslində ağacların hamısı eyni boydadır!"), card("Yerini də dəyiş", "⬆️ uzaq · ⬇️ yaxın", "Yerdə duran uzaq əşyanı vərəqdə bir az yuxarıda, yaxındakını aşağıda çəkirik. Yaxındakı uzaqdakının bir hissəsini örtə bilər."), card("Özün yoxla", "👍 🏠", "Bir gözünü yum və baş barmağını uzaqdakı evin qabağına tut. Barmağın evi örtdü? Deməli, yaxında olan daha böyük görünür.")),
+		lesson$3("komp", "Təsviri sənətdə kompozisiya", "Hər şey öz yerində", seen("Yaxşı yerləşdirmə", "{place_good}", "Rəsmin hissələrini vərəqdə düzgün yerləşdirmək kompozisiyadır. Yaxşı kompozisiyada əsas şey dərhal gözə dəyir."), seen("Nə səhvdir?", "{place_small} {place_side}", "Birinci alma çox kiçikdir, ikinci isə küncə sürüşüb. Bəzən rəsm o qədər böyük olur ki, vərəqə sığmır."), card("Eskiz və etüd", "✏️ → 🖼️", "Rəssam əvvəlcə tez bir qaralama çəkir. Bu, eskizdir. Etüd isə əşyaya baxa-baxa öyrənmək üçün çəkilən rəsmdir. Səhvi eskizdə düzəltmək asandır!")),
+		lesson$3("rengkar", "Rəngkarlıq", "Boyaların sənəti", card("Rəngkarlıq nədir?", "🖌️ 🎨", "Boyalarla yaradılan təsviri sənət növü rəngkarlıqdır. Onun əsas vasitəsi rəng və ləkədir. Kağızda, kətanda, hətta divarda çəkmək olar."), card("Akvarel və quaş", "💧 akvarel · 🥛 quaş", "Akvarel şəffafdır, çox su istəyir. Ağ yeri boyamırıq, vərəqin özü ağdır. Quaş qatıdır, az su istəyir. Quruyandan sonra üstünə ağ da çəkmək olar."), card("Toğrul Nərimanbəyov", "nar 🔴 🟠", "Xalq rəssamı Toğrul Nərimanbəyov Azərbaycanı parlaq, əlvan rənglərlə çəkib. Onun ən sevdiyi obrazlardan biri nar idi.")),
+		lesson$3("qrafika", "Qrafika", "Xətt, ştrix, ton", seen("Xətt", "{line}", "Karandaş, qələm və kömürlə çəkilən rəsm qrafikadır. Xətt əşyanın formasını göstərir. Bir neçə xətlə ev alınır!"), seen("Ştrix", "{hatch}", "Ştrix qısa xətdir. Onları yan-yana və ya çarpaz çəkəndə kölgə yaranır. Ştrixlər sıx olanda kölgə tündləşir."), seen("Ton", "{tone}", "Karandaşı yavaş basanda açıq, bərk basanda tünd ton alınır. Vərəqdə beş xana çək və açıqdan tündə doğru boya.")),
+		lesson$3("qara", "Rəssam əsərlərində qara rəngin əhəmiyyəti", "Ağ-qara Bakı", card("Ələkbər Rzaquliyev", "⬛⬜ 🏙️", "Ələkbər Rzaquliyev qrafika ustasıdır. O, qədim Bakını ağ-qara rəsmlərdə yaşadıb: dar küçələri, bazarları, karvansaraları və hamamları."), card("Qaranın gücü", "⬛ yanında ⬜", "Rəng olmayanda gözümüz formanı və işığı daha yaxşı görür. Qara ləkə divarın kölgəsini, ağ yer isə günəşi göstərir."), seen("Qədim Bakını çək", "{tower}", "Qara flomasterlə Qız qalasını çək. Əvvəlcə ümumi formanı, sonra divardakı xətləri çək. Kölgəli tərəfi ştrixlə tündləşdir.")),
+		lesson$3("siluet", "Siluet", "Kölgə oyunu", seen("Siluet nədir?", "{sil_cat}", "Siluet kölgəyə oxşayır: əşyanın yalnız formasını bir rənglə göstəririk. Göz, burun yoxdur, amma pişiyi dərhal tanıdın!"), card("Necə düzəldək?", "✏️ → ✂️ → ⬜", "Qara kağızda heyvanın kənar xəttini çək, qayçı ilə ehtiyatla kəs və ağ kağıza yapışdır. Üzü yandan çəksən, burun və çənə aydın görünər."), card("Kölgə teatrı", "🔦 ✋ 🐇", "Otağı qaranlıq et, lampanı divara tut və əllərinlə dovşan qulağı düzəlt. Bax, bu da sənin kölgə teatrın!")),
+		lesson$3("illustr", "Rəssam-illüstrator", "Kitabın rəssamı", card("İllüstrasiya", "📖 + 🖍️", "Kitabdakı hadisəni göstərən şəkil illüstrasiyadır. Onu çəkən sənətkar rəssam-illüstratordur. Şəkil qəhrəmanı təsəvvür etməyə kömək edir."), card("Miniatür", "📜 🔍", "Qədim əlyazmaları çox kiçik və incə rəngli rəsmlərlə bəzəyirdilər. Bu rəsmlər miniatür adlanır. Azərbaycan miniatürləri dünyada məşhurdur."), card("Qəzənfər Xalıqov", "🖼️ Nizami Gəncəvi", "Qəzənfər Xalıqov kitablara çoxlu rəsm çəkib. Nizami Gəncəvinin hamının tanıdığı obrazını da o yaradıb. Sən də sevdiyin nağıla üz qabığı çək!")),
+		lesson$3("portret", "Portret", "Üz nə danışır?", card("Portret nədir?", "👵 👦 👨‍🌾", "İnsanı təsvir edən əsər portretdir. Yaxşı portret təkcə üzü yox, insanın xarakterini də göstərir: şəndirmi, fikirlidirmi, yorğundurmu?"), card("Danışan əşyalar", "👩‍🍳 🍞 · 👨‍🚀 🚀", "Geyim və əşyalar insanın kim olduğunu deyir. Əlində fırça varsa, rəssamdır, qazan varsa, aşpazdır."), card("Üzü çəkək", "gözlər → yarıda", "Oval çək. Gözləri təpəyə yox, üzün düz ortasına yerləşdir. Burun gözlə çənənin arasında, ağız isə burunla çənənin arasındadır. Güzgüyə bax və özünü çək!")),
+		lesson$3("meiset", "Məişət mövzuları", "Adi günün gözəlliyi", card("Adi günlər", "☕ 🧺 🐑", "Çay içmək, bazara getmək, dağda qoyun otarmaq… Rəssam belə anları da çəkir. Bunlar məişət mövzulu əsərlərdir."), card("Süjet", "kim? · harada? · nə edir?", "Məişət rəsmində bir hadisə olur, buna süjet deyilir. Portretdə əsas insandır, süjetli rəsmdə isə insanın nə etməsi."), card("Mənim günüm", "🌅 🏫 🍲", "Bu gün başına gələn maraqlı bir şeyi xatırla. Kim vardı, harada idiniz, nə edirdiniz? Bu üç suala cavab verən rəsm çək.")),
+		lesson$3("mis", "Mis qablarla natürmort", "Əşyalar danışır", seen("Natürmort", "{still}", "Qab, meyvə, gül kimi əşyaların təsviri natürmortdur. Bu söz fransızca “cansız təbiət” deməkdir. Əşyalar sahibi haqqında çox şey deyir."), seen("Mis qablar", "{jug}", "Mis yumşaq metaldır, qızdıranda ona forma vermək asan olur. Mis qab düzəldən usta misgərdir. Səhəngdə su, sərnicdə süd saxlayırdılar. Lahıc misgərləri ilə məşhurdur."), card("Sıra ilə çəkək", "1 ✏️ yer · 2 forma · 3 🎨 rəng · 4 parıltı", "Əvvəlcə qabların yerini işarələ. Sonra formalarını dəqiqləşdir və boya. Axırda açıq rəngli bir ləkə qoy: mis parıldayacaq!"))
+	],
+	"Paytaxtımızın incəsənəti": [
+		lesson$3("seher", "Memarlıq inciləri", "Bakının məşhur binaları", seen("Qız qalası", "{tower}", "Qız qalası Bakının rəmzidir. O, İçərişəhərdə, dənizə yaxın yerdədir. Divarındakı təkrarlanan çıxıntılar ritm yaradır."), card("Şirvanşahlar sarayı", "🏰 İçərişəhər", "Şirvanşahlar sarayı da İçərişəhərdədir. Qala divarının girişlərindən biri Qoşa qala qapısıdır. Üstündə daşdan yonulmuş heyvan fiqurları var."), card("Memar", "📐 🏛️", "Binanın necə görünəcəyini memar düşünür. Filarmoniyanın qoşa qülləsi də memar işidir. Qutulardan öz sarayını düzəlt və naxışla!")),
+		lesson$3("teatr", "Rəssam və teatr", "Səhnənin sehri", card("Dekorasiya", "🎭 🏰 🌲", "Səhnədəki saray, meşə və ev dekorasiyadır. Onları teatr rəssamı düşünür. Əvvəlcə kiçik nümunəsini, yəni maketini düzəldir."), card("Geyim eskizi", "✏️ → 👗", "Rəssam aktyorun geyimini də çəkir. Tahir Salahov “Koroğlu” operası üçün dekorasiya və geyim eskizləri hazırlayıb. Geyimdən qəhrəmanın xeyir, yoxsa şər olduğu bilinir."), seen("Kukla teatrı", "{puppet}", "İplə hərəkət edən kukla marionetdir. Ələ geyilən isə əlcək kukladır. Köhnə corabdan və düymədən sən də kukla düzəldə bilərsən!")),
+		lesson$3("fener", "Küçələrimizin bəzəyi: fənərlər", "Gecənin keşikçiləri", seen("İşıq və bəzək", "{lantern}", "Fənər gecə küçəni işıqlandırır, gündüz isə bəzəyir. Onun formasını da sənətkar düşünür."), card("Fənər nəyə oxşayır?", "🔔 💧 🌷 ⭐", "Biri zınqırova, biri damcıya, biri laləyə oxşayır. Fənərlərin forması çox vaxt təbiətdən götürülür."), card("Öz fənərin", "✏️ 🌙", "Fənər dirəkdə dura, divardan asıla və ya körpünü bəzəyə bilər. Məktəbinin həyəti üçün fənər çək. O, nəyə oxşayacaq?")),
+		lesson$3("heykel", "Küçədəki heykəllər", "Hər tərəfdən bax", seen("Heykəl və pyedestal", "{statue}", "Heykəl daşdan, metaldan, ağacdan və ya gildən düzəldilən həcmli təsvirdir. Onun üstündə durduğu hündür altlıq pyedestaldır."), card("Abidə", "📜 → 🗿", "Tarixi şəxsə və ya hadisəyə həsr olunan heykəl abidədir. Onu mərmər, qranit və tunc kimi möhkəm materiallardan düzəldirlər ki, əsrlərlə dursun."), card("Bakının heykəlləri", "Nizami · Nəsimi · Füzuli", "Bakıdakı Nizami heykəlinin müəllifi Fuad Əbdürrəhmanovdur. Nəsimi və Füzuli heykəlləri üzərində Tokay Məmmədov başqa heykəltəraşlarla birlikdə işləyib.")),
+		lesson$3("park", "Park, bağ, bulvar", "Şəhərin yaşıl adaları", seen("Yaşıl ada", "{park}", "Parkda ağaclar, güllər, cığırlar və fəvvarələr olur. Meşə özü böyüyür, parkı isə insan düşünüb yaradır."), card("Yaşıl heykəllər", "✂️ 🌳 → 🟢 🔺", "Bağban kolları qayçılayıb şar və ya piramida düzəldir. Əvvəlcə parkın planı çəkilir: yollar, oturacaqlar və fəvvarə harada olacaq?"), card("Dənizkənarı bulvar", "🌊 🎡", "Dənizkənarı bulvar Bakının ən sevilən istirahət yeridir. O, Xəzərin sahili boyu uzanır. Sən park çəksən, orada nə olardı?")),
+		lesson$3("muzey", "Muzeylər", "Xəzinələr evi", card("Muzey nədir?", "🏛️ 🏺 🖼️", "Muzeydə dəyərli əşyalar saxlanılır, öyrənilir və göstərilir. Göstərilən hər əşya eksponatdır. Eksponatların düzülüşü isə ekspozisiya adlanır."), card("Hansı muzeylər var?", "xalça · incəsənət · oyuncaq", "Azərbaycan Milli İncəsənət Muzeyində rəsmlər və heykəllər var. Xalça Muzeyinin binası bükülmüş xalçaya oxşayır!"), card("Muzeydə necə davranırıq?", "🤫 👀 🚫✋", "Sakit danışırıq, qaçmırıq, əsərlərə toxunmuruq. Evdə də kiçik muzey qura bilərsən: oyuncaqlarını rəfə düz və hər birinin adını yaz."))
 	]
 };
 // src/content/grade-3/informatika.ts
@@ -2012,7 +1985,8 @@ var MORE = {
 	heyat: LIFE,
 	informatika: TECH,
 	ingilis: ENGLISH,
-	musiqi: MUSIC
+	musiqi: MUSIC,
+	incesenet: ART
 };
 /** To add a subject: extend SubjectId, write its topics and add it here. */
 var SUBJECTS = [
@@ -2148,53 +2122,6 @@ var ARTS = {
 			c("Əsgərlər hansı musiqi ilə addımlayır?", "Marş", ["Layla", "Variasiya"], "Marş aydın ritmli yürüş musiqisidir.", { v: "🥁" })
 		]
 	},
-	"inc-3-reng": {
-		practice: ({ c, m }) => [
-			m("Rəngləri qarışdır.", [
-				["sarı + göy", "yaşıl"],
-				["sarı + qırmızı", "narıncı"],
-				["qırmızı + göy", "bənövşəyi"]
-			], "İki əsas rəngdən bir qarışıq rəng alınır."),
-			c("Hansı əsas rəngdir?", "Qırmızı", ["Yaşıl", "Narıncı"], "Əsas rənglər sarı, qırmızı və göydür."),
-			c("Hansı isti rəngdir?", "Narıncı", ["Göy", "Bənövşəyi"], "Narıncı odu və günəşi xatırladır.", { v: "🔥" }),
-			m("Kontrast cütləri tap.", [
-				["qırmızı", "yaşıl"],
-				["sarı", "bənövşəyi"],
-				["göy", "narıncı"]
-			], "Bu rənglər rəng dairəsində üz-üzə durur.")
-		],
-		quiz: ({ c, n }) => [
-			n("Neçə əsas rəng var?", 3, "Sarı, qırmızı və göy.", { v: "🎨" }),
-			c("Yaşıl almaq üçün hansı rəngləri qarışdıraq?", "Sarı və göy", ["Sarı və qırmızı", "Qırmızı və göy"], "Sarı və göydən yaşıl alınır.", { v: "🟢" }),
-			c("Qışın soyuğunu çəkmək istəyirsən. Hansı rəng uyğundur?", "Göy", ["Narıncı", "Qırmızı"], "Göy soyuq rəngdir.", { v: "❄️" }),
-			c("Qırmızı gül hansı rəngin yanında ən parlaq görünər?", "Yaşıl", ["Narıncı", "Çəhrayı"], "Qırmızı və yaşıl kontrast rənglərdir.", { v: "🌹" }),
-			c("Bir-birindən kəskin fərqlənən rənglər necə adlanır?", "Kontrast", ["Solğun", "Şəffaf"], "Kontrast \"əks\" deməkdir.")
-		]
-	},
-	"inc-3-xalca": {
-		practice: ({ c, m }) => [
-			m("Sözü mənası ilə birləşdir.", [
-				["hana", "xalça dəzgahı"],
-				["əriş", "uzununa ip"],
-				["ilmə", "kiçik düyün"]
-			], "Hanada ərişə ilmələr vurulur."),
-			c("Sıranın davamını tap: 🔷🔶🔷🔶🔷 ...", "🔶", ["🔷", "⬛"], "Mavi və narıncı növbələşir. Bu, rəng ritmidir."),
-			c("Xalça, əsasən, nədən toxunur?", "Yun iplərdən", ["Kağızdan", "Şüşədən"], "Yun ip möhkəm və istidir.", { v: "🐑" }),
-			c("Təkrarlanan naxışlardan nə yaranır?", "Ornament", ["Portret", "Heykəl"], "Naxış ardıcıl təkrarlananda ornament olur.")
-		],
-		quiz: ({ c, o }) => [
-			c("Lətif Kərimov kim idi?", "Xalçaçı rəssam", ["Bəstəkar", "Kosmonavt"], "O, çoxlu xalça naxışı yaradıb."),
-			c("Xalça hansı dəzgahda toxunur?", "Hanada", ["Pərgarda", "Pyedestalda"], "Hana xalça toxumaq üçün dəzgahdır."),
-			c("Naxışda forma və rənglərin növbələşməsi nədir?", "Ritm", ["Temp", "Kölgə"], "Ritm həm musiqidə, həm də naxışda var."),
-			c("Xalça Muzeyi hansı şəhərdədir?", "Bakıda", ["Şəkidə", "Lənkəranda"], "Muzey Bakıda yerləşir.", { v: "🏛️" }),
-			o("Yeni xalça necə yaranır? Sıra ilə düz.", [
-				"naxışı çəkirlər",
-				"ərişi hanaya çəkirlər",
-				"ilmələri vururlar",
-				"xalça hazırdır"
-			], "Əvvəlcə naxış düşünülür, sonra toxunur.")
-		]
-	},
 	"inc-3-janr": {
 		practice: ({ c, m }) => [
 			m("Janrı mövzusu ilə birləşdir.", [
@@ -2212,25 +2139,6 @@ var ARTS = {
 			c("Masanın üstündəki nar və səhəngin rəsmi nədir?", "Natürmort", ["Portret", "Mənzərə"], "Natürmortda əşyalar və meyvələr çəkilir."),
 			c("Əlvan boyalarla çəkilən əsər necə adlanır?", "Rəngkarlıq", ["Qrafika", "Memarlıq"], "Rəngkarlığın əsas vasitəsi rəngdir.", { v: "🖌️" }),
 			c("İki eyni evdən biri rəsmdə daha böyükdür. O haradadır?", "Yaxında", ["Uzaqda", "Göydə"], "Yaxındakı əşya daha böyük görünür.", { v: "🏠" })
-		]
-	},
-	"inc-3-seher": {
-		practice: ({ c, m }) => [
-			m("Kim nə yaradır?", [
-				["memar", "bina"],
-				["heykəltəraş", "heykəl"],
-				["xalçaçı", "xalça"]
-			], "Hər sənətkarın öz işi var."),
-			c("Şirvanşahlar sarayı Bakının hansı yerindədir?", "İçərişəhərdə", ["Bulvarda", "Hava limanında"], "Qız qalası da oradadır.", { v: "🏰" }),
-			c("Heykəlin altlığı necə adlanır?", "Pyedestal", ["Hana", "Eskiz"], "Heykəl pyedestalın üstündə durur."),
-			c("Muzeydə eksponata toxunmaq olar?", "Xeyr", ["Bəli", "Yalnız bir dəfə"], "Toxunsaq, nadir əşyalar korlana bilər.", { v: "🖐️" })
-		],
-		quiz: ({ c }) => [
-			c("Muzeydə göstərilən əşyaya nə deyilir?", "Eksponat", ["Refren", "Trafaret"], "Eksponatlar muzeydə qorunur."),
-			c("Paytaxtımızın rəmzi sayılan qala hansıdır?", "Qız qalası", ["Əlincə qalası", "Gülüstan qalası"], "Qız qalası Bakıdadır."),
-			c("Tarixi şəxsə həsr olunan heykəl nədir?", "Abidə", ["Fənər", "Natürmort"], "Abidə tarixi şəxsi xatırladır."),
-			c("Heykəl şəkildən nə ilə fərqlənir?", "Həcmlidir", ["Həmişə yaşıldır", "Yalnız kağızda olur"], "Heykələ hər tərəfdən baxmaq olar.", { v: "🗿" }),
-			c("Muzeydə necə davranırıq?", "Sakit danışırıq", ["Qaçırıq", "Bərkdən mahnı oxuyuruq"], "Belə davransaq, hamı əsərlərə rahat baxar.")
 		]
 	},
 	"tex-3-alet": {
@@ -2919,6 +2827,661 @@ var wordTasks = (words) => ({
 	}
 });
 var ENGLISH_QUESTIONS = Object.fromEntries(WORD_LISTS.map(([id, words]) => [id, wordTasks(words)]));
+// src/content/grade-3/questions-incesenet.ts
+var MIX = [
+	[
+		"sarı",
+		"göy",
+		"Yaşıl"
+	],
+	[
+		"sarı",
+		"qırmızı",
+		"Narıncı"
+	],
+	[
+		"qırmızı",
+		"göy",
+		"Bənövşəyi"
+	]
+];
+var mixing = ({ c }, r) => {
+	const [a, b, right] = MIX[r.int(0, 2)];
+	return c(`Boyaları qarışdır: ${a} + ${b} = ?`, right, MIX.map((x) => x[2]).filter((x) => x !== right), `${a} və ${b} boyadan ${right.toLocaleLowerCase("az")} alınır.`, { v: "🎨" });
+};
+/** What comes next in a pattern of two or three repeated figures */
+var pattern = ({ c }, r) => {
+	const set = r.shuffle([
+		"🔴",
+		"🔵",
+		"🟡",
+		"🟢"
+	]).slice(0, 3), k = r.int(2, 3), n = k === 2 ? 5 : r.int(4, 5);
+	const at = (i) => set[i % k];
+	return c("Ornamenti davam etdir. Növbəti nədir?", at(n), set.filter((x) => x !== at(n)), "Əvvəlcə təkrarlanan hissəni tap. Bu, rəng ritmidir.", { v: `${Array.from({ length: n }, (_, i) => at(i)).join("")}❓` });
+};
+var SHADOWS = [
+	["{sil_cat}", "Pişik"],
+	["{sil_fish}", "Balıq"],
+	["{sil_rabbit}", "Dovşan"],
+	["{sil_duck}", "Ördək"],
+	["{sil_elephant}", "Fil"],
+	["{sil_butterfly}", "Kəpənək"]
+];
+var shadow = ({ c }, r) => {
+	const s = r.shuffle(SHADOWS).slice(0, 4);
+	return c("Bu siluet kimindir?", s[0][1], s.slice(1).map((x) => x[1]), "Siluetdə yalnız forma görünür, amma o da bəs edir.", {
+		v: s[0][0],
+		big: true
+	});
+};
+var shadowPairs = ({ m }, r) => m("Silueti adı ilə birləşdir.", r.shuffle(SHADOWS).slice(0, 4).map(([v, name]) => [v, name]), "Hər canlını formasından tanıdın!");
+var KNOTS = ({ n }, r) => {
+	const a = r.int(4, 9), b = r.int(3, 6);
+	return n(`Naxışın bir sırasında ${a} ilmə var. ${b} belə sırada neçə ilmə olar?`, a * b, `${a} × ${b} = ${a * b}.`, { v: "🧶" });
+};
+/** Exercises and tests of the Təsviri incəsənət lessons in incesenet.ts */
+var ART_QUESTIONS = {
+	"inc-3-reng": {
+		practice: (b, r) => [
+			mixing(b, r),
+			b.m("Rəngləri qarışdır.", [
+				["sarı + göy", "yaşıl"],
+				["sarı + qırmızı", "narıncı"],
+				["qırmızı + göy", "bənövşəyi"]
+			], "İki əsas rəngdən bir qarışıq rəng alınır."),
+			b.c("Hansı əsas rəngdir?", "Qırmızı", ["Yaşıl", "Narıncı"], "Əsas rənglər sarı, qırmızı və göydür."),
+			b.c("Çəhrayı almaq üçün qırmızıya nə qataq?", "Ağ", ["Qara", "Göy"], "Ağ boya rəngi açır.", { v: "🌸" })
+		],
+		quiz: ({ c, n }) => [
+			n("Neçə əsas rəng var?", 3, "Sarı, qırmızı və göy.", { v: "🎨" }),
+			c("Yaşıl almaq üçün hansı rəngləri qarışdıraq?", "Sarı və göy", ["Sarı və qırmızı", "Qırmızı və göy"], "Sarı və göydən yaşıl alınır.", { v: "🟢" }),
+			c("Hansı qarışıq rəngdir?", "Bənövşəyi", ["Sarı", "Göy"], "Bənövşəyi qırmızı və göydən yaranır."),
+			c("Göy boyanı tündləşdirmək üçün nə qatırıq?", "Bir az qara", ["Çoxlu ağ", "Çoxlu sarı"], "Qara rəngi tündləşdirir, ağ isə açır.", { v: "🔵" }),
+			c("Rəssam rəngləri ən çox nədən öyrənir?", "Təbiətdən", ["Saatdan", "Hesab maşınından"], "Çiçəklər, quşlar və səma rənglərlə doludur.", { v: "🦋" })
+		]
+	},
+	"inc-3-agqara": {
+		practice: ({ c, m }) => [
+			m("Canlını rəngi ilə birləşdir.", [
+				["qu quşu", "ağ"],
+				["qarğa", "qara"],
+				["zebr", "ağ-qara"]
+			], "Təbiət bəzən hər iki rəngi yan-yana qoyur."),
+			c("Hansı adətən ağ olur?", "Pambıq", ["Kömür", "Qarğa"], "Kömür və qarğa qaradır.", { v: "⬜" }),
+			c("Ağ və qaranı qarışdırsaq, hansı rəng alınar?", "Boz", ["Yaşıl", "Narıncı"], "Boz rəng sakit görünür.", { v: "⬜ + ⬛" }),
+			m("Rəngi əhvalla birləşdir.", [
+				["ağ", "incə, yüngül"],
+				["qara", "sərt, sirli"],
+				["boz", "sakit"]
+			], "Hər rəng rəsmə öz əhvalını gətirir.")
+		],
+		quiz: ({ c }) => [
+			c("Hansı heyvanda ağ və qara yan-yanadır?", "Panda", ["Tülkü", "Timsah"], "Zebr və pinqvin də belədir."),
+			c("Qar dənəsi hansı kağızda daha yaxşı görünər?", "Qara", ["Ağ", "Açıq mavi"], "Ağ ləkə tünd fonda seçilir.", { v: "❄️" }),
+			c("Rəsmdə qara çox olanda o necə görünür?", "Sərt və sirli", ["Çox yüngül", "Şəffaf"], "Qara rəng ağırlıq yaradır.", { v: "⬛" }),
+			c("Ağ kağızda ağ qu quşunu necə göstərək?", "Ətrafını tünd boyayarıq", ["Heç nə çəkmərik", "Kağızı bükərik"], "Tünd fonda ağ quş görünəcək.", { v: "🦢" }),
+			c("Gecə mənzərəsi üçün hansı rəng daha çox lazımdır?", "Qara və tünd göy", ["Sarı və çəhrayı", "Açıq yaşıl"], "Gecə rənglər tündləşir.", { v: "🌃" })
+		]
+	},
+	"inc-3-kolorit": {
+		practice: ({ c, m }) => [
+			c("Hansı mənzərə isti koloritdədir?", "{warm_scene}", ["{cold_scene}"], "Orada narıncı, sarı və qırmızı çoxdur."),
+			m("Rəngi qrupla birləşdir.", [
+				["narıncı", "isti"],
+				["göy", "soyuq"],
+				["ağ-qara", "rəngsiz"]
+			], "İsti rənglər odu, soyuq rənglər buzu xatırladır."),
+			c("Qürub çağını çəkirsən. Hansı boyalar lazımdır?", "Qırmızı və narıncı", ["Göy və bənövşəyi", "Yalnız ağ"], "Batan günəş səmanı isti rəngə boyayır.", { v: "🌇" }),
+			c("Rəsmdə əsas təsvirin arxasında qalan hissə nədir?", "Fon", ["Çərçivə", "Fırça"], "Fon rəsmə dərinlik verir.", { v: "🖼️" })
+		],
+		quiz: ({ c }) => [
+			c("Bu mənzərənin koloriti necədir?", "Soyuq", ["İsti"], "Göy və mavi rənglər çoxdur.", {
+				v: "{cold_scene}",
+				big: true
+			}),
+			c("Hansı isti rəngdir?", "Sarı", ["Göy", "Bənövşəyi"], "Sarı günəşi xatırladır."),
+			c("Rəsmdəki rənglərin uyğunluğu necə adlanır?", "Kolorit", ["Siluet", "Pyedestal"], "Kolorit isti və ya soyuq ola bilər."),
+			c("Qışın şaxtasını hansı rənglərlə çəkərsən?", "Göy və mavi", ["Qırmızı və narıncı", "Sarı və qəhvəyi"], "Soyuq rənglər buzu xatırladır.", { v: "❄️" }),
+			c("Hansı fəsildə yarpaqlar isti rəngə boyanır?", "Payızda", ["Yazda", "Qışda"], "Yarpaqlar sarı, narıncı və qırmızı olur.", { v: "🍂" })
+		]
+	},
+	"inc-3-kontrast": {
+		practice: ({ c, m }) => [
+			m("Kontrast cütləri tap.", [
+				["qırmızı", "yaşıl"],
+				["sarı", "bənövşəyi"],
+				["göy", "narıncı"]
+			], "Bu rənglər rəng dairəsində üz-üzə durur."),
+			c("Dairədə göyün qarşısında hansı rəng durur?", "Narıncı", ["Yaşıl", "Bənövşəyi"], "Göy və narıncı kontrastdır.", {
+				v: "{wheel}",
+				big: true
+			}),
+			c("Hansı cütdə ton kontrastı var?", "Açıq mavi və tünd göy", ["Tünd göy və qara", "Ağ və açıq sarı"], "Ton kontrastı açıq və tünd rəngin fərqidir."),
+			c("Dostunu izdihamda tez tapmaq istəyirsən. Yaşıl parkda o nə geyinsin?", "Qırmızı papaq", ["Yaşıl papaq", "Tünd yaşıl papaq"], "Yaşılın içində qırmızı dərhal seçilir.", { v: "🌳🧢🌳" })
+		],
+		quiz: ({ c }) => [
+			c("Bir-birindən kəskin fərqlənən rənglər necə adlanır?", "Kontrast", ["Solğun", "Şəffaf"], "Kontrast “əks” deməkdir."),
+			c("Qırmızı gül hansı rəngin yanında ən parlaq görünər?", "Yaşıl", ["Narıncı", "Çəhrayı"], "Qırmızı və yaşıl kontrast rənglərdir.", { v: "🌹" }),
+			c("Kontrast rənglər rəng dairəsində necə yerləşir?", "Üz-üzə", ["Yan-yana", "Üst-üstə"], "Qarşı tərəfdəki rəng ən fərqli rəngdir."),
+			c("Ay gecə səmasında niyə aydın görünür?", "Səma tünddür", ["Ay böyüyür", "Ay yaxınlaşır"], "Açıq Ay ilə tünd səma ton kontrastı yaradır.", { v: "🌕" }),
+			c("Sarının kontrastı hansıdır?", "Bənövşəyi", ["Narıncı", "Yaşıl"], "Narıncı və yaşılın içində sarı var, ona görə yaxındırlar.", { v: "🟡" })
+		]
+	},
+	"inc-3-ovqat": {
+		practice: ({ c, m }) => [
+			c("Hansı mənzərədə tufan yaxınlaşır?", "{storm_scene}", ["{happy_scene}"], "Tünd və boz rənglər həyəcan yaradır."),
+			m("Havanı əhvalla birləşdir.", [
+				["☀️", "şən"],
+				["🌧️", "kədərli"],
+				["🌪️", "həyəcanlı"]
+			], "Təbiətin də əhvalı dəyişir."),
+			c("Rəsmi daha gümrah etmək üçün boyalara nə qatarsan?", "Sarı", ["Qara", "Boz"], "Sarı rəsmə günəş gətirir.", { v: "🎨" }),
+			c("Sakit göl kənarını hansı rənglər göstərər?", "Yumşaq mavi və yaşıl", ["Kəskin qırmızı və qara", "Yalnız qara"], "Yumşaq rənglər dinclik verir.", { v: "🏞️" })
+		],
+		quiz: ({ c }) => [
+			c("Bu mənzərənin əhvalı necədir?", "Şən", ["Qorxulu", "Kədərli"], "Parlaq səma və günəş sevinc yaradır.", {
+				v: "{happy_scene}",
+				big: true
+			}),
+			c("Boyalara çox qara qatsaq, rəsm necə olar?", "Zəhmli", ["Gümrah", "Şəffaf"], "Tünd rənglər ağır əhval yaradır."),
+			c("Yağışlı payız gününü hansı rənglərlə çəkərsən?", "Boz və qəhvəyi", ["Parlaq çəhrayı", "Parlaq sarı"], "Tutqun rənglər kədəri göstərir.", { v: "🌧️" }),
+			c("Rəssam rənglərlə nəyi göstərə bilər?", "Hisslərini", ["Saatın neçə olduğunu", "Kağızın qiymətini"], "Rəngin də əhvalı var."),
+			c("Eyni evi iki dəfə çəkdin: biri sarı, biri tünd boz tonda. Nə dəyişdi?", "Əhval", ["Evin ünvanı", "Otaqların sayı"], "Rəng əhvalı dəyişir.", { v: "🏠" })
+		]
+	},
+	"inc-3-bezek": {
+		practice: ({ c, o, m }) => [
+			o("Zərgər necə işləyir? Sırala.", [
+				"canlıya baxır",
+				"rəsmini çəkir",
+				"material seçir",
+				"bəzəyi düzəldir"
+			], "Əvvəlcə müşahidə, sonra iş."),
+			m("Bəzəyi ilham verən varlıqla birləşdir.", [
+				["qırmızı daşlı sırğa", "nar"],
+				["xallı sancaq", "parabüzən"],
+				["rəngli lələk boyunbağı", "tovuzquşu"]
+			], "Zərgər fikri təbiətdən götürür."),
+			c("Qədim insanlar bəzəyi nədən düzəldə bilərdi?", "Balıqqulağından", ["Plastikdən", "Batareyadan"], "Plastik o vaxt yox idi.", { v: "🐚" }),
+			c("Döyüş üçün hansı dəbilqə yaxşıdır?", "Sadə və möhkəm", ["Şüşədən", "Kağızdan"], "Bəzəkli dəbilqəni mərasimdə geyinirdilər.", { v: "🛡️" })
+		],
+		quiz: ({ c }) => [
+			c("Qiymətli metal və daşlardan bəzək düzəldən usta kimdir?", "Zərgər", ["Memar", "Bağban"], "Zərgər üzük, sırğa və boyunbağı düzəldir.", { v: "💍" }),
+			c("Bəzək düzəltməzdən əvvəl nə edirlər?", "Rəsmini çəkirlər", ["Satırlar", "Qırırlar"], "Rəsm işin planıdır.", { v: "✏️" }),
+			c("Bəzəkli qalxan daha çox harada lazım olurdu?", "Təntənəli mərasimdə", ["Bağda", "Mətbəxdə"], "Döyüşdə isə möhkəmlik vacib idi."),
+			c("Qırmızı daşlardan nar düzəltdilər. Daşlar nəyi göstərir?", "Nar dənələrini", ["Yarpaqları", "Torpağı"], "Rəng və forma narı xatırladır."),
+			c("Zərgər fikri haradan ala bilər?", "Təbiətdən", ["Yalnız mağazadan", "Heç yerdən"], "Çiçəklər, quşlar və həşəratlar hazır nümunədir.", { v: "🦋" })
+		]
+	},
+	"inc-3-xalca": {
+		practice: (b, r) => [
+			b.m("Sözü mənası ilə birləşdir.", [
+				["hana", "xalça dəzgahı"],
+				["əriş", "uzununa ip"],
+				["ilmə", "kiçik düyün"]
+			], "Hanada ərişə ilmələr vurulur."),
+			pattern(b, r),
+			KNOTS(b, r),
+			b.c("Təkrarlanan naxışlardan nə yaranır?", "Ornament", ["Portret", "Heykəl"], "Naxış ardıcıl təkrarlananda ornament olur.")
+		],
+		quiz: ({ c, o }) => [
+			c("Lətif Kərimov kim idi?", "Xalçaçı-rəssam", ["Bəstəkar", "Kosmonavt"], "O, çoxlu xalça naxışı yaradıb."),
+			c("Xalça hansı dəzgahda toxunur?", "Hanada", ["Pərgarda", "Pyedestalda"], "Hana xalça toxumaq üçün dəzgahdır."),
+			c("Naxışda forma və rənglərin növbələşməsi nədir?", "Ritm", ["Fon", "Kölgə"], "Ritm həm musiqidə, həm də naxışda var."),
+			c("Xalça, əsasən, nədən toxunur?", "Yun iplərdən", ["Kağızdan", "Şüşədən"], "Yun ip möhkəm və istidir."),
+			o("Yeni xalça necə yaranır? Sıra ilə düz.", [
+				"naxışı çəkirlər",
+				"ərişi hanaya çəkirlər",
+				"ilmələri vururlar",
+				"xalça hazırdır"
+			], "Əvvəlcə naxış düşünülür, sonra toxunur.")
+		]
+	},
+	"inc-3-dekor": {
+		practice: (b, r) => [
+			b.m("Sənəti materialla birləşdir.", [
+				["oyma", "ağac və daş"],
+				["keramika", "gil"],
+				["döymə", "metal"]
+			], "Hər sənətin öz materialı var."),
+			pattern(b, r),
+			b.c("Hansı dekorativ-tətbiqi sənət nümunəsidir?", "Naxışlı boşqab", ["Bulud", "Dağ"], "Boşqab həm lazımlıdır, həm də bəzəklidir.", { v: "🍽️" }),
+			b.c("Dekor üçün hansı iki rəng ən kontrastdır?", "Sarı və bənövşəyi", ["Sarı və narıncı", "Göy və mavi"], "Bunlar rəng dairəsində üz-üzədir.")
+		],
+		quiz: ({ c }) => [
+			c("Bişmiş gildən düzəldilən məmulat necə adlanır?", "Keramika", ["Oyma", "Akvarel"], "Fincan və küp keramika ola bilər.", { v: "🏺" }),
+			c("Oyma nədir?", "Üzərində oyulmuş naxış", ["Boya ilə çəkilmiş portret", "Hörülmüş ip"], "Oyma ağac, daş və sümük üzərində olur."),
+			c("Metal üzərinə naxış vurmaq necə adlanır?", "Döymə", ["Yapma", "Hörmə"], "Usta xüsusi alətlərlə vurur."),
+			c("Bu sənətin əşyaları nə ilə seçilir?", "Həm gözəl, həm lazımlıdır", ["Yalnız muzeydə olur", "Heç nəyə yaramır"], "Onlardan hər gün istifadə edirik."),
+			c("Evdə dekorativ sənət nümunəsi hansıdır?", "Naxışlı pərdə", ["Kran suyu", "Pəncərədən gələn işıq"], "Parçanın üzərində dekor var.")
+		]
+	},
+	"inc-3-qab": {
+		practice: ({ c, o, m }) => [
+			o("Gil küp necə yaranır?", [
+				"gili yoğururlar",
+				"forma verirlər",
+				"sobada bişirirlər",
+				"naxışlayırlar"
+			], "Bişəndən sonra gil bərkiyir."),
+			m("Qabı materialla birləşdir.", [
+				["vaza", "şüşə"],
+				["fincan", "keramika"],
+				["qaşıq", "ağac"],
+				["qazan", "mis"]
+			], "Hər materialın öz üstünlüyü var."),
+			c("Şüşəüfürən nə edir?", "Qızmar şüşəni üfürür", ["Gili yoğurur", "Ağacı yonur"], "Üfürəndə şüşə şar kimi böyüyür.", { v: "🌬️" }),
+			c("Hansı qab yerə düşəndə tez qırılar?", "Şüşə", ["Ağac", "Mis"], "Şüşə kövrəkdir, ona ehtiyatla yanaşırıq.")
+		],
+		quiz: ({ c }) => [
+			c("Gil sobada bişəndən sonra necə olur?", "Bərk", ["Maye", "Şəffaf"], "Ona görə fincana çay tökmək olur.", { v: "🔥" }),
+			c("Ağacdan qaşığı necə düzəldirlər?", "Yonurlar", ["Üfürürlər", "Əridirlər"], "Yonanda artıq hissələr götürülür.", { v: "🥄" }),
+			c("Vazanın formasını rəssam haradan götürə bilər?", "Laləyə baxıb", ["Heç nəyə baxmadan", "Saatın səsindən"], "Təbiətdə hazır gözəl formalar var.", { v: "🌷" }),
+			c("Hansı material şəffafdır?", "Şüşə", ["Gil", "Mis"], "Şüşənin içindən baxmaq olur."),
+			c("Qaynar çayı hansı stəkanla götürmək əlimizi az yandırar?", "Qulplu fincanla", ["Nazik mis qabla", "Qulpsuz şüşə ilə"], "Forma həm gözəl, həm rahat olmalıdır.", { v: "☕" })
+		]
+	},
+	"inc-3-forma": {
+		practice: ({ c, m, n }) => [
+			n("Maşında neçə dairə var?", 2, "Təkərlər dairədir.", {
+				v: "{shapes}",
+				big: true
+			}),
+			m("Əşyanı fiquru ilə birləşdir.", [
+				["🏀", "dairə"],
+				["🍕", "üçbucaq"],
+				["📺", "düzbucaqlı"]
+			], "Əşyaların içində fiqurlar gizlənib."),
+			c("Ev çəkmək üçün hansı fiqurlar bəs edər?", "Kvadrat və üçbucaq", ["İki dairə", "Bir ulduz"], "Kvadrat divar, üçbucaq damdır.", { v: "🏠" }),
+			c("Qar adamı hansı fiqurlardan qurulur?", "Dairələrdən", ["Üçbucaqlardan", "Kvadratlardan"], "Üst-üstə iki-üç dairə çəkirik.", { v: "⛄" })
+		],
+		quiz: ({ c }) => [
+			c("Əşyanın hissələrdən ibarət quruluşu necə adlanır?", "Konstruksiya", ["Kolorit", "Repetisiya"], "Konstruksiyanı bilsək, çəkmək asanlaşır."),
+			c("Hansı sadə formadır?", "Top", ["Velosiped", "Qatar"], "Top bir formadan ibarətdir."),
+			c("Pişiyin qulaqlarını hansı fiqurla başlamaq olar?", "Üçbucaqla", ["Dairə ilə", "Kvadratla"], "Sonra xətləri yumşaldırıq.", { v: "🐱" }),
+			c("Çətin bir şeyi çəkməyə necə başlayaq?", "Sadə fiqurlara ayırarıq", ["Dərhal boyayarıq", "Vaz keçərik"], "Rəssamlar da belə edir.", { v: "✏️" }),
+			c("Dondurma hansı iki fiqurdan qurulub?", "Dairə və üçbucaq", ["İki kvadrat", "Ulduz və kvadrat"], "Yuxarıda dairə, aşağıda üçbucaq.", { v: "🍦" })
+		]
+	},
+	"inc-3-yaxin": {
+		practice: ({ c, m, o }) => [
+			c("Şəkildə hansı ağac bizə ən yaxındır?", "Ən böyük", ["Ən kiçik", "Ən solğun"], "Yaxındakı böyük və aydın görünür.", {
+				v: "{near_far}",
+				big: true
+			}),
+			m("Əşyanı necə çəkərsən?", [["yaxındakı", "böyük və aydın"], ["uzaqdakı", "kiçik və solğun"]], "Məsafə artdıqca ölçü kiçilir."),
+			o("Gəmi uzaqlaşır. Necə görünür? Sırala.", [
+				"böyük gəmi",
+				"orta gəmi",
+				"kiçik gəmi",
+				"nöqtə"
+			], "Uzaqlaşdıqca kiçilir."),
+			c("Ev ağacın bir hissəsini örtüb. Hansı daha yaxındır?", "Ev", ["Ağac", "Eyni yerdədir"], "Yaxındakı uzaqdakını örtür.")
+		],
+		quiz: ({ c }) => [
+			c("İki eyni evdən biri rəsmdə daha böyükdür. O haradadır?", "Yaxında", ["Uzaqda", "Göydə"], "Yaxındakı əşya daha böyük görünür.", { v: "🏠" }),
+			c("Uzaq dağları hansı rənglə çəkək?", "Solğun mavi", ["Parlaq qırmızı", "Tünd qara"], "Uzaqdakı rənglər solğunlaşır.", { v: "⛰️" }),
+			c("Uzaqda yerdə duran ağacı vərəqdə harada çəkirik?", "Bir az yuxarıda", ["Ən aşağıda", "Vərəqin arxasında"], "Uzaq yer üfüqə yaxındır."),
+			c("Təyyarə göydə niyə balaca görünür?", "Çox uzaqdadır", ["Əslində oyuncaqdır", "Havada kiçilir"], "Onun ölçüsü dəyişmir.", { v: "✈️" }),
+			c("Yaxın və uzağı düzgün çəksək, rəsm necə olar?", "Dərin və həqiqi", ["Yastı", "Boş"], "Adama elə gəlir ki, rəsmin içinə girmək olar.")
+		]
+	},
+	"inc-3-komp": {
+		practice: ({ c, m, o }) => [
+			c("Hansı alma vərəqdə düzgün yerləşib?", "{place_good}", [
+				"{place_small}",
+				"{place_side}",
+				"{place_big}"
+			], "O, nə çox kiçik, nə çox böyükdür, həm də ortadadır."),
+			m("Rəsmi səhvi ilə birləşdir.", [
+				["{place_small}", "çox kiçikdir"],
+				["{place_big}", "vərəqə sığmır"],
+				["{place_side}", "küncə sürüşüb"]
+			], "Belə səhvləri eskizdə görmək asandır."),
+			o("Rəssam necə işləyir? Sırala.", [
+				"fikirləşir",
+				"eskiz çəkir",
+				"böyük rəsmi çəkir",
+				"boyayır"
+			], "Eskiz böyük rəsmin planıdır."),
+			c("Hündür zürafəni çəkirsən. Vərəqi necə tutarsan?", "Şaquli", ["Üfüqi"], "Hündür əşya üçün hündür vərəq rahatdır.", { v: "🦒" })
+		],
+		quiz: ({ c }) => [
+			c("Rəsmin hissələrini vərəqdə düzgün yerləşdirmək nədir?", "Kompozisiya", ["Kolorit", "Keramika"], "Yaxşı kompozisiyada əsas şey dərhal görünür."),
+			c("Əsərin ilk qaralaması necə adlanır?", "Eskiz", ["Ekspozisiya", "Əriş"], "Eskizi tez və yüngülcə çəkirlər.", { v: "✏️" }),
+			c("Bu rəsmdə səhv nədir?", "Alma küncə sürüşüb", ["Alma qırmızıdır", "Kağız ağdır"], "Almanı ortaya çəkmək lazımdır.", {
+				v: "{place_side}",
+				big: true
+			}),
+			c("Uzun qatarı çəkmək üçün hansı vərəq rahatdır?", "Üfüqi", ["Şaquli"], "Enli əşya enli vərəqə yaxşı yerləşir.", { v: "🚂" }),
+			c("Əşyaya baxa-baxa öyrənmək üçün çəkilən rəsm nədir?", "Etüd", ["Afişa", "Naxış"], "Etüd naturadan çəkilir.")
+		]
+	},
+	"inc-3-rengkar": {
+		practice: ({ c, m }) => [
+			m("Boyanı xüsusiyyəti ilə birləşdir.", [["akvarel", "şəffaf, çox su"], ["quaş", "qatı, az su"]], "İkisi də su ilə işləyən boyadır."),
+			c("Akvareldə buludu necə ağ saxlayaq?", "O yeri boyamarıq", ["Qara çəkərik", "Kağızı kəsərik"], "Vərəqin özü ağdır.", { v: "☁️" }),
+			c("Tünd fonun üstünə ağ ulduz çəkəcəksən. Hansı boya uyğundur?", "Quaş", ["Akvarel"], "Quaş qatıdır, alt rəngi örtür.", { v: "⭐" }),
+			c("Fırçanı rəng dəyişəndə nə edirik?", "Suda yuyuruq", ["Atırıq", "Kəsirik"], "Yoxsa rənglər bulanar.", { v: "🖌️" })
+		],
+		quiz: ({ c }) => [
+			c("Boyalarla yaradılan təsviri sənət növü hansıdır?", "Rəngkarlıq", ["Qrafika", "Memarlıq"], "Rəngkarlığın əsas vasitəsi rəngdir."),
+			c("Toğrul Nərimanbəyov ən çox hansı meyvəni çəkib?", "Nar", ["Banan", "Ananas"], "Nar Azərbaycanın sevilən meyvəsidir."),
+			c("Akvarellə işləyəndə nə çox lazımdır?", "Su", ["Yapışqan", "Qum"], "Akvarel şəffaf, sulu boyadır.", { v: "🎨" }),
+			c("Rəssamlar yağlı boya ilə çox vaxt nəyin üzərində çəkirlər?", "Kətanın", ["Suyun", "Buzun"], "Kətan çərçivəyə çəkilir.", { v: "🖼️" }),
+			c("Toğrul Nərimanbəyovun rəngləri necədir?", "Parlaq və əlvan", ["Yalnız ağ-qara", "Görünməz"], "Onun rəsmləri bayram kimidir.")
+		]
+	},
+	"inc-3-qrafika": {
+		practice: ({ c, m }) => [
+			m("Şəkli adı ilə birləşdir.", [
+				["{line}", "xətt"],
+				["{hatch}", "ştrix"],
+				["{tone}", "ton"]
+			], "Bunlar qrafikanın əsas vasitələridir."),
+			c("Karandaşı daha bərk bassan, ton necə olar?", "Tünd", ["Açıq", "Rəngli"], "Yavaş basanda isə açıq olur.", { v: "✏️" }),
+			c("Kölgəni necə tündləşdirək?", "Ştrixləri sıx çəkərik", ["Ştrixləri silərik", "Kağızı çeviririk"], "Üstünə bir qat da ştrix çəkmək olar."),
+			c("Hansı qrafika aləti deyil?", "Plastilin", ["Karandaş", "Kömür"], "Plastilindən həcmli fiqur yapırıq.")
+		],
+		quiz: ({ c }) => [
+			c("Karandaş və kömürlə çəkilən əsər necə adlanır?", "Qrafika", ["Rəngkarlıq", "Heykəltəraşlıq"], "Qrafikada xətt, ştrix və ton əsasdır."),
+			c("Ştrix nədir?", "Qısa xətt", ["Boya qabı", "Şəkil çərçivəsi"], "Ştrixlər düz, maili və çarpaz ola bilər."),
+			c("Əşyanın formasını nə göstərir?", "Xətt", ["Qiymət", "Səs"], "Xətt əşyanın kənarlarını çəkir.", {
+				v: "{line}",
+				big: true
+			}),
+			c("Ton necə dəyişir?", "Açıqdan tündə", ["Uzundan qısaya", "Yüngüldən ağıra"], "Bu, karandaşı necə basmağımızdan asılıdır.", {
+				v: "{tone}",
+				big: true
+			}),
+			c("İlk eskizi necə çəkmək yaxşıdır?", "Zəif xətlərlə", ["Çox bərk basaraq", "Dərhal flomasterlə"], "Zəif xətti silib düzəltmək asandır.")
+		]
+	},
+	"inc-3-qara": {
+		practice: ({ c, m }) => [
+			m("Rəssamı mövzusu ilə birləşdir.", [
+				["Ələkbər Rzaquliyev", "ağ-qara qədim Bakı"],
+				["Toğrul Nərimanbəyov", "əlvan narlar"],
+				["Lətif Kərimov", "xalça naxışları"]
+			], "Hər rəssamın öz sevimli mövzusu var."),
+			c("Ağ-qara rəsmdə günəşli divarı necə göstərərik?", "Ağ saxlayarıq", ["Tamam qara edərik", "Kəsib atarıq"], "Ağ yer işıqdır.", { v: "☀️" }),
+			c("Bu bina hansıdır?", "Qız qalası", ["Hava limanı", "Metro"], "Ələkbər Rzaquliyev onu da çəkib.", {
+				v: "{tower}",
+				big: true
+			}),
+			c("Qala divarının kölgə tərəfini nə ilə tündləşdirək?", "Ştrixlə", ["Silgi ilə", "Su ilə"], "Sıx ştrixlər kölgə yaradır.")
+		],
+		quiz: ({ c }) => [
+			c("Ələkbər Rzaquliyev əsasən hansı rənglərlə işləyib?", "Ağ və qara", ["Çəhrayı və mavi", "Sarı və yaşıl"], "O, qrafika ustası idi."),
+			c("O, ən çox hansı şəhərin qədim həyatını çəkib?", "Bakının", ["Parisin", "Londonun"], "Köhnə küçələri və bazarları təsvir edib."),
+			c("Ağ-qara rəsmdə qara ləkə çox vaxt nəyi göstərir?", "Kölgəni", ["İşığı", "Küləyi"], "Ağ yerlər isə işıqlıdır.", { v: "⬛" }),
+			c("Rəng olmayanda nəyi daha yaxşı görürük?", "Forma və işığı", ["Qoxunu", "Qiyməti"], "Diqqətimiz rəngə getmir."),
+			c("Karvansara nə üçün idi?", "Yolçular dincəlsin deyə", ["Gəmi düzəltmək üçün", "Kino göstərmək üçün"], "Karvanlar orada gecələyirdi.", { v: "🐪" })
+		]
+	},
+	"inc-3-siluet": {
+		practice: (b, r) => [
+			shadow(b, r),
+			b.o("Kağız silueti düzəlt. Sırala.", [
+				"kənar xətti çək",
+				"qayçı ilə kəs",
+				"ağ kağıza yapışdır"
+			], "Qayçı ilə ehtiyatlı ol."),
+			shadowPairs(b, r),
+			b.c("Kölgə teatrı üçün nə lazımdır?", "İşıq və divar", ["Su və sabun", "Çəkic və mismar"], "Əlin işığın qabağını kəsir və kölgə yaranır.", { v: "🔦" })
+		],
+		quiz: (b, r) => [
+			shadow(b, r),
+			b.c("Siluetdə nə görünmür?", "Göz və naxışlar", ["Forma", "Kənar xətt"], "Siluet bir rəngdədir."),
+			b.c("Qara silueti hansı kağıza yapışdıraq?", "Ağ", ["Qara", "Tünd göy"], "Ağ fonda qara aydın görünür."),
+			b.c("İnsan üzünün silueti hansı tərəfdən yaxşı tanınır?", "Yandan", ["Arxadan", "Yuxarıdan"], "Yandan burun və çənə görünür.", { v: "👤" }),
+			b.c("Siluet nəyə oxşayır?", "Kölgəyə", ["Göy qurşağına", "Güzgüyə"], "Kölgənin də yalnız forması var.")
+		]
+	},
+	"inc-3-illustr": {
+		practice: ({ c, m }) => [
+			m("Sözü mənası ilə birləşdir.", [
+				["illüstrasiya", "kitabdakı şəkil"],
+				["miniatür", "əlyazmada kiçik rəsm"],
+				["üz qabığı", "kitabın “geyimi”"]
+			], "Bunların hamısı kitabı bəzəyir."),
+			c("“Şəngülüm, Şüngülüm, Məngülüm” nağılına hansı şəkil uyğundur?", "🐐🐺", ["🚀🌙", "🐳🌊"], "Nağılda keçi, balaları və canavar var.", { v: "📖" }),
+			c("Kitabın üz qabığında nə mütləq olmalıdır?", "Kitabın adı", ["Oxucunun adı", "Hava proqnozu"], "Addan kitabın nə haqda olduğu bilinir.", { v: "📕" }),
+			c("Dərslikdəki şəkil necə olmalıdır?", "Sadə və aydın", ["Qarışıq və görünməz", "Mövzuya aid olmayan"], "O, dərsi başa düşməyə kömək edir.")
+		],
+		quiz: ({ c }) => [
+			c("Kitaba şəkil çəkən sənətkar kimdir?", "Rəssam-illüstrator", ["Dirijor", "Misgər"], "O, əvvəlcə kitabı oxuyur."),
+			c("Nizami Gəncəvinin tanınmış obrazını kim çəkib?", "Qəzənfər Xalıqov", ["Lətif Kərimov", "Üzeyir Hacıbəyli"], "O, kitab qrafikası ustası idi."),
+			c("Qədim kitablardakı kiçik, incə rəngli rəsmlər necə adlanır?", "Miniatür", ["Siluet", "Maket"], "Azərbaycan miniatürləri məşhurdur."),
+			c("İllüstrasiya bizə nədə kömək edir?", "Hadisəni təsəvvür etməkdə", ["Kitabı itirməkdə", "Hərfləri silməkdə"], "Şəkil sözü canlandırır.", { v: "📖" }),
+			c("İllüstrator işə nədən başlayır?", "Mətni oxumaqdan", ["Kitabı satmaqdan", "Vərəqləri cırmaqdan"], "Nə baş verdiyini bilmədən çəkmək olmaz.")
+		]
+	},
+	"inc-3-portret": {
+		practice: ({ c, m, o }) => [
+			m("Əşyadan peşəni tap.", [
+				["🎨", "rəssam"],
+				["🍳", "aşpaz"],
+				["🚀", "kosmonavt"],
+				["💉", "həkim"]
+			], "Portretdəki əşyalar insan haqqında danışır."),
+			o("Üzü yuxarıdan aşağı düz.", [
+				"qaşlar",
+				"gözlər",
+				"burun",
+				"ağız",
+				"çənə"
+			], "Gözlər üzün ortasındadır."),
+			c("Hansı portretdir?", "Nənənin üzü", ["Dağ və çay", "Vazada güllər"], "Portretdə insan təsvir olunur."),
+			c("Gözləri üzün harasında çəkirik?", "Ortasında", ["Ən yuxarıda", "Çənədə"], "Alın və saç üçün də yer lazımdır.", { v: "👀" })
+		],
+		quiz: ({ c }) => [
+			c("İnsanı təsvir edən əsər necə adlanır?", "Portret", ["Natürmort", "Mənzərə"], "Portret insanın xarakterini də göstərir."),
+			c("Portretdəki geyim və əşyalar nə üçündür?", "İnsanın kim olduğunu göstərir", ["Boş yeri doldurur", "Rəsmi ağırlaşdırır"], "Rəssam onları diqqətlə seçir."),
+			c("Şən insanın ağzını necə çəkərsən?", "Uclarını yuxarı", ["Uclarını aşağı", "Heç çəkmərəm"], "Təbəssüm üzü dəyişir.", { v: "😊" }),
+			c("Özünü çəkmək üçün nə lazımdır?", "Güzgü", ["Xəritə", "Termometr"], "Özünü çəkən rəssam avtoportret yaradır."),
+			c("Yaxşı portret nəyi göstərir?", "Xarakteri", ["Telefon nömrəsini", "Evin ünvanını"], "Baxanda insanı hiss edirik.")
+		]
+	},
+	"inc-3-meiset": {
+		practice: ({ c, m }) => [
+			m("Rəsmi növü ilə birləşdir.", [
+				["ailə çay içir", "məişət"],
+				["qarlı dağlar", "mənzərə"],
+				["babanın üzü", "portret"],
+				["mis səhəng və nar", "natürmort"]
+			], "Rəsmin mövzusu onun növünü göstərir."),
+			c("Hansı məişət mövzusudur?", "Ana çörək bişirir", ["Ay və ulduzlar", "Boş dəniz"], "Məişət rəsmi gündəlik həyatı göstərir.", { v: "🍞" }),
+			c("Rəsmdə iki uşaq qartopu oynayır. Süjet nədir?", "Qartopu oyunu", ["Ağ boya", "Rəssamın adı"], "Süjet rəsmdə baş verən hadisədir.", { v: "❄️" }),
+			c("Süjetli rəsm hansı suala cavab verir?", "Nə baş verir?", ["Saat neçədir?", "Neçəyədir?"], "Baxanda hadisəni başa düşürük.")
+		],
+		quiz: ({ c }) => [
+			c("Gündəlik həyatı göstərən əsərlər necə adlanır?", "Məişət mövzulu", ["Kosmik", "Boş"], "Adi günlər də maraqlıdır."),
+			c("Rəsmdə baş verən hadisə necə adlanır?", "Süjet", ["Fon", "Ton"], "Süjet kiçik hekayədir."),
+			c("Süjetli rəsm portretdən nə ilə fərqlənir?", "Orada hadisə var", ["Orada insan olmur", "O həmişə ağ-qaradır"], "Portretdə əsas insanın özüdür."),
+			c("Köhnə məişət rəsmindən nə öyrənirik?", "Əvvəllər necə yaşadıqlarını", ["Sabahkı havanı", "Vurma cədvəlini"], "Geyim, qab və evlər keçmişi göstərir.", { v: "🏺" }),
+			c("Çayçı, bağban və balıqçı şəkli hansı mövzuya aiddir?", "Məişətə", ["Natürmorta", "Ornamentə"], "Rəssam insanları iş başında göstərir.")
+		]
+	},
+	"inc-3-mis": {
+		practice: ({ c, m, o, n }, r) => {
+			const a = r.int(3, 6), b = r.int(2, 5);
+			return [
+				m("Mis qabı işi ilə birləşdir.", [
+					["səhəng", "su gətirmək"],
+					["sərnic", "süd sağmaq"],
+					["qazan", "yemək bişirmək"]
+				], "Əvvəllər hər evdə mis qab olardı."),
+				o("Natürmortu necə çəkirik? Sırala.", [
+					"yerini işarələyirik",
+					"formanı çəkirik",
+					"boyayırıq",
+					"parıltını qoyuruq"
+				], "Əvvəl ümumi, sonra xırda hissələr."),
+				n(`Rəfdə ${a} mis kasa və ${b} səhəng var. Cəmi neçə qab var?`, a + b, `${a} + ${b} = ${a + b}.`, {
+					v: "{jug}",
+					big: true
+				}),
+				c("Mis qabın parıldadığını necə göstərək?", "Açıq ləkə qoyarıq", ["Qara boyayarıq", "Silərik"], "Açıq ləkə işığın əks olunduğu yerdir.", { v: "✨" })
+			];
+		},
+		quiz: ({ c }) => [
+			c("Əşya və meyvələrin təsviri necə adlanır?", "Natürmort", ["Portret", "Siluet"], "Bu söz “cansız təbiət” deməkdir.", {
+				v: "{still}",
+				big: true
+			}),
+			c("Mis qab düzəldən usta kimdir?", "Misgər", ["Dülgər", "Bərbər"], "Lahıc misgərləri ilə məşhurdur."),
+			c("Misə forma vermək üçün əvvəlcə nə edirlər?", "Qızdırırlar", ["Dondururlar", "Suda isladırlar"], "Qızanda metal yumşalır.", { v: "🔥" }),
+			c("Hansı natürmort üçün uyğundur?", "Nar və səhəng", ["Qaçan at", "Üzən balıq"], "Natürmortda hərəkətsiz əşyalar olur."),
+			c("Bayram əhvallı natürmort üçün hansı rənglər seçilər?", "Əlvan", ["Yalnız boz", "Yalnız qara"], "Rənglər rəsmin əhvalını yaradır.")
+		]
+	},
+	"inc-3-seher": {
+		practice: ({ c, m }) => [
+			c("Bu hansı abidədir?", "Qız qalası", ["Eyfel qülləsi", "Filarmoniya"], "Qız qalası Bakının rəmzidir.", {
+				v: "{tower}",
+				big: true
+			}),
+			m("Kim nə yaradır?", [
+				["memar", "bina"],
+				["heykəltəraş", "heykəl"],
+				["xalçaçı", "xalça"]
+			], "Hər sənətkarın öz işi var."),
+			c("Şirvanşahlar sarayı Bakının hansı yerindədir?", "İçərişəhərdə", ["Hava limanında", "Dənizin ortasında"], "Qız qalası da oradadır.", { v: "🏰" }),
+			c("Qalanın divarında eyni çıxıntılar təkrarlanır. Bu nə yaradır?", "Ritm", ["Səs", "Kölgə teatrı"], "Naxışda olduğu kimi, binada da ritm var.")
+		],
+		quiz: ({ c }) => [
+			c("Paytaxtımızın rəmzi sayılan qala hansıdır?", "Qız qalası", ["Əlincə qalası", "Gülüstan qalası"], "Qız qalası Bakıdadır."),
+			c("Binanın görünüşünü kim düşünür?", "Memar", ["Dirijor", "Bağban"], "Memar binanın planını çəkir.", { v: "📐" }),
+			c("İçərişəhərə girən qoşa qapının adı nədir?", "Qoşa qala qapısı", ["Bulvar qapısı", "Muzey qapısı"], "Onun üstündə heyvan fiqurları var."),
+			c("Köhnə binaları niyə qoruyuruq?", "Tariximizi göstərirlər", ["Çox balacadırlar", "Heç kim baxmır"], "Onlar bizə keçmişdən danışır."),
+			c("Azərbaycanın paytaxtı hansı şəhərdir?", "Bakı", ["Gəncə", "Şəki"], "Memarlıq incilərinin çoxu Bakıdadır.", { v: "🏙️" })
+		]
+	},
+	"inc-3-teatr": {
+		practice: ({ c, m, o }) => [
+			m("Sözü mənası ilə birləşdir.", [
+				["dekorasiya", "səhnənin bəzəyi"],
+				["maket", "kiçik nümunə"],
+				["kostyum", "aktyorun geyimi"]
+			], "Teatr rəssamı bunların hamısını düşünür."),
+			c("Bu kukla necə hərəkət edir?", "İplə", ["Batareya ilə", "Küləklə"], "Belə kuklaya marionet deyilir.", {
+				v: "{puppet}",
+				big: true
+			}),
+			o("Əlcək kuklanı düzəlt. Sırala.", [
+				"kuklanı kağızda çək",
+				"parçanı kəs",
+				"tik və bəzə",
+				"ələ geyinib oynat"
+			], "Əvvəlcə plan, sonra iş."),
+			c("“Qırmızıpapaq” tamaşasına hansı dekorasiya lazımdır?", "Meşə", ["Kosmos", "Səhra"], "Qız meşədən keçib nənəsinə gedir.", { v: "🌲" })
+		],
+		quiz: ({ c }) => [
+			c("Səhnədəki saray və ağaclar necə adlanır?", "Dekorasiya", ["Eksponat", "Afişa"], "Dekorasiya hadisənin yerini göstərir.", { v: "🎭" }),
+			c("Ələ geyilən kukla hansıdır?", "Əlcək kukla", ["Marionet", "Heykəl"], "Onu barmaqlarla oynadırlar."),
+			c("Tahir Salahov hansı opera üçün eskiz çəkib?", "“Koroğlu”", ["“Şelkunçik”", "“Qırmızıpapaq”"], "Koroğlu xalq qəhrəmanıdır."),
+			c("Maket nə üçündür?", "Səhnəni əvvəlcədən görmək üçün", ["Bilet satmaq üçün", "Zalı süpürmək üçün"], "Kiçik nümunədə səhvi düzəltmək asandır."),
+			c("Teatrda işıqlar sönür, pərdə açılır. Nə başlayır?", "Tamaşa", ["Dərs", "Yarış"], "Sakit oturub baxırıq.", { v: "🎭" })
+		]
+	},
+	"inc-3-fener": {
+		practice: (b, r) => [
+			b.m("Fənəri oxşadığı şeylə birləşdir.", [
+				["zəng formalı", "🔔"],
+				["damcı formalı", "💧"],
+				["çiçək formalı", "🌷"],
+				["ulduz formalı", "⭐"]
+			], "Fənərin forması çox vaxt təbiətdən gəlir."),
+			b.c("Fənər harada asıla bilər?", "Divarda", ["Buludda", "Suyun altında"], "Fənər dirəkdə, divarda və körpüdə olur.", {
+				v: "{lantern}",
+				big: true
+			}),
+			pattern(b, r),
+			b.c("Fənərin işığını rəsmdə necə göstərək?", "Ətrafını açıq sarı edərik", ["Ətrafını qaraldarıq", "Fənəri silərik"], "Tünd gecədə sarı işıq parlaq görünər.", { v: "🌃" })
+		],
+		quiz: ({ c }) => [
+			c("Fənərlər nə vaxt yanır?", "Axşam", ["Günorta", "Səhər günəşli olanda"], "Onlar qaranlıqda yolu işıqlandırır.", { v: "🌙" }),
+			c("Gündüz fənər nəyə xidmət edir?", "Küçəni bəzəyir", ["Küçəni süpürür", "Mahnı oxuyur"], "Gözəl fənər sənət əsəridir."),
+			c("Fənərin formasını kim düşünür?", "Sənətkar", ["Sürücü", "Həkim"], "Dizayner əvvəlcə onun rəsmini çəkir."),
+			c("Laləyə oxşayan fənərin forması haradan götürülüb?", "Təbiətdən", ["Hesab kitabından", "Televizordan"], "İnsan təbiətdən öyrənir.", { v: "🌷" }),
+			c("Körpüdəki fənər niyə vacibdir?", "Yolu göstərir", ["Suyu qızdırır", "Balıq tutur"], "Həm də körpünü yaraşıqlı edir.", { v: "🌉" })
+		]
+	},
+	"inc-3-heykel": {
+		practice: ({ c, m }) => [
+			c("Heykəlin narıncı hissəsi necə adlanır?", "Pyedestal", ["Hana", "Eskiz"], "Heykəl pyedestalın üstündə durur.", {
+				v: "{statue}",
+				big: true
+			}),
+			m("Materialı xüsusiyyəti ilə birləşdir.", [
+				["gil", "yumşaq, əllə yapılır"],
+				["mərmər", "bərk daş"],
+				["tunc", "metal qarışığı"]
+			], "Küçədəki heykəllər möhkəm materialdan olur."),
+			c("Heykələ necə baxmaq yaxşıdır?", "Hər tərəfdən", ["Yalnız öndən", "Gözüyumulu"], "O, həcmlidir, arxası da var.", { v: "👀" }),
+			c("Plastilindən it yapırsan. Yıxılmasın deyə nə edərsən?", "Ayaqlarını yoğun edərəm", ["Başını çox böyüdərəm", "Bir ayaq qoyaram"], "Heykəl möhkəm durmalıdır.", { v: "🐕" })
+		],
+		quiz: ({ c }) => [
+			c("Tarixi şəxsə həsr olunan heykəl nədir?", "Abidə", ["Fənər", "Natürmort"], "Abidə tarixi şəxsi xatırladır."),
+			c("Heykəl şəkildən nə ilə fərqlənir?", "Həcmlidir", ["Həmişə yaşıldır", "Yalnız kağızda olur"], "Heykələ hər tərəfdən baxmaq olar.", { v: "🗿" }),
+			c("Heykəl yaradan sənətkar kimdir?", "Heykəltəraş", ["Bəstəkar", "Dərzi"], "Fuad Əbdürrəhmanov məşhur heykəltəraşdır."),
+			c("Küçə heykəli üçün hansı material uyğun deyil?", "Kağız", ["Tunc", "Qranit"], "Yağış kağızı korlayar.", { v: "🌧️" }),
+			c("Bakıdakı Nizami heykəlinin müəllifi kimdir?", "Fuad Əbdürrəhmanov", ["Toğrul Nərimanbəyov", "Rauf Hacıyev"], "Toğrul Nərimanbəyov rəssam, Rauf Hacıyev bəstəkardır.")
+		]
+	},
+	"inc-3-park": {
+		practice: ({ c, m, o }) => [
+			o("Yeni park necə yaranır? Sırala.", [
+				"planını çəkirlər",
+				"yolları salırlar",
+				"ağac əkirlər",
+				"uşaqlar oynayır"
+			], "Əvvəlcə hər şey kağızda düşünülür."),
+			m("Parkın hissəsini işi ilə birləşdir.", [
+				["cığır", "gəzmək"],
+				["oturacaq", "dincəlmək"],
+				["fəvvarə", "sərinlik vermək"]
+			], "Parkda hər şey insan üçündür."),
+			c("Bağban koldan nə düzəldə bilər?", "Yaşıl şar", ["Metal körpü", "Şüşə vaza"], "Kolu qayçılayıb forma verirlər.", { v: "✂️🌳" }),
+			c("Şəkildə göy hissə nədir?", "Fəvvarə", ["Cığır", "Ağac"], "Su yuxarı qalxıb aşağı tökülür.", {
+				v: "{park}",
+				big: true
+			})
+		],
+		quiz: ({ c }) => [
+			c("Park meşədən nə ilə fərqlənir?", "Onu insan yaradır", ["Orada ağac olmur", "O həmişə qaranlıqdır"], "Parkın planını əvvəlcədən çəkirlər.", { v: "🌳" }),
+			c("Dənizkənarı bulvar hansı dənizin sahilindədir?", "Xəzərin", ["Qara dənizin", "Aralıq dənizinin"], "Bakı Xəzər sahilindədir.", { v: "🌊" }),
+			c("Park şəhərə nə verir?", "Təmiz hava və istirahət", ["Tıxac", "Səs-küy"], "Ağaclar havanı təmizləyir."),
+			c("Parkda zibili hara atırıq?", "Zibil qutusuna", ["Çəmənliyə", "Fəvvarəyə"], "Təmiz park hamını sevindirir.", { v: "🗑️" }),
+			c("Kolları niyə qayçılayırlar?", "Gözəl forma vermək üçün", ["Qurusun deyə", "Quşlar gəlməsin deyə"], "Bu, yaşıl heykəltəraşlıqdır.")
+		]
+	},
+	"inc-3-muzey": {
+		practice: ({ c, m }) => [
+			m("Sözü mənası ilə birləşdir.", [
+				["eksponat", "göstərilən əşya"],
+				["ekspozisiya", "əşyaların düzülüşü"],
+				["muzey", "dəyərli əşyalar evi"]
+			], "Bu üç sözü muzeydə eşidəcəksən."),
+			m("Əşyanı muzeyi ilə birləşdir.", [
+				["qədim xalça", "Xalça Muzeyi"],
+				["rəsm əsəri", "İncəsənət Muzeyi"],
+				["köhnə gəlincik", "Oyuncaq muzeyi"]
+			], "Hər muzeyin öz mövzusu var."),
+			c("Eksponata toxunmaq olar?", "Xeyr", ["Bəli", "Yalnız bir dəfə"], "Toxunsaq, nadir əşyalar korlana bilər.", { v: "🖐️" }),
+			c("Evdə kiçik muzey qurursan. Rəfdə nə yazarsan?", "Hər əşyanın adını", ["Vurma cədvəlini", "Heç nə"], "Qonaq nəyə baxdığını biləcək.", { v: "🧸" })
+		],
+		quiz: ({ c }) => [
+			c("Muzeydə göstərilən əşyaya nə deyilir?", "Eksponat", ["Refren", "Trafaret"], "Eksponatlar muzeydə qorunur."),
+			c("Muzeydə necə davranırıq?", "Sakit danışırıq", ["Qaçırıq", "Bərkdən mahnı oxuyuruq"], "Belə davransaq, hamı əsərlərə rahat baxar."),
+			c("Xalça Muzeyinin binası nəyə oxşayır?", "Bükülmüş xalçaya", ["Gəmiyə", "Topa"], "Bina Bakıda, bulvardadır.", { v: "🏛️" }),
+			c("Muzey əşyaları niyə saxlayır?", "Gələcək nəsillər də görsün", ["Heç kim görməsin", "Yer tutsun"], "Onlar tariximizi qoruyur."),
+			c("Rəsm və heykəllərə baxmaq üçün hansı muzeyə gedərsən?", "İncəsənət Muzeyinə", ["Fənər muzeyinə", "Qab-qacaq muzeyinə"], "Orada rəssam və heykəltəraşların əsərləri var.", { v: "🖼️" })
+		]
+	}
+};
 // src/content/grade-3/questions-musiqi.ts
 var pick = (r, list) => list[r.int(0, list.length - 1)];
 var claps = ({ c }, r) => {
@@ -4209,6 +4772,7 @@ var QUESTIONS = {
 	...TECH_QUESTIONS,
 	...ENGLISH_QUESTIONS,
 	...MUSIC_QUESTIONS,
+	...ART_QUESTIONS,
 	"riy-3-cedvel": {
 		practice: ({ c, n, m }, r) => {
 			const k = r.int(3, 9), [a, b] = [r.int(6, 9), r.int(3, 9)], [d, e] = [r.int(3, 6), r.int(6, 9)];

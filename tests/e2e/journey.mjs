@@ -120,7 +120,7 @@ export async function journey(page, BASE, check) {
   await check("/macera-2");
   await page.goto(BASE + "/ev", { waitUntil: "networkidle" });
   assert.equal(await page.getByText("Hazırdır!").count(), 3);
-  await page.getByText("1 / 126 dərs tamamlanıb").waitFor();
+  await page.getByText("1 / 149 dərs tamamlanıb").waitFor();
   await page.getByRole("heading", { name: "Səviyyə 2" }).waitFor();
   assert.match(await page.locator("main section img").first().getAttribute("src"), /signpost/);
   await check("/ev-2");
@@ -144,6 +144,18 @@ export async function journey(page, BASE, check) {
   assert.equal(await page.getByRole("group", { name: "Metallofon" }).getByRole("button").count(), 8);
   await page.getByRole("button", { name: "sol", exact: true }).click();
   await check("/metallofon");
+
+  // Art lessons: mixing paints and making a symmetric carpet pattern.
+  await page.goto(BASE + "/sinif/incesenet/inc-3-reng", { waitUntil: "networkidle" });
+  for (let k = 0; k < 2; k++) { await page.getByRole("button", { name: "Növbəti" }).click(); await page.waitForTimeout(300); }
+  await page.getByRole("button", { name: "göy", exact: true }).click();
+  await page.getByRole("group", { name: "Boya qarışdıran" }).getByText("yaşıl").waitFor();
+  await check("/boyalar");
+  await page.goto(BASE + "/sinif/incesenet/inc-3-xalca", { waitUntil: "networkidle" });
+  for (let k = 0; k < 3; k++) { await page.getByRole("button", { name: "Növbəti" }).click(); await page.waitForTimeout(300); }
+  await page.getByRole("button", { name: "1-ci sıra, 1-ci ilmə" }).click();
+  assert.equal(await page.getByRole("button", { name: /ilmə, qırmızı/ }).count(), 4);
+  await check("/xalca-lovhesi");
 
   // The site is for children only: no parent area, sign-in or links to them.
   for (const p of ["/", "/ev", "/neticeler", "/profil"]) {

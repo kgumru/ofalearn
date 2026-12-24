@@ -2,6 +2,7 @@ import { builders, rng, type Builders, type Question, type Rng } from "../../uti
 import { ARTS } from "./questions-arts.ts";
 import { LIFE_QUESTIONS } from "./questions-heyat.ts";
 import { ENGLISH_QUESTIONS } from "./questions-ingilis.ts";
+import { ART_QUESTIONS } from "./questions-incesenet.ts";
 import { MUSIC_QUESTIONS } from "./questions-musiqi.ts";
 import { TECH_QUESTIONS } from "./questions-informatika.ts";
 
@@ -19,6 +20,7 @@ const QUESTIONS: Record<string, Set2> = {
   ...TECH_QUESTIONS,
   ...ENGLISH_QUESTIONS,
   ...MUSIC_QUESTIONS,
+  ...ART_QUESTIONS,
   // ---------- Riyaziyyat ----------
   "riy-3-cedvel": {
     practice: ({ c, n, m }, r) => {

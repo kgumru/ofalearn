@@ -35,36 +35,6 @@ export const ARTS: Record<string, Set2> = {
   },
 
   // ---------- Təsviri incəsənət ----------
-  "inc-3-reng": {
-    practice: ({ c, m }) => [
-      m("Rəngləri qarışdır.", [["sarı + göy", "yaşıl"], ["sarı + qırmızı", "narıncı"], ["qırmızı + göy", "bənövşəyi"]], "İki əsas rəngdən bir qarışıq rəng alınır."),
-      c("Hansı əsas rəngdir?", "Qırmızı", ["Yaşıl", "Narıncı"], "Əsas rənglər sarı, qırmızı və göydür."),
-      c("Hansı isti rəngdir?", "Narıncı", ["Göy", "Bənövşəyi"], "Narıncı odu və günəşi xatırladır.", { v: "🔥" }),
-      m("Kontrast cütləri tap.", [["qırmızı", "yaşıl"], ["sarı", "bənövşəyi"], ["göy", "narıncı"]], "Bu rənglər rəng dairəsində üz-üzə durur."),
-    ],
-    quiz: ({ c, n }) => [
-      n("Neçə əsas rəng var?", 3, "Sarı, qırmızı və göy.", { v: "🎨" }),
-      c("Yaşıl almaq üçün hansı rəngləri qarışdıraq?", "Sarı və göy", ["Sarı və qırmızı", "Qırmızı və göy"], "Sarı və göydən yaşıl alınır.", { v: "🟢" }),
-      c("Qışın soyuğunu çəkmək istəyirsən. Hansı rəng uyğundur?", "Göy", ["Narıncı", "Qırmızı"], "Göy soyuq rəngdir.", { v: "❄️" }),
-      c("Qırmızı gül hansı rəngin yanında ən parlaq görünər?", "Yaşıl", ["Narıncı", "Çəhrayı"], "Qırmızı və yaşıl kontrast rənglərdir.", { v: "🌹" }),
-      c("Bir-birindən kəskin fərqlənən rənglər necə adlanır?", "Kontrast", ["Solğun", "Şəffaf"], "Kontrast \"əks\" deməkdir."),
-    ],
-  },
-  "inc-3-xalca": {
-    practice: ({ c, m }) => [
-      m("Sözü mənası ilə birləşdir.", [["hana", "xalça dəzgahı"], ["əriş", "uzununa ip"], ["ilmə", "kiçik düyün"]], "Hanada ərişə ilmələr vurulur."),
-      c("Sıranın davamını tap: 🔷🔶🔷🔶🔷 ...", "🔶", ["🔷", "⬛"], "Mavi və narıncı növbələşir. Bu, rəng ritmidir."),
-      c("Xalça, əsasən, nədən toxunur?", "Yun iplərdən", ["Kağızdan", "Şüşədən"], "Yun ip möhkəm və istidir.", { v: "🐑" }),
-      c("Təkrarlanan naxışlardan nə yaranır?", "Ornament", ["Portret", "Heykəl"], "Naxış ardıcıl təkrarlananda ornament olur."),
-    ],
-    quiz: ({ c, o }) => [
-      c("Lətif Kərimov kim idi?", "Xalçaçı rəssam", ["Bəstəkar", "Kosmonavt"], "O, çoxlu xalça naxışı yaradıb."),
-      c("Xalça hansı dəzgahda toxunur?", "Hanada", ["Pərgarda", "Pyedestalda"], "Hana xalça toxumaq üçün dəzgahdır."),
-      c("Naxışda forma və rənglərin növbələşməsi nədir?", "Ritm", ["Temp", "Kölgə"], "Ritm həm musiqidə, həm də naxışda var."),
-      c("Xalça Muzeyi hansı şəhərdədir?", "Bakıda", ["Şəkidə", "Lənkəranda"], "Muzey Bakıda yerləşir.", { v: "🏛️" }),
-      o("Yeni xalça necə yaranır? Sıra ilə düz.", ["naxışı çəkirlər", "ərişi hanaya çəkirlər", "ilmələri vururlar", "xalça hazırdır"], "Əvvəlcə naxış düşünülür, sonra toxunur."),
-    ],
-  },
   "inc-3-janr": {
     practice: ({ c, m }) => [
       m("Janrı mövzusu ilə birləşdir.", [["portret", "insan"], ["mənzərə", "təbiət"], ["natürmort", "meyvə və qablar"]], "Rəsmin mövzusu onun janrını göstərir."),
@@ -78,21 +48,6 @@ export const ARTS: Record<string, Set2> = {
       c("Masanın üstündəki nar və səhəngin rəsmi nədir?", "Natürmort", ["Portret", "Mənzərə"], "Natürmortda əşyalar və meyvələr çəkilir."),
       c("Əlvan boyalarla çəkilən əsər necə adlanır?", "Rəngkarlıq", ["Qrafika", "Memarlıq"], "Rəngkarlığın əsas vasitəsi rəngdir.", { v: "🖌️" }),
       c("İki eyni evdən biri rəsmdə daha böyükdür. O haradadır?", "Yaxında", ["Uzaqda", "Göydə"], "Yaxındakı əşya daha böyük görünür.", { v: "🏠" }),
-    ],
-  },
-  "inc-3-seher": {
-    practice: ({ c, m }) => [
-      m("Kim nə yaradır?", [["memar", "bina"], ["heykəltəraş", "heykəl"], ["xalçaçı", "xalça"]], "Hər sənətkarın öz işi var."),
-      c("Şirvanşahlar sarayı Bakının hansı yerindədir?", "İçərişəhərdə", ["Bulvarda", "Hava limanında"], "Qız qalası da oradadır.", { v: "🏰" }),
-      c("Heykəlin altlığı necə adlanır?", "Pyedestal", ["Hana", "Eskiz"], "Heykəl pyedestalın üstündə durur."),
-      c("Muzeydə eksponata toxunmaq olar?", "Xeyr", ["Bəli", "Yalnız bir dəfə"], "Toxunsaq, nadir əşyalar korlana bilər.", { v: "🖐️" }),
-    ],
-    quiz: ({ c }) => [
-      c("Muzeydə göstərilən əşyaya nə deyilir?", "Eksponat", ["Refren", "Trafaret"], "Eksponatlar muzeydə qorunur."),
-      c("Paytaxtımızın rəmzi sayılan qala hansıdır?", "Qız qalası", ["Əlincə qalası", "Gülüstan qalası"], "Qız qalası Bakıdadır."),
-      c("Tarixi şəxsə həsr olunan heykəl nədir?", "Abidə", ["Fənər", "Natürmort"], "Abidə tarixi şəxsi xatırladır."),
-      c("Heykəl şəkildən nə ilə fərqlənir?", "Həcmlidir", ["Həmişə yaşıldır", "Yalnız kağızda olur"], "Heykələ hər tərəfdən baxmaq olar.", { v: "🗿" }),
-      c("Muzeydə necə davranırıq?", "Sakit danışırıq", ["Qaçırıq", "Bərkdən mahnı oxuyuruq"], "Belə davransaq, hamı əsərlərə rahat baxar."),
     ],
   },
 
