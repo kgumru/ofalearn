@@ -24,7 +24,7 @@ create table public.students (
   id uuid primary key references public.profiles (id) on delete cascade,
   username text not null unique check (username ~ '^[a-z0-9_]{3,20}$'),
   name text not null check (char_length(btrim(name)) between 1 and 20),
-  avatar text not null check (avatar in ('qiz', 'ofi', 'ulduz', 'raket', 'kubok', 'qesr')),
+  avatar text not null check (avatar in ('qiz', 'ofi', 'ulduz', 'raket', 'kubok', 'qesr', 'kesfiyyatci', 'xeyalperest', 'astronavt', 'kitabsever', 'cempion', 'sehrbaz')),
   grade_id smallint not null default 3 references public.grades (id),
   owned text[] not null default '{}',
   look jsonb not null default '{}',

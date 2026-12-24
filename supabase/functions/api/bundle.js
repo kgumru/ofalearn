@@ -1399,7 +1399,13 @@ var AVATARS = [
 	"ulduz",
 	"raket",
 	"kubok",
-	"qesr"
+	"qesr",
+	"kesfiyyatci",
+	"xeyalperest",
+	"astronavt",
+	"kitabsever",
+	"cempion",
+	"sehrbaz"
 ];
 var GAME_IDS = [
 	"riyaziyyat",

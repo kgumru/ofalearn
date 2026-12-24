@@ -1,4 +1,4 @@
-export const AVATARS = ["qiz", "ofi", "ulduz", "raket", "kubok", "qesr"] as const;
+export const AVATARS = ["qiz", "ofi", "ulduz", "raket", "kubok", "qesr", "kesfiyyatci", "xeyalperest", "astronavt", "kitabsever", "cempion", "sehrbaz"] as const;
 export type AvatarId = (typeof AVATARS)[number];
 
 export type Profile = { name: string; avatar: AvatarId; grade: 3 };
