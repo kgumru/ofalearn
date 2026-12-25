@@ -24,7 +24,7 @@ const GAMES: Game[] = [
   {
     id: "riyaziyyat", skill: "Sürətli hesablama", scene: "space", Play: MathRace,
     rules: ["Ekranda misal görünəcək.", "60 saniyə ərzində düzgün cavabları seç.", "Hər düzgün cavab raketi yuxarı qaldırır."],
-    preview: <span className={`${tile} px-6 py-3 text-3xl`}>7 × 8 = ?</span>,
+    preview: <span className={`${tile} px-6 py-3 text-3xl`}>7 · 8 = ?</span>,
   },
   {
     id: "soz", skill: "Söz ehtiyatı və yazı", scene: "castle", Play: WordHunter,

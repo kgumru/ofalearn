@@ -8,20 +8,20 @@ export type Talk = { id: string; title: string; lesson: string; intro: string; s
 
 export const TALKS: Talk[] = [
   {
-    id: "vurma", title: "6 × 7 misalını necə tapım?", lesson: "riy-3-cedvel",
+    id: "vurma", title: "6 · 7 misalını necə tapım?", lesson: "riy-3-cedvel",
     intro: "Gəl cavabı əzbərləməyək, birlikdə tapaq. 7-ni 5 və 2 kimi iki hissəyə ayıraq.",
     steps: [
-      { ask: "Əvvəlcə asan hissə: 6 × 5 neçə edir?", hint: "Beş-beş say: 5, 10, 15, 20, 25 və daha bir addım.", options: [
+      { ask: "Əvvəlcə asan hissə: 6 · 5 neçə edir?", hint: "Beş-beş say: 5, 10, 15, 20, 25 və daha bir addım.", options: [
         { text: "30", right: true, reply: "Bəli! Altı dənə 5 otuz edir." },
         { text: "11", reply: "Sən 6 ilə 5-i toplamısan. Vurma isə 5-i altı dəfə götürməkdir." },
         { text: "25", reply: "Çox yaxındır! Bu, beş dənə 5-dir. Bizə altı dənə lazımdır." } ] },
-      { ask: "İndi qalan hissə: 6 × 2 = 12. Bəs indi nə etməliyik?", hint: "7-ni iki hissəyə ayırmışdıq. Hissələrdən bütövü necə düzəldirik?", options: [
+      { ask: "İndi qalan hissə: 6 · 2 = 12. Bəs indi nə etməliyik?", hint: "7-ni iki hissəyə ayırmışdıq. Hissələrdən bütövü necə düzəldirik?", options: [
         { text: "30 ilə 12-ni toplayaq", right: true, reply: "Əla fikir! 30 + 12 = 42." },
         { text: "30-dan 12-ni çıxaq", reply: "Çıxsaq, ədəd kiçilər. Biz isə hissələri birləşdiririk. Yenidən düşün." } ] },
-      { ask: "Bu üsulla özün yoxla: 6 × 8 neçədir?", hint: "8 = 5 + 3. Deməli, 6 × 5 və 6 × 3.", options: [
+      { ask: "Bu üsulla özün yoxla: 6 · 8 neçədir?", hint: "8 = 5 + 3. Deməli, 6 · 5 və 6 · 3.", options: [
         { text: "48", right: true, reply: "Afərin! 30 + 18 = 48." },
-        { text: "42", reply: "42 cavabı 6 × 7 üçün idi. Bir dənə də 6 əlavə et." },
-        { text: "46", reply: "Az qalıb! 6 × 3 neçə edir? Onu 30-a yenidən əlavə et." } ] },
+        { text: "42", reply: "42 cavabı 6 · 7 üçün idi. Bir dənə də 6 əlavə et." },
+        { text: "46", reply: "Az qalıb! 6 · 3 neçə edir? Onu 30-a yenidən əlavə et." } ] },
     ],
     end: "Çətin misalı asan hissələrə ayırmağı öyrəndin. Bu fənd bütün vurma cədvəlində işləyir!",
   },

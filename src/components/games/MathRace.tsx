@@ -10,7 +10,7 @@ const SECONDS = 60, GOAL = 20;
 function makeSum() {
   const r = rng(newSeed());
   const kind = r.int(0, 3), x = r.int(2, 9), y = r.int(2, 9), p = r.int(11, 80), s = r.int(2, 19);
-  const [q, a] = kind === 0 ? [`${p} + ${s}`, p + s] : kind === 1 ? [`${p + s} − ${s}`, p] : kind === 2 ? [`${x} × ${y}`, x * y] : [`${x * y} : ${x}`, y];
+  const [q, a] = kind === 0 ? [`${p} + ${s}`, p + s] : kind === 1 ? [`${p + s} − ${s}`, p] : kind === 2 ? [`${x} · ${y}`, x * y] : [`${x * y} : ${x}`, y];
   const wrong = r.shuffle([a - 2, a - 1, a + 1, a + 2, a + 3, a + 10].filter((v) => v >= 0)).slice(0, 3);
   return { q, a, options: r.shuffle([a, ...wrong]) };
 }

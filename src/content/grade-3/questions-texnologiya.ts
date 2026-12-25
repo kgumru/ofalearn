@@ -137,7 +137,7 @@ export const CRAFT_QUESTIONS: Record<string, Set2> = {
   "tex-3-ilbiz": {
     practice: (b) => [
       clay(b),
-      b.n("4 bağın hər birini yarı böldük. Neçə ayaq alındı?", 8, "4 × 2 = 8.", { v: "{oct_star}", big: true }),
+      b.n("4 bağın hər birini yarı böldük. Neçə ayaq alındı?", 8, "4 · 2 = 8.", { v: "{oct_star}", big: true }),
       b.o("İşin sırasını düz.", ["kürəcik yuvarla", "ayaqları yay", "başı bərkit"], "Əvvəlcə kürəciklər, sonra ayaqlar, sonda baş."),
       b.c("Ayaqdakı ağ nöqtələr nədir?", "Sormaclar", ["Gözlər", "Dişlər"], "Sormaclarla əşyalardan yapışır."),
     ],
@@ -145,7 +145,7 @@ export const CRAFT_QUESTIONS: Record<string, Set2> = {
       const k = r.int(2, 5);
       return [
         c("Bu heyvan harada yaşayır?", "Dənizdə", ["Meşədə", "Səhrada"], "Səkkizayaqlı ilbiz suda yaşayır.", { v: "🐙" }),
-        n(`${k} səkkizayaqlı ilbiz düzəldirik. Neçə ayaq lazımdır?`, k * 8, `${k} × 8 = ${k * 8}.`),
+        n(`${k} səkkizayaqlı ilbiz düzəldirik. Neçə ayaq lazımdır?`, k * 8, `${k} · 8 = ${k * 8}.`),
         c("Kürəciyi necə düzəldirik?", "Ovcumuzda yuvarlayırıq", ["Qayçı ilə kəsirik", "Suya salırıq"], "Ovucların arasında dairəvi hərəkət edirik.", { v: "{clay_ball}", big: true }),
         c("Plastilinlə nəyin üstündə işləyirik?", "Altlığın", ["Xalçanın", "Yatağın"], "Altlıq masanı təmiz saxlayır."),
         c("Səkkizayaqlı ilbizin başqa adı nədir?", "Ahtapot", ["Tısbağa", "Delfin"], "İkisi də eyni heyvandır."),
@@ -193,7 +193,7 @@ export const CRAFT_QUESTIONS: Record<string, Set2> = {
     quiz: ({ c, n }, r) => {
       const k = r.int(2, 6);
       return [
-        n(`Bir çiçəyə 6 ilgək lazımdır. ${k} çiçəyə neçə ilgək lazımdır?`, k * 6, `${k} × 6 = ${k * 6}.`, { v: "{strip_flower}", big: true }),
+        n(`Bir çiçəyə 6 ilgək lazımdır. ${k} çiçəyə neçə ilgək lazımdır?`, k * 6, `${k} · 6 = ${k * 6}.`, { v: "{strip_flower}", big: true }),
         c("Zolaqların eni necə olmalıdır?", "Eyni", ["Hər biri fərqli", "Fərqi yoxdur"], "Eyni enli zolaqlardan səliqəli çiçək alınır."),
         c("Bu element necə adlanır?", "İlgək", ["Kvadrat", "Ulduz"], "İlgək damcıya oxşayır.", { v: "{drop}", big: true }),
         c("Zolağı kəsməzdən əvvəl nə edirik?", "Xətkeşlə çəkirik", ["Yapışqan yaxırıq", "Bükürük"], "Xətt üzrə kəsəndə zolaq düz olur.", { v: "📏" }),
@@ -238,7 +238,7 @@ export const CRAFT_QUESTIONS: Record<string, Set2> = {
         n("Qar dənəciyinin adətən neçə guşəsi olur?", 6, "Buz kristalları altıguşəli böyüyür.", { v: "❄️" }),
         o("İşin sırasını düz.", ["kağızı qatla", "naxış kəs", "ehtiyatla aç"], "Nazik kağız cırılmasın deyə yavaş açırıq."),
         c("Hansı kağız daha yaxşıdır?", "Nazik salfet", ["Qalın karton", "Qutu qapağı"], "Nazik kağız qatlananda da asan kəsilir."),
-        n(`${k} qar dənəciyinin cəmi neçə guşəsi var?`, k * 6, `${k} × 6 = ${k * 6}.`, { v: "❄️".repeat(k) }),
+        n(`${k} qar dənəciyinin cəmi neçə guşəsi var?`, k * 6, `${k} · 6 = ${k * 6}.`, { v: "❄️".repeat(k) }),
       ];
     },
     quiz: ({ c }) => [
@@ -254,7 +254,7 @@ export const CRAFT_QUESTIONS: Record<string, Set2> = {
       const k = r.int(2, 6);
       return [
         m("Köpəyin hissəsini forması ilə birləşdir.", [["baş", "dairə"], ["gövdə", "yarımdairə"], ["tüklər", "nazik zolaqlar"]], "Köpəyimiz sadə fiqurlardan yığılıb."),
-        n(`${k} dairənin hər birini yarı kəsdik. Neçə yarımdairə alındı?`, k * 2, `${k} × 2 = ${k * 2}.`, { v: "{dog_parts}", big: true }),
+        n(`${k} dairənin hər birini yarı kəsdik. Neçə yarımdairə alındı?`, k * 2, `${k} · 2 = ${k * 2}.`, { v: "{dog_parts}", big: true }),
         o("Yapışdırma sırasını düz.", ["gövdə", "baş", "qulaqlar"], "Böyük hissədən kiçiyə doğru gedirik."),
         c("Dairəni nə ilə çəkirik?", "{compass}", ["📏", "🔨"], "Dairə üçün pərgar lazımdır."),
       ];
@@ -295,7 +295,7 @@ export const CRAFT_QUESTIONS: Record<string, Set2> = {
       return [
         c("Bu çiçək nəyə oxşayır?", "Bülbülə", ["Balığa", "Pişiyə"], "Adı da buradan yaranıb.", { v: "{xari}", big: true }),
         c("Təbiətdə xarıbülbül görsən, nə edərsən?", "Baxaram, dərmərəm", ["Dərib evə apararam", "Ayaqlayaram"], "Nadir çiçəkləri qorumaq lazımdır."),
-        c(`Bağı ${a} hissəyə doğradıq. ${b} belə bağdan neçə kürəcik alınar?`, a * b, [a * b + a, a * b - b], `${b} × ${a} = ${a * b}.`, { v: "🟣" }),
+        c(`Bağı ${a} hissəyə doğradıq. ${b} belə bağdan neçə kürəcik alınar?`, a * b, [a * b + a, a * b - b], `${b} · ${a} = ${a * b}.`, { v: "🟣" }),
         c("Kürəcikləri necə düzürük?", "Bir-birinə yaxın", ["Uzaq-uzaq", "Üst-üstə"], "Araları boş qalmasa, şəkil aydın görünür."),
         c("Mozaika üçün kürəciklər necə olmalıdır?", "Eyni ölçüdə", ["Biri çox böyük", "Yaş"], "Eyni ölçülü hissələr səliqəli görünür."),
       ];
@@ -312,7 +312,7 @@ export const CRAFT_QUESTIONS: Record<string, Set2> = {
       const [a, b] = [r.int(4, 9), r.int(3, 6)];
       return [
         c("Tovuzquşunun ən gözəl yeri haradır?", "Quyruğu", ["Dırnağı", "Dimdiyi"], "O, quyruğunu yelpik kimi açır.", { v: "🦚" }),
-        n(`Bir lələyə ${a} muncuq lazımdır. ${b} lələyə neçə muncuq lazımdır?`, a * b, `${b} × ${a} = ${a * b}.`),
+        n(`Bir lələyə ${a} muncuq lazımdır. ${b} lələyə neçə muncuq lazımdır?`, a * b, `${b} · ${a} = ${a * b}.`),
         c("Muncuqla nə etmək olmaz?", "Ağıza salmaq", ["Sapa düzmək", "Rəngə görə ayırmaq"], "Kiçik əşyanı udmaq təhlükəlidir."),
         c("Quyruğunu yelpik kimi açan hansıdır?", "Erkək tovuzquşu", ["Yumurta", "Bala tovuzquşu"], "Erkəyin quyruğu uzun və rəngarəngdir."),
         c("Muncuqları düzməyə haradan başlayırıq?", "Mərkəzdən", ["Masadan", "Vərəqin arxasından"], "Sonra kənara doğru gedirik."),
@@ -329,7 +329,7 @@ export const CRAFT_QUESTIONS: Record<string, Set2> = {
     quiz: ({ c, n }, r) => {
       const k = r.int(6, 12);
       return [
-        n(`Hər çöpün 2 pambıq ucu var. ${k} çöpdən neçə pambıq uc alınar?`, k * 2, `${k} × 2 = ${k * 2}.`),
+        n(`Hər çöpün 2 pambıq ucu var. ${k} çöpdən neçə pambıq uc alınar?`, k * 2, `${k} · 2 = ${k * 2}.`),
         c("Qoyundan bizə nə gəlir?", "Yun", ["Yumurta", "Bal"], "Yundan isti corab və jaket toxunur.", { v: "🐑" }),
         c("Yun kimi görünsün deyə pambığı necə düzürük?", "Sıx", ["Çox seyrək", "Bir dənə"], "Sıx düzəndə quzu yumşaq görünür."),
         c("Pambıqlı çöplə nə etmək olmaz?", "Qulağa soxmaq", ["Mozaika yığmaq", "Boya çəkmək"], "Qulağı zədələyə bilər."),
@@ -431,7 +431,7 @@ export const CRAFT_QUESTIONS: Record<string, Set2> = {
       const k = r.int(2, 5);
       return [
         c("Pəncələri niyə möhkəm yapışdırmırıq?", "Tərpənsinlər deyə", ["Düşsünlər deyə", "Yapışqan yoxdur"], "Hərəkətli detal sərbəst dönməlidir.", { v: "{bear_toy}", big: true }),
-        n(`${k} ayı balası üçün neçə pəncə kəsməliyik?`, k * 4, `${k} × 4 = ${k * 4}.`, { v: "🧸" }),
+        n(`${k} ayı balası üçün neçə pəncə kəsməliyik?`, k * 4, `${k} · 4 = ${k * 4}.`, { v: "🧸" }),
         c("Pəncələr eyni ölçüdə olsun deyə nədən istifadə edirik?", "Ülgüdən", ["Yapışqandan", "Muncuqdan"], "Ülgü ilə eyni fiquru bir neçə dəfə çəkmək olar."),
         c("Hissələri hansı materialdan kəsirik?", "Kartondan", ["Salfetdən", "Pambıqdan"], "Karton möhkəmdir, bükülmür."),
         c("Kartonda deşiyi nə ilə açırıq?", "Biz ilə, böyüklərlə birgə", ["Dişimizlə", "Karandaşın arxası ilə"], "Biz itidir, onunla tək işləmə."),

@@ -2,6 +2,19 @@ import type { Lesson, Subject, SubjectId, Topic } from "../../types/content.ts";
 
 /** Units and topics exactly as in the contents pages (Mündəricat) of the grade 3 school books. The Azərbaycan dili book lists only its stories there, so its topics are the names of its rules. */
 const BOOKS: Partial<Record<SubjectId, [unit: string, topics: string[]][]>> = {
+  riyaziyyat: [
+    ["Ədədlər (1000-ə qədər)", ["Üçrəqəmli ədədlər", "Ədədin yazılış formaları", "Ədədlərin müqayisəsi və sıralama", "Yuvarlaqlaşdırma"]],
+    ["Toplama (1000-ə qədər)", ["Üçrəqəmli ədədlərin toplanması", "Üçrəqəmli ədədlərin toplanması (yeni onluğun yaranması)", "Üçrəqəmli ədədlərin toplanması (yeni yüzlüyün yaranması)", "Üçrəqəmli ədədlərin toplanması (yeni onluq və yüzlüyün yaranması)", "Üç və daha çox ədədin toplanması", "Toplamanın digər üsulları"]],
+    ["Çıxma (1000-ə qədər)", ["Üçrəqəmli ədədlərin çıxılması", "Üçrəqəmli ədədlərin çıxılması (onluğun ayrılması)", "Üçrəqəmli ədədlərin çıxılması (yüzlüyün ayrılması)", "Üçrəqəmli ədədlərin çıxılması (onluq və yüzlüyün ayrılması)", "Çıxmanın digər üsulları", "Təqribi toplama və çıxma"]],
+    ["Vurma və bölmə", ["6-ya və 7-yə vurma", "8, 9 və 10-a vurma", "2, 3, 4 və 5-ə bölmə", "6-ya və 7-yə bölmə", "8, 9 və 10-a bölmə", "Məchulun tapılması"]],
+    ["Riyazi ifadələr. Tənlik", ["Əməllər ardıcıllığı", "Dəyişəni olan ifadələr", "Tənlik"]],
+    ["Həndəsi fiqurlar", ["Kəsişən və paralel düz xətlər", "Müstəvi fiqurlar", "Simmetriya və yerdəyişmə", "Fəza fiqurları", "Müstəvi və fəza fiqurlarının əlaqəsi"]],
+    ["Vurma və bölmə. 2-ci hissə", ["Vurmanın xassələri", "İkirəqəmli ədədin birrəqəmli ədədə vurulması", "Üçrəqəmli ədədin birrəqəmli ədədə vurulması", "Qalıqlı bölmə", "İkirəqəmli ədədin birrəqəmli ədədə bölünməsi", "Üçrəqəmli ədədin birrəqəmli ədədə bölünməsi", "Vurma və bölmənin digər üsulları"]],
+    ["Kəsrlər", ["Tam və bərabər hissələr. Kəsr", "Ədədin hissəsi", "Kəsrlərin müqayisəsi"]],
+    ["Ədədlər (10 000-ə qədər). Pullar", ["Dördrəqəmli ədədlər", "Pullarla hesablamalar", "Gəlir, xərc, qazanc"]],
+    ["Ölçmə", ["Uzunluq", "Perimetr və sahə", "Kütlə", "Tutum", "Saat"]],
+    ["Məlumatların təsviri. Hadisələr", ["Xətti diaqram", "Hadisələr", "Məlumatların təsviri. Praktik dərs"]],
+  ],
   azdili: [
     ["Fərd və toplum", ["Sözlərdə saitlərin yazılışı", "Epizod, xarakter, ideya", "Sözlərdə samitlərin yazılışı", "Sözün tərkibi", "Sadə və düzəltmə sözlər", "İki və dörd cür yazılan şəkilçilər", "Ssenari və köhnəlmiş sözlər"]],
     ["Dünyamızı tanıyaq", ["Söz, anlayış", "İsim – ad bildirən söz", "Ümumi və xüsusi isimlər", "Söz və söz birləşməsi", "Ölkə və xalq adları", "İnformativ mətn"]],

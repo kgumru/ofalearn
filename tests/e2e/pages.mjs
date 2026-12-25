@@ -33,7 +33,7 @@ try {
   await page.goto(url, { waitUntil: "networkidle" });
   await page.getByRole("link", { name: "Macəraya başla" }).click();
   await page.waitForURL(url + "ev");
-  for (const [p, title] of [["ofi", "Ofi ilə Tap!"], ["sinif/riyaziyyat/riy-3-cedvel", "Vurma cədvəli"], ["valideyn", "Bu səhifəni tapa bilmədim"]]) {
+  for (const [p, title] of [["ofi", "Ofi ilə Tap!"], ["sinif/riyaziyyat/riy-3-cedvel", "6-ya və 7-yə vurma"], ["valideyn", "Bu səhifəni tapa bilmədim"]]) {
     await page.goto(url + p, { waitUntil: "networkidle" });
     await page.getByRole("heading", { name: title }).first().waitFor();
     assert.equal(await page.evaluate(() => [...document.images].filter((i) => !i.naturalWidth).length), 0);

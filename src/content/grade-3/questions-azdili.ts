@@ -159,7 +159,7 @@ export const LANGUAGE_QUESTIONS: Record<string, Set2> = {
       m("Ssenaridə nə nədir?", [["Aysel, Tural", "rollar"], ["(sevinclə)", "hiss"], ["Parkda", "məkan"]], "Ssenari aktyorlara hər şeyi göstərir."),
       c("Mətn: \"Tural (gülərək): Mən hazıram!\" Aktyor nəyi demir?", "gülərək", ["Mən hazıram", "Heç nə demir"], "Mötərizədəki söz necə oynamaq lazım olduğunu göstərir.", { v: "🎭" }),
       c("Ssenari nə üçün yazılır?", "Tamaşa və film üçün", ["Hesablamaq üçün", "Yemək bişirmək üçün"], "Aktyorlar rollarını ssenaridən öyrənir."),
-      c("İndi işlənməyən, nağıllarda qalan söz hansıdır?", "abbası", ["qəpik", "manat"], "Abbası köhnə pul adıdır.", { v: "🪙" }),
+      c("İndi işlənməyən, nağıllarda qalan söz hansıdır?", "abbası", ["qəpik", "manat"], "Abbası köhnə pul adıdır.", { v: "💰" }),
     ],
     quiz: ({ c, n }) => [
       c("Tamaşa üçün yazılan mətn necə adlanır?", "Ssenari", ["Lüğət", "Elan"], "Ssenaridə rollar və hərəkətlər yazılır.", { v: "🎬" }),

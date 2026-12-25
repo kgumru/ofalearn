@@ -115,8 +115,8 @@ export const TECH: Record<string, Lesson[]> = {
       card("Sözü əvəz edək", "pişik → dovşan", "Replace (əvəzlə) pəncərəsində köhnə və yeni sözü yazırsan. Replace All mətndəki bütün belə sözləri birdən dəyişir."),
       card("Diqqətli ol!", "ot · otaq", "Kompüter mənanı düşünmür. “ot” hərflərini əvəz etsən, “otaq” sözü də dəyişə bilər. Sonda mətni mütləq oxu.")),
     lesson("hesab", "Kompüterdə hesablamaların aparılması", "Kalkulyatorla dostluq",
-      card("Calculator proqramı", "🧮 4 × 2 = 8", "Kompüterdə kalkulyator proqramı var. Ədədi, əməli, o biri ədədi, sonra = düyməsini bas. Kompüterdə vurma üçün * işarəsindən istifadə olunur."),
+      card("Calculator proqramı", "🧮 4 · 2 = 8", "Kompüterdə kalkulyator proqramı var. Ədədi, əməli, o biri ədədi, sonra = düyməsini bas. Kompüterdə vurma üçün * işarəsindən istifadə olunur."),
       card("Səhvi düzəldək", "235 → 23", "Silmə düyməsi (⌫) son rəqəmi silir. C düyməsi isə hesabı tam təmizləyir."),
-      card("Yaddaş düymələri", "MS · MR", "MS ekrandakı ədədi yadda saxlayır, MR onu geri çağırır. 3 × 5 + 4 × 2 üçün 15-i yadda saxla, 8-i tap, sonra topla: 23. Əvvəlcə özün təxmin et, sonra yoxla!")),
+      card("Yaddaş düymələri", "MS · MR", "MS ekrandakı ədədi yadda saxlayır, MR onu geri çağırır. 3 · 5 + 4 · 2 üçün 15-i yadda saxla, 8-i tap, sonra topla: 23. Əvvəlcə özün təxmin et, sonra yoxla!")),
   ],
 };

@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { artLabel, drawArt } from "@/components/lesson/ArtDrawings";
+import { mathArt } from "@/components/lesson/MathDrawings";
 
 // Pictures for things that have no clear emoji (Windows shows flags as letters). Content writes them in braces, for example {chin}.
 const PALE = "#ddd2f7", LINE = "#8b74cf", HOT = "#ff7a1a", INK = "#2e1065";
@@ -83,13 +84,18 @@ function draw(name: string): ReactNode {
   }
 }
 
+/** Keeps the two numbers of a product or a quotient on one line */
+export const keepSums = (s: string) => s.replace(/(?<=[\d)▢?]) ([·:]) (?=[\d(a-z?▢])/g, "\u00a0$1\u00a0");
+
 /** Text of a card or a task, with {names} replaced by drawings. A new line starts a new row. */
 export function Pictures({ text }: { text: string }) {
-  if (!/[{\n]/.test(text)) return <>{text}</>;
+  if (!/[{\n]/.test(text)) return <>{keepSums(text)}</>;
   return <>{text.split("\n").map((row, i, rows) => (
     <span key={i} className={rows.length > 1 ? `block ${isPicture(row) ? "text-[1.8em] leading-tight" : ""}` : undefined}>{row.split(/(\{\w+\})/).map((part, k) => {
       const name = /^\{(\w+)\}$/.exec(part)?.[1];
-      return name ? <svg key={k} role="img" aria-label={LABELS[name] ?? artLabel(name)} viewBox="0 0 100 100" className="inline-block size-[1.7em] align-middle">{draw(name)}</svg> : part;
+      const math = name && mathArt(name);
+      if (math) return <svg key={k} role="img" aria-label={math.label} viewBox={`0 0 ${math.w} ${math.h}`} style={{ width: `${math.em}em` }} className="mx-1 inline-block h-auto max-w-[calc(100%-.5rem)] align-middle">{math.art}</svg>;
+      return name ? <svg key={k} role="img" aria-label={LABELS[name] ?? artLabel(name)} viewBox="0 0 100 100" className="inline-block size-[1.7em] align-middle">{draw(name)}</svg> : keepSums(part);
     })}</span>
   ))}</>;
 }

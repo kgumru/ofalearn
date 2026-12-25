@@ -50,8 +50,8 @@ export function HomePage() {
           <h2 className="page-title">Ofi ilə tanış ol</h2>
           <p className="max-w-[34em] text-lg">Ofi cavabı hazır vermir. O, sual verir, ipucu göstərir və səhvin haradan gəldiyini izah edir ki, cavabı özün tapasan.</p>
           <div className="grid w-full max-w-[460px] gap-2">
-            <p className="justify-self-end rounded-3xl rounded-br-md bg-white/20 px-4 py-2">6 × 7 misalını necə tapım?</p>
-            <p className="justify-self-start rounded-3xl rounded-bl-md bg-white px-4 py-2 text-ink">Gəl 7-ni 5 və 2 kimi iki hissəyə ayıraq. 6 × 5 neçə edir?</p>
+            <p className="justify-self-end rounded-3xl rounded-br-md bg-white/20 px-4 py-2">6 · 7 misalını necə tapım?</p>
+            <p className="justify-self-start rounded-3xl rounded-bl-md bg-white px-4 py-2 text-ink">Gəl 7-ni 5 və 2 kimi iki hissəyə ayıraq. 6 · 5 neçə edir?</p>
           </div>
           <ButtonLink to="/ofi" look="sunny">Nümunə söhbətə bax<Icon name="arrow" /></ButtonLink>
         </div>

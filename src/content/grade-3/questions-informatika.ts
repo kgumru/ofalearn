@@ -174,7 +174,7 @@ export const TECH_QUESTIONS: Record<string, Set2> = {
       const s = r.int(1, 5), d = r.int(4, 7);
       return [
         c("Qanunauyğunluq nədir?", "Müəyyən qayda ilə növbələşmə", ["Təsadüfi qarışıqlıq", "Ən böyük ədəd"], "Qaydanı tapsaq, davamını bilirik."),
-        n("1, 2, 4, 8, ... Növbəti ədəd hansıdır?", 16, "Hər ədəd əvvəlkindən 2 dəfə böyükdür: 8 × 2 = 16."),
+        n("1, 2, 4, 8, ... Növbəti ədəd hansıdır?", 16, "Hər ədəd əvvəlkindən 2 dəfə böyükdür: 8 · 2 = 16."),
         n(`${s}, ${s + d}, ?, ${s + 3 * d}. Sual işarəsinin yerində nə olmalıdır?`, s + 2 * d, `Hər dəfə ${d} əlavə olunur: ${s + d} + ${d} = ${s + 2 * d}.`),
         c("Sıranı davam etdir.", "🌙", ["⭐", "☀️"], "Ulduz və ay növbə ilə gəlir.", { v: "⭐ 🌙 ⭐ 🌙 ⭐ ?" }),
         c("Hansı hadisədə qanunauyğunluq var?", "Fəsillərin növbələşməsi", ["Zərin düşən üzü", "Yolda tapılan qəpik"], "Qışdan sonra həmişə yaz gəlir."),
@@ -246,7 +246,7 @@ export const TECH_QUESTIONS: Record<string, Set2> = {
     practice: ({ c, n }, r) => {
       const k = r.int(3, 6), s = r.int(2, 5), pool = r.int(4, 9), each = r.int(3, 5);
       return [
-        n(`“${k} dəfə təkrar et: ${s} addım irəli.” Robot cəmi neçə addım atdı?`, k * s, `${k} × ${s} = ${k * s}.`, { v: "🤖 🔁" }),
+        n(`“${k} dəfə təkrar et: ${s} addım irəli.” Robot cəmi neçə addım atdı?`, k * s, `${k} · ${s} = ${k * s}.`, { v: "🤖 🔁" }),
         n(`Çənə ${pool * each} litr su tutur. Vedrə ${each} litrdir. “Vedrəni boşalt” addımı neçə dəfə təkrarlanacaq?`, pool, `${pool * each} : ${each} = ${pool}.`, { v: "💧" }),
         c("“Tullan, tullan, tullan, tullan” əmrini necə qısa yazmaq olar?", "4 dəfə təkrar et: tullan", ["Tullan və dayan", "2 dəfə təkrar et: tullan"], "Dövr yazını qısaldır."),
         c("“Yerdə muncuq qalana qədər götürüb sapa keçir.” Nə vaxt dayanırıq?", "Yerdə muncuq bitəndə", ["Birinci muncuqdan sonra", "Heç vaxt"], "Hər dəfə yoxlayırıq: muncuq qaldımı?"),
@@ -259,7 +259,7 @@ export const TECH_QUESTIONS: Record<string, Set2> = {
         n(`Ədəd ${t}-dir. “0 olana qədər 1 çıx.” Neçə dəfə çıxacağıq?`, t, `Hər dəfə 1 azalır, ${t} addımdan sonra 0 qalır.`),
         c("Dövrün sonu olmasa, nə olar?", "Alqoritm heç vaxt bitməz", ["Alqoritm daha tez bitər", "Heç nə dəyişməz"], "Hər alqoritmin sonu olmalıdır."),
         c("Hansı işdə hərəkət təkrarlanır?", "Pilləkənlə yuxarı qalxmaq", ["İşığı bir dəfə söndürmək", "Qapını bağlamaq"], "Hər pillədə eyni addımı atırıq."),
-        n("“3 dəfə təkrar et: 1 alma və 1 armud götür.” Cəmi neçə meyvə götürdün?", 6, "Hər dəfə 2 meyvə: 3 × 2 = 6.", { v: "🍎 🍐" }),
+        n("“3 dəfə təkrar et: 1 alma və 1 armud götür.” Cəmi neçə meyvə götürdün?", 6, "Hər dəfə 2 meyvə: 3 · 2 = 6.", { v: "🍎 🍐" }),
       ];
     },
   },
@@ -438,8 +438,8 @@ export const TECH_QUESTIONS: Record<string, Set2> = {
       return [
         m("Düyməni işi ilə birləşdir.", [["=", "cavabı göstərir"], ["C", "hesabı təmizləyir"], ["⌫", "son rəqəmi silir"], ["*", "vurur"]], "Kompüterdə vurma işarəsi ulduzcuqdur."),
         n(`Ekranda ${x}${y} yazılıb. Son rəqəmi sildin. Hansı ədəd qaldı?`, x, `Son rəqəm ${y} silindi, ${x} qaldı.`, { v: "⌫" }),
-        n(`${a} × ${b} = ${a * b} cavabını MS ilə saxladın. Sonra ${d} × ${e} tapıb MR ilə saxlanan ədədi əlavə etdin. Nəticə neçədir?`, a * b + d * e, `${a * b} + ${d * e} = ${a * b + d * e}.`, { v: "🧮" }),
-        c("4 × 2 hesablamaq üçün hansı düymələri basırıq?", "4 * 2 =", ["4 + 2 =", "= 4 2 *"], "Ədəd, əməl, ədəd, bərabərdir."),
+        n(`${a} · ${b} = ${a * b} cavabını MS ilə saxladın. Sonra ${d} · ${e} tapıb MR ilə saxlanan ədədi əlavə etdin. Nəticə neçədir?`, a * b + d * e, `${a * b} + ${d * e} = ${a * b + d * e}.`, { v: "🧮" }),
+        c("4 · 2 hesablamaq üçün hansı düymələri basırıq?", "4 * 2 =", ["4 + 2 =", "= 4 2 *"], "Ədəd, əməl, ədəd, bərabərdir."),
       ];
     },
     quiz: ({ c, n }, r) => {

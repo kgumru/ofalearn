@@ -3,10 +3,10 @@ import assert from "node:assert/strict";
 
 /** Works out a sum shown on the screen */
 const sumOf = (s) => {
-  const m = s.match(/(\d+)\s*([+−×:])\s*(\d+)/);
+  const m = s.match(/(\d+)\s*([+−·:])\s*(\d+)/);
   if (!m) return null;
   const [a, b] = [+m[1], +m[3]];
-  return m[2] === "+" ? a + b : m[2] === "−" ? a - b : m[2] === "×" ? a * b : a / b;
+  return m[2] === "+" ? a + b : m[2] === "−" ? a - b : m[2] === "·" ? a * b : a / b;
 };
 
 export function childOn(page) {
@@ -14,13 +14,13 @@ export function childOn(page) {
   const type = async (n) => { for (const d of String(n)) await button(d).click(); await button("Yoxla").click(); };
   /** Answers the multiplication question on the screen correctly */
   const solve = async () => {
-    const q = await page.locator("main h2").first().innerText();
+    const q = (await page.locator("main h2").first().innerText()).replace(/\u00a0/g, " ");
     if (q.startsWith("Misalları")) {
-      for (const l of await page.locator("main button[aria-pressed]").all()) { const v = sumOf(await l.innerText()); await l.click(); await button(String(v)).click(); }
+      for (const l of await page.locator("main button[aria-pressed]").all()) { const v = sumOf((await l.innerText()).replace(/\u00a0/g, " ")); await l.click(); await button(String(v)).click(); }
       return;
     }
-    if (q.includes("hissələrə")) { await button("8 × 5 və 8 × 2").click(); return; }
-    const box = q.match(/▢ × (\d+) = (\d+)/), story = q.match(/^(\d+) .* (\d+) /);
+    if (q.includes("hissələrə")) { await button("8 · 5 və 8 · 2").click(); return; }
+    const box = q.match(/▢ · (\d+) = (\d+)/), story = q.match(/^(\d+) .* (\d+) /);
     const a = box ? +box[2] / +box[1] : sumOf(q) ?? +story[1] * +story[2];
     if (await page.getByLabel("Cavabını yaz").count()) await type(a); else await button(String(a)).click();
   };
@@ -80,7 +80,7 @@ export async function journey(page, BASE, check) {
 
   // Talk with Ofi: a hint, a wrong answer that gets explained, then right answers to the end.
   await menu("/ofi");
-  await page.getByRole("button", { name: /6 × 7/ }).click();
+  await page.getByRole("button", { name: /6 · 7/ }).click();
   await button("İpucu ver").click(); await page.getByText("Beş-beş say").waitFor();
   assert.ok(await button("İpucu ver").isDisabled());
   await button("11").click(); await page.getByText("toplamısan").waitFor();
@@ -120,7 +120,7 @@ export async function journey(page, BASE, check) {
   await check("/macera-2");
   await page.goto(BASE + "/ev", { waitUntil: "networkidle" });
   assert.equal(await page.getByText("Hazırdır!").count(), 3);
-  await page.getByText("1 / 219 dərs tamamlanıb").waitFor();
+  await page.getByText("1 / 267 dərs tamamlanıb").waitFor();
   await page.getByRole("heading", { name: "Səviyyə 2" }).waitFor();
   assert.match(await page.locator("main section img").first().getAttribute("src"), /signpost/);
   await check("/ev-2");

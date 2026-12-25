@@ -100,12 +100,12 @@ test("every badge can be earned, and none is given at the start", () => {
 test("progress, recommendations and weak topics", () => {
   const s = summarize([read("riy-3-cedvel"), practice("riy-3-cedvel"), quiz("riy-3-cedvel", 5), quiz("riy-3-bolme", 2)]);
   const p = subjectProgress(SUBJECTS.find((x) => x.id === "riyaziyyat")!, s);
-  assert.deepEqual([p.steps, p.total, p.completed, p.lessons], [3, 9, 1, 3]);
+  assert.deepEqual([p.steps, p.total, p.completed, p.lessons], [3, 153, 1, 51]);
   assert.deepEqual(needPractice(s).map((w) => w.lesson.id), ["riy-3-bolme"]);
   assert.deepEqual(needPractice(summarize([quiz("riy-3-bolme", 2), quiz("riy-3-bolme", 4)])), []);
   const next = recommended(s, SUBJECTS.length);
   assert.equal(next.length, SUBJECTS.length);
-  assert.equal(next.at(-1)!.lesson.id, "riy-3-bolme");
+  assert.equal(next.at(-1)!.lesson.id, "riy-3-ucreqem"); // the first unfinished lesson of the book
   assert.deepEqual(recommended(summarize(LESSONS.map((l) => quiz(l.id, 5))), 3), []);
 });
 

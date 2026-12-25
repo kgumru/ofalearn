@@ -20,7 +20,7 @@ const shadow = ({ c }: Builders, r: Rng) => {
 const shadowPairs = ({ m }: Builders, r: Rng) => m("Silueti adı ilə birləşdir.", r.shuffle(SHADOWS).slice(0, 4).map(([v, name]): [string, string] => [v, name]), "Hər canlını formasından tanıdın!");
 const KNOTS = ({ n }: Builders, r: Rng) => {
   const a = r.int(4, 9), b = r.int(3, 6);
-  return n(`Naxışın bir sırasında ${a} ilmə var. ${b} belə sırada neçə ilmə olar?`, a * b, `${a} × ${b} = ${a * b}.`, { v: "🧶" });
+  return n(`Naxışın bir sırasında ${a} ilmə var. ${b} belə sırada neçə ilmə olar?`, a * b, `${a} · ${b} = ${a * b}.`, { v: "🧶" });
 };
 
 /** Exercises and tests of the Təsviri incəsənət lessons in incesenet.ts */

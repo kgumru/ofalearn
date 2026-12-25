@@ -5,6 +5,7 @@ import { LIFE_QUESTIONS } from "./questions-heyat.ts";
 import { ENGLISH_QUESTIONS } from "./questions-ingilis.ts";
 import { ART_QUESTIONS } from "./questions-incesenet.ts";
 import { MUSIC_QUESTIONS } from "./questions-musiqi.ts";
+import { MATHS_QUESTIONS } from "./questions-riyaziyyat.ts";
 import { CRAFT_QUESTIONS } from "./questions-texnologiya.ts";
 import { TECH_QUESTIONS } from "./questions-informatika.ts";
 
@@ -12,85 +13,16 @@ import { TECH_QUESTIONS } from "./questions-informatika.ts";
 export type Maker = (b: Builders, r: Rng) => Question[];
 export type Set2 = { practice: Maker; quiz: Maker };
 
-/** Three plausible wrong numbers around the answer */
-const near = (r: Rng, a: number, step = 1) =>
-  r.shuffle([a - 2 * step, a - step, a + step, a + 2 * step, a + 3 * step].filter((x) => x >= 0 && x !== a)).slice(0, 3);
-
 const QUESTIONS: Record<string, Set2> = {
   ...ARTS,
   ...LANGUAGE_QUESTIONS,
+  ...MATHS_QUESTIONS,
   ...LIFE_QUESTIONS,
   ...TECH_QUESTIONS,
   ...ENGLISH_QUESTIONS,
   ...MUSIC_QUESTIONS,
   ...ART_QUESTIONS,
   ...CRAFT_QUESTIONS,
-  // ---------- Riyaziyyat ----------
-  "riy-3-cedvel": {
-    practice: ({ c, n, m }, r) => {
-      const k = r.int(3, 9), [a, b] = [r.int(6, 9), r.int(3, 9)], [d, e] = [r.int(3, 6), r.int(6, 9)];
-      const pairs = r.shuffle([["6 × 4", "24"], ["7 × 5", "35"], ["8 × 6", "48"], ["9 × 3", "27"], ["7 × 8", "56"], ["9 × 7", "63"]] as [string, string][]).slice(0, 4);
-      return [
-        n(`9 × ${k} = ?`, 9 * k, `Fəndi xatırla: ${k * 10} − ${k} = ${9 * k}.`),
-        c(`${a} × ${b} neçədir?`, a * b, near(r, a * b, a), `${a} × ${b} = ${a * b}.`),
-        m("Misalları cavabları ilə birləşdir.", pairs, "Vurma cədvəlini tez-tez təkrarla, tezliklə əzbər biləcəksən."),
-        n(`${d} qutunun hər birində ${e} karandaş var. Cəmi neçə karandaş var?`, d * e, `${d} × ${e} = ${d * e}.`, { v: "✏️" }),
-      ];
-    },
-    quiz: ({ c, n }, r) => {
-      const [a, b] = [r.int(6, 9), r.int(6, 9)], [d, e] = [r.int(6, 9), r.int(3, 9)], [f, g] = [r.int(3, 9), r.int(3, 9)], [h, i] = [r.int(3, 8), r.int(6, 9)];
-      return [
-        n(`${a} × ${b} = ?`, a * b, `${a} × ${b} = ${a * b}.`),
-        c(`${d} × ${e} neçədir?`, d * e, near(r, d * e, d), `${d} × ${e} = ${d * e}.`),
-        n(`▢ × ${g} = ${f * g}. Boş xanada hansı ədəd olmalıdır?`, f, `${f * g} : ${g} = ${f}.`),
-        n(`${h} vazanın hər birində ${i} gül var. Cəmi neçə gül var?`, h * i, `${h} × ${i} = ${h * i}.`, { v: "🌷" }),
-        c("8 × 7 misalını necə hissələrə ayırmaq olar?", "8 × 5 və 8 × 2", ["8 × 5 və 8 × 3", "4 × 7 və 2 × 7"], "7 = 5 + 2, ona görə 40 + 16 = 56."),
-      ];
-    },
-  },
-  "riy-3-bolme": {
-    practice: ({ c, n }, r) => {
-      const [a, b] = [r.int(2, 9), r.int(2, 9)], [d, e] = [r.int(2, 9), r.int(3, 9)], [f, g] = [r.int(3, 6), r.int(4, 9)], s = r.int(3, 6), t = r.int(3, 8), rem = r.int(1, s - 1);
-      return [
-        n(`${a * b} : ${a} = ?`, b, `Yoxla: ${a} × ${b} = ${a * b}.`),
-        c(`${d * e} : ${e} neçədir?`, d, near(r, d), `${d} × ${e} = ${d * e}, deməli cavab ${d}.`),
-        n(`${f * g} konfeti ${f} uşağa bərabər payladılar. Hər uşağa neçə konfet düşdü?`, g, `${f * g} : ${f} = ${g}.`, { v: "🍬" }),
-        n(`${s * t + rem} : ${s} bölməsində qalıq neçədir?`, rem, `${s} × ${t} = ${s * t}, üstəlik ${rem} qalır.`),
-      ];
-    },
-    quiz: ({ c, n }, r) => {
-      const [a, b] = [r.int(3, 9), r.int(4, 9)], [h, i] = [r.int(3, 6), r.int(7, 9)], g = r.int(3, 9), [f, k] = [r.int(3, 8), r.int(3, 9)], s = r.int(4, 7), t = r.int(3, 8), rem = r.int(1, s - 1);
-      return [
-        n(`${a * b} : ${b} = ?`, a, `Yoxla: ${a} × ${b} = ${a * b}.`),
-        c(`${h * i} : ${h} = ${i} misalını necə yoxlayarıq?`, `${h} × ${i}`, [`${h * i} + ${h}`, `${h * i} − ${i}`, `${i} + ${h}`], "Bölməni vurma ilə yoxlayırıq."),
-        n(`${g} : 1 = ?`, g, "1-ə böləndə ədəd dəyişmir."),
-        n(`${f * k} kitabı ${f} rəfə bərabər düzdülər. Hər rəfdə neçə kitab var?`, k, `${f * k} : ${f} = ${k}.`, { v: "📚" }),
-        n(`${s * t + rem} alma ${s} səbətə bərabər bölündü. Neçə alma artıq qaldı?`, rem, `${s} × ${t} = ${s * t}. ${s * t + rem} − ${s * t} = ${rem}.`, { v: "🍎" }),
-      ];
-    },
-  },
-  "riy-3-perimetr": {
-    practice: ({ c, n }, r) => {
-      const a = r.int(3, 9), w = r.int(5, 9), h = r.int(2, 4), t = [r.int(3, 5), r.int(4, 6), r.int(5, 7)];
-      return [
-        n(`Kvadratın tərəfi ${a} sm-dir. Perimetri neçə santimetrdir?`, 4 * a, `4 × ${a} = ${4 * a} sm.`, { v: "🟦" }),
-        c("Perimetr nəyi göstərir?", "Bütün tərəflərin cəmini", ["Ən uzun tərəfi", "Künclərin sayını"], "Perimetr fiqurun ətrafının uzunluğudur."),
-        n(`Üçbucağın tərəfləri ${t.join(" sm, ")} sm-dir. Perimetri neçə santimetrdir?`, t[0] + t[1] + t[2], `${t.join(" + ")} = ${t[0] + t[1] + t[2]} sm.`, { v: "🔺" }),
-        n(`Düzbucaqlının tərəfləri ${w} sm və ${h} sm-dir. Perimetri neçə santimetrdir?`, 2 * (w + h), `2 × (${w} + ${h}) = ${2 * (w + h)} sm.`),
-      ];
-    },
-    quiz: ({ c, n }, r) => {
-      const a = r.int(4, 9), k = r.int(2, 9), w = r.int(6, 9), h = r.int(2, 5);
-      return [
-        n(`Kvadratın perimetri ${4 * k} sm-dir. Bir tərəfi neçə santimetrdir?`, k, `${4 * k} : 4 = ${k} sm.`),
-        n(`Kvadratın tərəfi ${a} sm-dir. Perimetri neçə santimetrdir?`, 4 * a, `4 × ${a} = ${4 * a} sm.`),
-        n(`Bağın uzunluğu ${w} m, eni ${h} m-dir. Ətrafına neçə metr hasar lazımdır?`, 2 * (w + h), `2 × (${w} + ${h}) = ${2 * (w + h)} m.`, { v: "🏡" }),
-        c("Hansı fiqurun bütün tərəfləri həmişə bərabərdir?", "Kvadrat", ["Düzbucaqlı", "Üçbucaq"], "Kvadratın dörd tərəfi də eyni uzunluqdadır."),
-        n("Bir metrdə neçə santimetr var?", 100, "1 m = 100 sm."),
-      ];
-    },
-  },
-
   // ---------- İngilis dili ----------
   "ing-3-tobe": {
     practice: ({ c, o, m }) => [
@@ -251,12 +183,12 @@ const QUESTIONS: Record<string, Set2> = {
     practice: ({ c, o, n }) => [
       o("Çay dəmləmək alqoritmini düz.", ["suyu qaynat", "çayı dəmlə", "stəkana süz"], "Addımların sırası vacibdir."),
       c("Alqoritm nədir?", "Sıra ilə yazılmış addımlar", ["Kompüter oyunu", "Şəkil növü"], "Alqoritm bir işi görməyin dəqiq yoludur."),
-      n("\"3 dəfə təkrar et: 2 addım irəli get.\" Cəmi neçə addım gedəcəksən?", 6, "3 × 2 = 6 addım.", { v: "👣" }),
+      n("\"3 dəfə təkrar et: 2 addım irəli get.\" Cəmi neçə addım gedəcəksən?", 6, "3 · 2 = 6 addım.", { v: "👣" }),
       c("Əvvəlcə nə etmək lazımdır: corab, yoxsa ayaqqabı geyinmək?", "Corab", ["Ayaqqabı", "Fərqi yoxdur"], "Sıranı dəyişsək, alqoritm düzgün işləməz.", { v: "🧦" }),
     ],
     quiz: ({ c, o, n }) => [
       o("Diş fırçalamaq alqoritmini düz.", ["məcun qoy", "dişləri fırçala", "ağzını yaxala"], "Hər addım öz yerində olmalıdır.", { v: "🦷" }),
-      n("Robot \"4 dəfə təkrar et: 1 dəfə tullan\" əmrini aldı. O, neçə dəfə tullanacaq?", 4, "4 × 1 = 4.", { v: "🤖" }),
+      n("Robot \"4 dəfə təkrar et: 1 dəfə tullan\" əmrini aldı. O, neçə dəfə tullanacaq?", 4, "4 · 1 = 4.", { v: "🤖" }),
       c("Hansı alqoritmə oxşayır?", "Yemək resepti", ["Rəngli karandaş", "Bulud"], "Resept yeməyi addım-addım hazırlamağı öyrədir."),
       n("Kvadrat çəkmək üçün \"irəli get, sağa dön\" neçə dəfə təkrarlanır?", 4, "Kvadratın 4 tərəfi var.", { v: "🟦" }),
       c("Addımların yerini dəyişsək, nə ola bilər?", "Nəticə səhv ola bilər", ["Həmişə daha yaxşı olar", "Alqoritm rəngini dəyişər"], "Ona görə sıraya diqqət edirik."),

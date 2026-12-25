@@ -66,7 +66,7 @@ export const LIFE_QUESTIONS: Record<string, Set2> = {
     practice: ({ c, m, n }, r) => {
       const k = r.int(3, 6), each = r.int(3, 8);
       return [
-        n(`${k} dost birlikdə həyətdə ağac əkdi. Hərəsi ${each} ağac əkdi. Cəmi neçə ağac oldu?`, k * each, `${k} × ${each} = ${k * each}. Birlikdə nə qədər iş görmək olar!`, { v: "🌳" }),
+        n(`${k} dost birlikdə həyətdə ağac əkdi. Hərəsi ${each} ağac əkdi. Cəmi neçə ağac oldu?`, k * each, `${k} · ${each} = ${k * each}. Birlikdə nə qədər iş görmək olar!`, { v: "🌳" }),
         m("Yeri oradakı ümumi işlə birləşdir.", [["Sinif", "birlikdə öyrənmək"], ["Komanda", "birlikdə oynamaq"], ["Ailə", "bir evdə yaşamaq"]], "İnsanları ümumi iş və məqsəd birləşdirir."),
         c("“Tək əldən səs çıxmaz” nə deməkdir?", "Birlikdə iş daha yaxşı alınır", ["Əl çalmaq olmaz", "Tək qalmaq yaxşıdır"], "Bir əllə əl çala bilmirik, iki əl lazımdır.", { v: "👏" }),
         c("Sinif təmizliyində ən yaxşı yol hansıdır?", "İşi hamı arasında bölmək", ["Hər şeyi bir nəfərə tapşırmaq", "Heç nə etməmək"], "Bölünən iş tez bitir."),
@@ -130,7 +130,7 @@ export const LIFE_QUESTIONS: Record<string, Set2> = {
       const days = r.int(3, 9);
       return [
         m("Qidanı qrupu ilə birləşdir.", [["Alma", "meyvə"], ["Yerkökü", "tərəvəz"], ["Pendir", "süd məhsulu"], ["Makaron", "taxıl məhsulu"]], "Hər gün müxtəlif qruplardan yemək faydalıdır."),
-        n(`Aysel dişlərini gündə 2 dəfə fırçalayır. ${days} gündə neçə dəfə fırçalayar?`, 2 * days, `2 × ${days} = ${2 * days}.`, { v: "🦷" }),
+        n(`Aysel dişlərini gündə 2 dəfə fırçalayır. ${days} gündə neçə dəfə fırçalayar?`, 2 * days, `2 · ${days} = ${2 * days}.`, { v: "🦷" }),
         c("Qida piramidasının ən üstündə nə var?", "Yağlı və şirin qidalar", ["Tərəvəzlər", "Taxıl məhsulları"], "Üst hissə dardır, deməli, onlardan az yeyirik."),
         c("Hansı qəlyanaltı daha faydalıdır?", "Alma və qoz", ["Çips və qazlı su", "Bir qutu konfet"], "Meyvə və qoz bədənə lazımi maddələr verir.", { v: "🍎" }),
       ];
@@ -181,7 +181,7 @@ export const LIFE_QUESTIONS: Record<string, Set2> = {
       const h = r.int(8, 15), days = r.int(2, 4);
       return [
         m("Sözü mənası ilə birləşdir.", [["Xəyali ox", "Yerin mərkəzindən keçən düz xətt"], ["Sutka", "gecə və gündüz birlikdə"], ["Gündüz", "Yerin Günəşə baxan tərəfi"]], "Yerin fırlanması bu üç sözlə izah olunur."),
-        n(`${days} sutka neçə saatdır?`, 24 * days, `24 × ${days} = ${24 * days}.`, { v: "⏰" }),
+        n(`${days} sutka neçə saatdır?`, 24 * days, `24 · ${days} = ${24 * days}.`, { v: "⏰" }),
         n(`Tokio vaxtı Bakıdan 5 saat irəlidir. Bakıda saat ${h}:00-dırsa, Tokioda saat neçədir?`, h + 5, `${h} + 5 = ${h + 5}.`, { v: "🗼" }),
         c("Fənər yandırılmış qaranlıq otaqda qlobusu fırladırıq. İşıq düşən tərəf nəyi göstərir?", "Gündüzü", ["Gecəni", "Qışı"], "Fənər Günəşin, qlobus Yerin modelidir.", { v: "🔦" }),
       ];
@@ -327,7 +327,7 @@ export const LIFE_QUESTIONS: Record<string, Set2> = {
     practice: ({ c, m, n }, r) => {
       const save = r.int(2, 5), weeks = r.int(4, 8);
       return [
-        n(`Hər həftə ${save} manat yığırsan. ${weeks} həftəyə neçə manatın olar?`, save * weeks, `${save} × ${weeks} = ${save * weeks} manat.`, { v: "💰" }),
+        n(`Hər həftə ${save} manat yığırsan. ${weeks} həftəyə neçə manatın olar?`, save * weeks, `${save} · ${weeks} = ${save * weeks} manat.`, { v: "💰" }),
         c("Hansı ehtiyacdır?", "İçməli su", ["Yeni oyun", "Parıltılı stiker"], "Susuz yaşamaq olmaz.", { v: "💧" }),
         m("Nəyə necə qənaət edək?", [["Su", "kranı bağlayıram"], ["İşıq", "çıxanda söndürürəm"], ["Kağız", "vərəqin iki üzünə yazıram"], ["Yemək", "yeyəcəyim qədər götürürəm"]], "Kiçik vərdişlər böyük qənaət edir."),
         c("Hansı israfdır?", "Yarıyazılı dəftəri atıb təzəsini almaq", ["Köhnə şəkil vərəqinin arxasına yazmaq", "Kiçilmiş paltarı başqasına vermək"], "İşə yarayan əşyanı atmaq israfdır."),
