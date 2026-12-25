@@ -4,6 +4,7 @@ import { LANGUAGE_QUESTIONS } from "./questions-azdili.ts";
 import { LIFE_QUESTIONS } from "./questions-heyat.ts";
 import { ENGLISH_QUESTIONS } from "./questions-ingilis.ts";
 import { ART_QUESTIONS } from "./questions-incesenet.ts";
+import { LOGIC_QUESTIONS } from "./mentiq.ts";
 import { MUSIC_QUESTIONS } from "./questions-musiqi.ts";
 import { MATHS_QUESTIONS } from "./questions-riyaziyyat.ts";
 import { CRAFT_QUESTIONS } from "./questions-texnologiya.ts";
@@ -23,6 +24,7 @@ const QUESTIONS: Record<string, Set2> = {
   ...MUSIC_QUESTIONS,
   ...ART_QUESTIONS,
   ...CRAFT_QUESTIONS,
+  ...LOGIC_QUESTIONS,
   // ---------- İngilis dili ----------
   "ing-3-tobe": {
     practice: ({ c, o, m }) => [
@@ -210,58 +212,6 @@ const QUESTIONS: Record<string, Set2> = {
     ],
   },
 
-  // ---------- Məntiq ----------
-  "men-3-qanun": {
-    practice: ({ c, n }, r) => {
-      const a = r.int(2, 6), d = r.int(2, 5), s = r.int(30, 40), k = r.int(2, 4);
-      return [
-        c("Növbəti hansıdır?", "🌙", ["⭐", "☀️"], "Ulduz və ay növbə ilə gəlir.", { v: "⭐ 🌙 ⭐ 🌙 ⭐ ❓" }),
-        n("Növbəti ədədi tap.", a + 4 * d, `Hər ədəd ${d} artır.`, { v: `${[0, 1, 2, 3].map((i) => a + i * d).join(", ")}, ❓` }),
-        n("Növbəti ədədi tap.", s - 4 * k, `Hər ədəd ${k} azalır.`, { v: `${[0, 1, 2, 3].map((i) => s - i * k).join(", ")}, ❓` }),
-        c("Növbəti hansıdır?", "🟡", ["🔴", "🔵"], "Qırmızı, sarı, mavi: üç rəng təkrarlanır.", { v: "🔴 🟡 🔵 🔴 ❓" }),
-      ];
-    },
-    quiz: ({ c, n }, r) => {
-      const a = r.int(3, 9), d = r.int(3, 6), b = r.int(1, 3), s = r.int(1, 5);
-      return [
-        n("Növbəti ədədi tap.", a + 4 * d, `Hər ədəd ${d} artır.`, { v: `${[0, 1, 2, 3].map((i) => a + i * d).join(", ")}, ❓` }),
-        n("Növbəti ədədi tap.", b * 16, "Hər ədəd əvvəlkindən iki dəfə böyükdür.", { v: `${b}, ${b * 2}, ${b * 4}, ${b * 8}, ❓` }),
-        c("Növbəti hansıdır?", "🍎", ["🍐", "🍌"], "İki alma, bir armud: sıra belə təkrarlanır.", { v: "🍎 🍎 🍐 🍎 🍎 🍐 🍎 ❓" }),
-        n("Addım hər dəfə 1 böyüyür. Növbəti ədədi tap.", s + 10, `Fərqlər 1, 2, 3, sonra 4: ${s + 6} + 4 = ${s + 10}.`, { v: `${s}, ${s + 1}, ${s + 3}, ${s + 6}, ❓` }),
-        c("Bu gün çərşənbədir. Üç gündən sonra hansı gün olacaq?", "Şənbə", ["Cümə", "Bazar"], "Cümə axşamı, cümə, şənbə."),
-      ];
-    },
-  },
-  "men-3-artiq": {
-    practice: ({ c, m }) => [
-      c("Artıq olanı tap.", "🥕", ["🍎", "🍐", "🍌"], "Kök tərəvəz, qalanları meyvədir."),
-      c("Artıq olanı tap.", "stol", ["pişik", "it", "at"], "Pişik, it və at heyvandır, stol isə əşyadır."),
-      m("Hər şeyi qrupu ilə birləşdir.", [["qızılgül", "çiçək"], ["avtobus", "nəqliyyat"], ["alma", "meyvə"]], "Qrup oxşar cəhətləri birləşdirir."),
-      c("Artıq ədədi tap: 2, 4, 7, 8", "7", ["2", "4", "8"], "7 tək ədəddir, qalanları cütdür."),
-    ],
-    quiz: ({ c }) => [
-      c("Artıq olanı tap.", "🚗", ["🐦", "🦋", "🐝"], "Quş, kəpənək və arı canlıdır və uçur."),
-      c("Artıq ədədi tap: 5, 10, 15, 18", "18", ["5", "10", "15"], "5, 10 və 15 ədədləri 5-ə bölünür."),
-      c("Alma, armud və gilası nə birləşdirir?", "Meyvədirlər", ["Qırmızıdırlar", "Böyükdürlər"], "Rəng və ölçüləri fərqli olsa da, hamısı meyvədir."),
-      c("Artıq olanı tap.", "yay", ["bazar", "cümə", "şənbə"], "Yay fəsildir, qalanları həftənin günləridir."),
-      c("Artıq olanı tap.", "çəkic", ["fırça", "boya", "karandaş"], "Fırça, boya və karandaşla şəkil çəkirik.", { v: "🎨" }),
-    ],
-  },
-  "men-3-dogru": {
-    practice: ({ c }) => [
-      c("\"Balıq suda yaşayır.\" Bu fikir doğrudur?", "Doğru", ["Yalan"], "Balıqlar suda yaşayır və nəfəs alır.", { v: "🐟" }),
-      c("\"Bütün quşlar uçur.\" Bu fikir doğrudur?", "Yalan", ["Doğru"], "Pinqvin və dəvəquşu uça bilmir.", { v: "🐧" }),
-      c("Hansı cümlə doğrudur?", "Bəzi güllər qırmızıdır", ["Bütün güllər qırmızıdır", "Heç bir gül qırmızı deyil"], "Güllər müxtəlif rənglərdə olur.", { v: "🌹" }),
-      c("Əli Vəlidən hündürdür. Vəli Samirdən hündürdür. Ən hündür kimdir?", "Əli", ["Vəli", "Samir"], "Əli, Vəli, Samir: hündürdən alçağa sıra belədir."),
-    ],
-    quiz: ({ c, n }) => [
-      c("\"5 ədədi 3-dən böyükdür və 7-dən kiçikdir.\" Bu fikir doğrudur?", "Doğru", ["Yalan"], "3 < 5 < 7."),
-      c("Yer islaqdır. Hansı nəticə düzgündür?", "Ola bilsin, yağış yağıb", ["Mütləq yağış yağıb", "Mütləq qar yağıb"], "Kimsə bağı da sulaya bilər.", { v: "💦" }),
-      c("Bütün pişiklər heyvandır. Məstan pişikdir. Deməli...", "Məstan heyvandır", ["Bütün heyvanlar pişikdir", "Məstan quşdur"], "Məstan pişik olduğu üçün həm də heyvandır.", { v: "🐱" }),
-      n("Lalənin yalnız 2 qardaşı var, bacısı yoxdur. Lalə ilə birlikdə ailədə neçə uşaq var?", 3, "2 qardaş və Lalə: 3 uşaq."),
-      c("Qırmızı qutu mavidən ağırdır. Mavi qutu yaşıldan ağırdır. Ən yüngül hansıdır?", "Yaşıl", ["Qırmızı", "Mavi"], "Qırmızı ən ağır, yaşıl ən yüngüldür.", { v: "📦" }),
-    ],
-  },
 };
 
 export type Mode = "practice" | "quiz";

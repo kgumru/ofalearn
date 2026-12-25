@@ -5,12 +5,13 @@ import { LIFE } from "./heyat.ts";
 import { ART } from "./incesenet.ts";
 import { TECH } from "./informatika.ts";
 import { ENGLISH } from "./ingilis.ts";
+import { mentiq } from "./mentiq.ts";
 import { MUSIC } from "./musiqi.ts";
 import { MATHS } from "./riyaziyyat.ts";
 import { CRAFT } from "./texnologiya.ts";
 import { byBook } from "./book.ts";
 import { azdili, ingilis } from "./languages.ts";
-import { informatika, mentiq, riyaziyyat } from "./numbers.ts";
+import { informatika, riyaziyyat } from "./numbers.ts";
 import { heyat } from "./world.ts";
 
 /** Lessons written for the units of the school books */

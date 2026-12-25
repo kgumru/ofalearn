@@ -29,27 +29,3 @@ export const informatika: Subject = {
     ] },
   ],
 };
-
-export const mentiq: Subject = {
-  id: "mentiq", name: "Məntiq", about: "Tapmacalar və ağıllı düşüncə",
-  topics: [
-    { title: "Düşünürük və tapırıq", lessons: [
-      { id: "men-3-qanun", title: "Qanunauyğunluq", about: "Növbəti nə gələcək?", cards: [
-        { title: "Təkrarlanan sıra", text: "Sıraya diqqətlə bax və təkrarlanan hissəni tap. Burada ulduz və ay növbə ilə gəlir, deməli növbəti ulduzdur.", visual: "⭐ 🌙 ⭐ 🌙 ❓" },
-        { title: "Ədədlər sırası", text: "Qonşu ədədlərin fərqinə bax. 3, 6, 9, 12 sırasında hər ədəd 3 artır, növbəti 15-dir.", visual: "3, 6, 9, 12, ❓" },
-        { title: "Dəyişən addım", text: "Bəzən addımın özü də böyüyür. 1, 2, 4, 7 sırasında əvvəlcə 1, sonra 2, sonra 3 əlavə olunur. Növbəti addım 4-dür: 7 + 4 = 11.", visual: "1, 2, 4, 7, ❓" },
-      ] },
-      { id: "men-3-artiq", title: "Artıq olanı tap", about: "Oxşar və fərqli cəhətlər", cards: [
-        { title: "Ortaq cəhəti axtar", text: "Əvvəlcə soruş: bunları nə birləşdirir? Alma, armud və banan meyvədir. Kök isə tərəvəzdir, deməli artıqdır.", visual: "🍎 🍐 🍌 🥕" },
-        { title: "Birdən çox cavab", text: "Bəzən fərqli cavablar da doğru ola bilər. Əsas odur ki, fikrini izah edə biləsən: \"çünki...\"", visual: "Niyə? Çünki..." },
-      ] },
-    ] },
-    { title: "Mühakimə", lessons: [
-      { id: "men-3-dogru", title: "Doğru, yoxsa yalan?", about: "Fikirləri yoxlayırıq", cards: [
-        { title: "Doğru və yalan fikir", text: "\"Balıq suda yaşayır\" doğru fikirdir. \"Pişik uçur\" yalan fikirdir. Fikri yoxlamaq üçün sübut axtarırıq.", visual: "✅ ❌" },
-        { title: "\"Hamısı\" və \"bəzisi\"", text: "\"Bütün quşlar uçur\" yalandır, çünki pinqvin uça bilmir. Bir nümunə kifayətdir ki, \"hamısı\" sözü yanlış olsun.", visual: "🐧" },
-        { title: "Əgər, onda", text: "Əgər yağış yağırsa, onda yer islanır. Amma yer islaqdırsa, bu hələ yağış yağdığını sübut etmir: bəlkə kimsə bağı sulayıb!", visual: "🌧️ → 💦" },
-      ] },
-    ] },
-  ],
-};
