@@ -1,7 +1,17 @@
 import type { Lesson, Subject, SubjectId, Topic } from "../../types/content.ts";
 
-/** Units and topics exactly as in the contents pages (Mündəricat) of the grade 3 school books */
+/** Units and topics exactly as in the contents pages (Mündəricat) of the grade 3 school books. The Azərbaycan dili book lists only its stories there, so its topics are the names of its rules. */
 const BOOKS: Partial<Record<SubjectId, [unit: string, topics: string[]][]>> = {
+  azdili: [
+    ["Fərd və toplum", ["Sözlərdə saitlərin yazılışı", "Epizod, xarakter, ideya", "Sözlərdə samitlərin yazılışı", "Sözün tərkibi", "Sadə və düzəltmə sözlər", "İki və dörd cür yazılan şəkilçilər", "Ssenari və köhnəlmiş sözlər"]],
+    ["Dünyamızı tanıyaq", ["Söz, anlayış", "İsim – ad bildirən söz", "Ümumi və xüsusi isimlər", "Söz və söz birləşməsi", "Ölkə və xalq adları", "İnformativ mətn"]],
+    ["Qəribə heyvanlar", ["Söz ortasında k, t, p, q samitlərinin yazılışı", "Söz, söz birləşməsi, cümlə", "Cümlənin məqsədə görə növləri", "Sifət", "Yarımbaşlıq, haşiyə, şərh"]],
+    ["Təbii fəlakətlər", ["Mürəkkəb sözlər", "Mürəkkəb sözlərin yazılışı", "Mürəkkəb sözlərdə eyni sözün təkrarı", "Təxəyyül və fakt", "Xəbər və istinad", "Qafiyə və ritm", "Xüsusi isimlərin yaranması"]],
+    ["İxtiralar", ["Söz sonunda “k” samitinin yazılışı", "Söz sonunda “q” samitinin yazılışı", "“L” samiti ilə başlanan şəkilçilər", "Say", "Sayın yazılış formaları"]],
+    ["Unudulmaz qəhrəmanlar", ["Köməkçi sözlər", "Mürəkkəb cümlə", "Mürəkkəb cümlədə vergül və bağlayıcılar", "Bağlayıcıların növləri", "Bağlayıcıların bir-birini əvəz etməsi"]],
+    ["Odlar yurdu", ["Şəxs əvəzliyi", "Feil nədir?", "Bənzətmə", "Sözün həqiqi və məcazi mənası", "Feilin şəxsə görə dəyişməsi", "Feilin zamanları", "Feilin şəxsə və zamana görə dəyişməsi"]],
+    ["Hikmət xəzinəsi", ["Samitlərin yazılışı", "Sözün tərkibi. Təkrar", "Əsas və köməkçi sözlər", "Söz birləşməsi. Cümlə", "Atalar sözləri, hikmət, aforizm", "Dastan, əfsanə, rəvayət, təmsil, lətifə"]],
+  ],
   heyat: [
     ["Mən və cəmiyyət", ["Hüquqlarımız", "Müsbət keyfiyyətlərimiz", "Eşitmək və dinləmək", "Biz və dostlarımız", "Birlikdə yaşamaq", "Milli birlik"]],
     ["İnsan və sağlamlıq", ["Canlılar və fosillər", "Bədən üzvləri", "Skelet və əzələlər", "Sağlamlıq və qidalanma", "Qida məhsulları", "Xəstəlik və sağlamlıq"]],

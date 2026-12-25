@@ -1,5 +1,6 @@
 import { builders, rng, type Builders, type Question, type Rng } from "../../utils/questions.ts";
 import { ARTS } from "./questions-arts.ts";
+import { LANGUAGE_QUESTIONS } from "./questions-azdili.ts";
 import { LIFE_QUESTIONS } from "./questions-heyat.ts";
 import { ENGLISH_QUESTIONS } from "./questions-ingilis.ts";
 import { ART_QUESTIONS } from "./questions-incesenet.ts";
@@ -17,6 +18,7 @@ const near = (r: Rng, a: number, step = 1) =>
 
 const QUESTIONS: Record<string, Set2> = {
   ...ARTS,
+  ...LANGUAGE_QUESTIONS,
   ...LIFE_QUESTIONS,
   ...TECH_QUESTIONS,
   ...ENGLISH_QUESTIONS,
@@ -87,53 +89,6 @@ const QUESTIONS: Record<string, Set2> = {
         n("Bir metrdə neçə santimetr var?", 100, "1 m = 100 sm."),
       ];
     },
-  },
-
-  // ---------- Azərbaycan dili ----------
-  "az-3-isim": {
-    practice: ({ c, m }) => [
-      c("Hansı söz isimdir?", "dəniz", ["mavi", "üzmək"], "Dəniz nə? sualına cavab verir.", { v: "🌊" }),
-      m("Sözləri sualları ilə birləşdir.", [["həkim", "kim?"], ["stol", "nə?"], ["Bakıya", "haraya?"]], "İnsan: kim? Əşya: nə? Yer: haraya?"),
-      c("\"Çiçək\" sözünün cəmi hansıdır?", "çiçəklər", ["çiçəklar", "çiçəkler"], "Son hecadakı ə incə saitdir: -lər.", { v: "🌸" }),
-      c("Hansı söz xüsusi isimdir?", "Kür", ["çay", "dağ", "şəhər"], "Kür bir çayın öz adıdır və böyük hərflə yazılır."),
-    ],
-    quiz: ({ c, n }) => [
-      c("Hansı söz isim deyil?", "gözəl", ["bağça", "müəllim", "qələm"], "Gözəl necə? sualına cavab verir, o, sifətdir."),
-      c("\"Kitab\" sözünün cəmi hansıdır?", "kitablar", ["kitablər", "kitabler"], "Son hecadakı a qalın saitdir: -lar.", { v: "📚" }),
-      n("Cümlədə neçə isim var? \"Quş budağa qondu.\"", 2, "Quş və budaq isimdir, \"qondu\" isə hərəkətdir.", { v: "🐦" }),
-      c("Hansı söz böyük hərflə yazılmalıdır?", "gəncə", ["küçə", "məktəb", "park"], "Gəncə şəhərin adıdır, yəni xüsusi isimdir."),
-      c("\"Müəllim\" sözünə hansı sualı veririk?", "Kim?", ["Nə?", "Necə?"], "İnsan bildirən isimlərə kim? sualı verilir."),
-    ],
-  },
-  "az-3-sifet": {
-    practice: ({ c, m }) => [
-      c("Hansı söz sifətdir?", "şirin", ["şirə", "içmək", "bal"], "Şirin necə? sualına cavab verir."),
-      m("Sifətləri uyğun isimlərlə birləşdir.", [["turş", "limon"], ["iti", "bıçaq"], ["tüklü", "dovşan"], ["ulduzlu", "səma"]], "Hər sifət öz ismini təsvir edir."),
-      c("Sifəti tap: \"Qırmızı şar göyə uçdu.\"", "qırmızı", ["şar", "göyə", "uçdu"], "Necə şar? Qırmızı şar.", { v: "🎈" }),
-      c("Uyğun sifəti seç: \"Qışda ... qar yağır.\"", "ağ", ["isti", "turş"], "Qar ağ olur.", { v: "❄️" }),
-    ],
-    quiz: ({ c, n }) => [
-      c("Sifət hansı suala cavab verir?", "necə?", ["kim?", "nə etdi?", "nə vaxt?"], "Sifət necə? və hansı? suallarına cavab verir."),
-      c("Hansı sözlərin hər ikisi rəng bildirir?", "yaşıl, sarı", ["yaşıl, uzun", "sarı, şirin"], "Yaşıl və sarı rəng bildirən sifətlərdir.", { v: "🎨" }),
-      c("\"Hündür\" sözünün əksi hansıdır?", "alçaq", ["uca", "geniş"], "Hündür və alçaq əks mənalı sifətlərdir."),
-      n("Cümlədə neçə sifət var? \"Balaca pişik isti süd içdi.\"", 2, "Necə pişik? Balaca. Necə süd? İsti.", { v: "🐱" }),
-      c("Sifəti tap: \"Nənəm dadlı plov bişirdi.\"", "dadlı", ["nənəm", "plov", "bişirdi"], "Necə plov? Dadlı plov.", { v: "🍚" }),
-    ],
-  },
-  "az-3-feil": {
-    practice: ({ c, m }) => [
-      c("Hansı söz feildir?", "tullanır", ["tez", "top", "hündür"], "Tullanır nə edir? sualına cavab verir.", { v: "🐸" }),
-      m("Feilləri zamanları ilə birləşdir.", [["yazdı", "keçmiş"], ["yazır", "indiki"], ["yazacaq", "gələcək"]], "Dünən yazdı, indi yazır, sabah yazacaq."),
-      c("Cümləni tamamla: \"Sabah biz muzeyə ...\"", "gedəcəyik", ["getdik", "gedirdik"], "Sabah sözü gələcək zamanı göstərir.", { v: "🏛️" }),
-      c("Feili tap: \"Uşaqlar həyətdə oynayır.\"", "oynayır", ["uşaqlar", "həyətdə"], "Uşaqlar nə edir? Oynayır.", { v: "⚽" }),
-    ],
-    quiz: ({ c }) => [
-      c("Cümləni tamamla: \"Dünən yağış ...\"", "yağdı", ["yağacaq", "yağır"], "Dünən sözü keçmiş zamanı göstərir.", { v: "🌧️" }),
-      c("\"Gəldi\" feilinin inkarı hansıdır?", "gəlmədi", ["gəlir", "gələcək"], "-mə şəkilçisi inkar yaradır: gəl-mə-di."),
-      c("\"Oxuyacaq\" hansı zamandır?", "gələcək", ["keçmiş", "indiki"], "-acaq, -əcək gələcək zamanı bildirir."),
-      c("Hansı söz feil deyil?", "qaçış", ["qaçır", "güldü", "yatacaq"], "Qaçış nə? sualına cavab verir, o, isimdir."),
-      c("Feili tap: \"Bağban ağacları suladı.\"", "suladı", ["bağban", "ağacları"], "Bağban nə etdi? Suladı.", { v: "🌳" }),
-    ],
   },
 
   // ---------- İngilis dili ----------

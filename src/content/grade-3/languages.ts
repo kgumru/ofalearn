@@ -1,25 +1,7 @@
 import type { Subject } from "../../types/content.ts";
 
-export const azdili: Subject = {
-  id: "azdili", name: "Azərbaycan dili", about: "İsim, sifət, feil",
-  topics: [
-    { title: "Nitq hissələri", lessons: [
-      { id: "az-3-isim", title: "İsim", about: "Adları tanıyırıq", cards: [
-        { title: "İsim nədir?", text: "İnsanın, heyvanın, əşyanın adını bildirən söz isimdir. Kim?, nə?, hara? suallarına cavab verir.", visual: "müəllim · fil · məktəb" },
-        { title: "Tək və cəm", text: "-lar, -lər şəkilçisi ismi cəm edir. Son hecada qalın sait varsa -lar, incə sait varsa -lər yazılır.", visual: "quş-lar · gül-lər" },
-        { title: "Xüsusi isim", text: "Bir insanın, şəhərin və ya çayın öz adı xüsusi isimdir. Xüsusi isimlər böyük hərflə başlayır.", visual: "Aysel · Bakı · Kür" },
-      ] },
-      { id: "az-3-sifet", title: "Sifət", about: "Necə? Hansı?", cards: [
-        { title: "Sifət nədir?", text: "Sifət əşyanın rəngini, dadını, ölçüsünü, xasiyyətini bildirir. Necə? və hansı? suallarına cavab verir.", visual: "şirin alma 🍎" },
-        { title: "Cümləni bəzəyir", text: "\"Ev\" de, sonra \"kiçik, ağ, isti ev\" de. Sifətlər gözümüzün önündə şəkil yaradır.", visual: "🏠" },
-      ] },
-      { id: "az-3-feil", title: "Feil", about: "Hərəkət bildirən sözlər", cards: [
-        { title: "Feil nədir?", text: "Hərəkəti bildirən söz feildir. Nə edir?, nə etdi?, nə edəcək? suallarına cavab verir.", visual: "qaçır · güldü · yazacaq" },
-        { title: "Üç zaman", text: "Keçmiş: oxudum. İndiki: oxuyuram. Gələcək: oxuyacağam.", visual: "dünən → indi → sabah" },
-      ] },
-    ] },
-  ],
-};
+/** All its lessons are in azdili.ts */
+export const azdili: Subject = { id: "azdili", name: "Azərbaycan dili", about: "Dil qaydaları və düzgün yazı", topics: [] };
 
 export const ingilis: Subject = {
   id: "ingilis", name: "İngilis dili", about: "Yeni sözlər və şəkillər",
