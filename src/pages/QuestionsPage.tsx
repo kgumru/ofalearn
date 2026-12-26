@@ -12,11 +12,12 @@ import { Card, ProgressBar } from "@/components/ui/Card";
 import { Icon } from "@/components/ui/Icon";
 import { GainPanel, Rating } from "@/components/ui/Rewards";
 import { findOpenLesson, lessonsOf } from "@/content/grade-3";
+import { hintPage } from "@/content/grade-3/hints";
 import { questionsFor } from "@/content/grade-3/questions";
 import { useStudent } from "@/hooks/useStudent";
 import { finishActivity } from "@/services/student";
 import type { Lesson, LessonCard, Subject } from "@/types/content";
-import { answerText, hintFor, isCorrect, newSeed, type Answer } from "@/utils/questions";
+import { answerText, isCorrect, newSeed, type Answer } from "@/utils/questions";
 import { isBetter, ratingOf, type Gain, type QuizResult } from "@/utils/rewards";
 import { canSpeak, speakEnglish } from "@/utils/speech";
 import { NotFoundPage } from "./NotFoundPage";
@@ -64,7 +65,7 @@ function Runner({ subject, lesson, again }: { subject: Subject; lesson: Lesson; 
 
   const q = questions[i];
   const retry = verdict === false && tries < 2;
-  const hint = tries === 1 && verdict !== true ? hintFor(q, lesson.cards) : null;
+  const hint = tries === 1 && verdict !== true ? hintPage(lesson.id, q, lesson.cards) : null;
   const last = i === questions.length - 1;
   const next = () => {
     if (retry) { setVerdict(null); return; }

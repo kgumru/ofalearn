@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { DEEPER } from "../../src/content/grade-3/deeper.ts";
+import { HINT_PAGES, hintPage } from "../../src/content/grade-3/hints.ts";
 import { findLesson, lessonsOf, SUBJECTS } from "../../src/content/grade-3/index.ts";
 import { questionsFor } from "../../src/content/grade-3/questions.ts";
 import { TALKS } from "../../src/services/ai/demoTutor.ts";
@@ -28,6 +29,15 @@ test("lesson ids are unique and every card has text", () => {
 test("extra pages belong to real lessons and are not repeated", () => {
   for (const [id, cards] of Object.entries(DEEPER)) assert.deepEqual(findLesson(id)?.lesson.cards.slice(-cards.length), cards, id);
   for (const l of LESSONS) assert.equal(new Set(l.cards.map((c) => c.title)).size, l.cards.length, l.id);
+});
+
+test("a hint opens the page of the rule that was asked", () => {
+  for (const [id, pages] of Object.entries(HINT_PAGES)) for (const [, page] of pages) assert.ok(findLesson(id)?.lesson.cards.some((c) => c.title === page), `${id}: ${page}`);
+  const page = (id: string, asks: RegExp) => { for (let seed = 1; seed < 50; seed++) { const q = questionsFor(id, seed).find((x) => asks.test(x.q)); if (q) return hintPage(id, q, findLesson(id)!.lesson.cards).title; } };
+  assert.equal(page("riy-3-bolme", /5-ə qalıqsız/), "5-ə bölünən ədədlər");
+  assert.equal(page("riy-3-perimetr", /Düzbucaqlının perimetri/), "Perimetr");
+  assert.equal(page("riy-3-xasse", /^\(\d+ −/), "Fərqi ədədə vururuq");
+  assert.equal(page("az-3-yazilis", /^(IV|IX) /), "Kiçik rəqəm solda: çıx");
 });
 
 test("every Məşq has different questions that can be solved, whatever the numbers", () => {
