@@ -120,8 +120,9 @@ export const MATHS: Record<string, Lesson[]> = {
     lesson("tenlik", "Tənlik", "Tərəzini bərabərləşdir",
       card("Tənlik nədir?", "{terezi_x_3_e_10}", "Bilmədiyimiz ədədi x (iks) ilə işarə edirik. Məsələn: x + 3 = 10. Burada x məchul, yəni bilinməyən ədəd, yazılan bərabərlik isə tənlikdir."),
       card("Hər iki tərəfdən çıx", "x + 3 = 5\n{tenlik_1}\nx + 3 − 3 = 5 − 3\n{tenlik_2}\nx = 2\n{tenlik_3}", "Tənlikdə bərabərliyin hər iki tərəfinə eyni ədədi əlavə etmək və ya çıxmaq olar. Bu zaman bərabərlik pozulmur və cavab dəyişmir. Məsələn, x + 3 = 5 tənliyində məchulun üzərinə əlavə olunan ədədi bərabərliyin hər iki tərəfindən çıxmaqla məchulu tapmaq olar."),
-      card("Üç qayda", "x + 4 = 6, x = 6 − 4\nx − 5 = 2, x = 2 + 5\n10 − x = 3, x = 10 − 3", "Toplananı tapmaq üçün çıx, azalanı tapmaq üçün topla, çıxılanı tapmaq üçün azalandan fərqi çıx."),
-      card("Yoxla", "x + 3 = 5, x = 2\n2 + 3 = 5", "Tapdığın ədədi x-in yerinə qoy. Bərabərlik doğrudursa, tənliyi həll etdin!")),
+      card("Toplananı tapırıq", "{qayda_1}\nx + 4 = 6\nx = 6 − 4\nx = 2", "Hansı ədədin üzərinə 4 əlavə etdikdə 6 alınar? Burada x və 4 toplananlar, 6 isə cəmdir. Qayda: məchul toplananı tapmaq üçün cəmdən məlum toplananı çıxırıq."),
+      card("Azalanı tapırıq", "{qayda_2}\nx − 5 = 2\nx = 2 + 5\nx = 7", "Hansı ədəddən 5 çıxdıqda 2 alınar? Burada x azalan, 5 çıxılan, 2 isə fərqdir. Qayda: məchul azalanı tapmaq üçün fərqin üzərinə çıxılanı əlavə edirik."),
+      card("Çıxılanı tapırıq", "{qayda_3}\n10 − x = 3\nx = 10 − 3\nx = 7", "10-dan hansı ədədi çıxdıqda 3 alınar? Burada 10 azalan, x çıxılan, 3 isə fərqdir. Qayda: məchul çıxılanı tapmaq üçün azalandan fərqi çıxırıq.")),
   ],
   "Həndəsi fiqurlar": [
     lesson("xetler", "Kəsişən və paralel düz xətlər", "Yollar görüşürmü?",

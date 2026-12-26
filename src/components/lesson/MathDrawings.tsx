@@ -122,6 +122,10 @@ function balance(step: number): Art {
   </> };
 }
 
+/** Balance with a whole expression on the left and its value on the right */
+const equation = (left: string, right: string): Art => ({ label: `tərəzi: ${left} bərabərdir ${right}`, w: 180, h: 92, em: 4.6, art: <><rect x="10" y="19" width="70" height="27" rx="5" fill="#fdba74" stroke={INK} strokeWidth="2" /><T x={45} y={38} s={17}>{left}</T><rect x="115" y="19" width="40" height="27" rx="5" fill="#bfdbfe" stroke={INK} strokeWidth="2" /><T x={135} y={38} s={17}>{right}</T><path d="M8 48h74M98 48h74M45 48v14h90V48M90 62v22M70 86h40" {...line} /></> });
+const RULES = [["x + 4", "6"], ["x − 5", "2"], ["10 − x", "3"]];
+
 const shape = (label: string, d: string, extra?: ReactNode): Art => ({ label, w: 100, h: 80, em: 3.6, art: <><path d={d} fill={PALE} stroke={ROYAL} strokeWidth="3" strokeLinejoin="round" />{extra}</> });
 const solid = (label: string, art: ReactNode): Art => ({ label, w: 100, h: 100, em: 3.8, art: <g stroke={INK} strokeWidth="2.500" strokeLinejoin="round" fill="#a7f3d0">{art}</g> });
 const hidden = (d: string) => <path d={d} fill="none" strokeDasharray="4 4" strokeWidth="1.800" />;
@@ -187,6 +191,7 @@ export function mathArt(name: string): Art | undefined {
     case "dama": return squares(v[0], v[1], v[2]);
     case "torba": return bag(v);
     case "tenlik": return balance(v[0]);
+    case "qayda": return equation(RULES[v[0] - 1][0], RULES[v[0] - 1][1]);
     // terezi_x_3_e_10: x and 3 on the left, 10 on the right
     case "terezi": { const e = p.indexOf("e"); return scales(p.slice(0, e), p.slice(e + 1)); }
     default: return undefined;

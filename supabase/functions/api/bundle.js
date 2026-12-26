@@ -5531,7 +5531,7 @@ var MATHS = {
 	"Riyazi ifadələr. Tənlik": [
 		lesson$1("ardicil", "Əməllər ardıcıllığı", "Əvvəl nə, sonra nə?", card("Soldan sağa", "25 − 5 + 12 = 32", "Yalnız toplama və çıxma varsa, soldan sağa hesabla. Yalnız vurma və bölmə olanda da belədir."), card("Vurma və bölmə qabaqdadır", "12 + 8 : 4 = 12 + 2 = 14", "Toplama ilə bölmə yan-yanadırsa, əvvəl bölməni et. Vurma və bölmə növbədə birincidir."), card("Mötərizə ən vacibdir", "5 · (53 − 44) = 5 · 9 = 45", "Mötərizə varsa, əvvəlcə onun içini hesabla."), card("Yadda saxla", "1. ( )\n2. · və :\n3. + və −", "Eyni ədədlər, fərqli sıra, fərqli cavab: 3 + 2 · 4 = 11, amma (3 + 2) · 4 = 20.")),
 		lesson$1("deyisen", "Dəyişəni olan ifadələr", "Hərfin arxasında ədəd var", card("Hərf nə edir?", "5 + a", "Bankada 5 kürəcik var. Neçəsini əlavə edəcəyimizi hələ bilmirik, ona görə a yazırıq. Belə hərfə dəyişən deyilir."), card("Yerinə qoy", "a = 4 olsa,\n5 + a = 5 + 4 = 9", "Dəyişənin qiymətini hərfin yerinə yaz və hesabla."), card("Robot maşını", "a → 5 · a\n3 → 15, 7 → 35", "Robota hansı ədədi versən, o, 5-ə vurub qaytarır. Dəyişən dəyişəndə cavab da dəyişir.")),
-		lesson$1("tenlik", "Tənlik", "Tərəzini bərabərləşdir", card("Tənlik nədir?", "{terezi_x_3_e_10}", "Bilmədiyimiz ədədi x (iks) ilə işarə edirik. Məsələn: x + 3 = 10. Burada x məchul, yəni bilinməyən ədəd, yazılan bərabərlik isə tənlikdir."), card("Hər iki tərəfdən çıx", "x + 3 = 5\n{tenlik_1}\nx + 3 − 3 = 5 − 3\n{tenlik_2}\nx = 2\n{tenlik_3}", "Tənlikdə bərabərliyin hər iki tərəfinə eyni ədədi əlavə etmək və ya çıxmaq olar. Bu zaman bərabərlik pozulmur və cavab dəyişmir. Məsələn, x + 3 = 5 tənliyində məchulun üzərinə əlavə olunan ədədi bərabərliyin hər iki tərəfindən çıxmaqla məchulu tapmaq olar."), card("Üç qayda", "x + 4 = 6, x = 6 − 4\nx − 5 = 2, x = 2 + 5\n10 − x = 3, x = 10 − 3", "Toplananı tapmaq üçün çıx, azalanı tapmaq üçün topla, çıxılanı tapmaq üçün azalandan fərqi çıx."), card("Yoxla", "x + 3 = 5, x = 2\n2 + 3 = 5", "Tapdığın ədədi x-in yerinə qoy. Bərabərlik doğrudursa, tənliyi həll etdin!"))
+		lesson$1("tenlik", "Tənlik", "Tərəzini bərabərləşdir", card("Tənlik nədir?", "{terezi_x_3_e_10}", "Bilmədiyimiz ədədi x (iks) ilə işarə edirik. Məsələn: x + 3 = 10. Burada x məchul, yəni bilinməyən ədəd, yazılan bərabərlik isə tənlikdir."), card("Hər iki tərəfdən çıx", "x + 3 = 5\n{tenlik_1}\nx + 3 − 3 = 5 − 3\n{tenlik_2}\nx = 2\n{tenlik_3}", "Tənlikdə bərabərliyin hər iki tərəfinə eyni ədədi əlavə etmək və ya çıxmaq olar. Bu zaman bərabərlik pozulmur və cavab dəyişmir. Məsələn, x + 3 = 5 tənliyində məchulun üzərinə əlavə olunan ədədi bərabərliyin hər iki tərəfindən çıxmaqla məchulu tapmaq olar."), card("Toplananı tapırıq", "{qayda_1}\nx + 4 = 6\nx = 6 − 4\nx = 2", "Hansı ədədin üzərinə 4 əlavə etdikdə 6 alınar? Burada x və 4 toplananlar, 6 isə cəmdir. Qayda: məchul toplananı tapmaq üçün cəmdən məlum toplananı çıxırıq."), card("Azalanı tapırıq", "{qayda_2}\nx − 5 = 2\nx = 2 + 5\nx = 7", "Hansı ədəddən 5 çıxdıqda 2 alınar? Burada x azalan, 5 çıxılan, 2 isə fərqdir. Qayda: məchul azalanı tapmaq üçün fərqin üzərinə çıxılanı əlavə edirik."), card("Çıxılanı tapırıq", "{qayda_3}\n10 − x = 3\nx = 10 − 3\nx = 7", "10-dan hansı ədədi çıxdıqda 3 alınar? Burada 10 azalan, x çıxılan, 3 isə fərqdir. Qayda: məchul çıxılanı tapmaq üçün azalandan fərqi çıxırıq."))
 	],
 	"Həndəsi fiqurlar": [
 		lesson$1("xetler", "Kəsişən və paralel düz xətlər", "Yollar görüşürmü?", card("Paralel", "{duz_paralel}", "Paralel düz xətlər heç vaxt kəsişmir. Dəmir yolunun relsləri kimi!"), card("Kəsişən", "{duz_kesisen}", "Bu düz xətlər bir nöqtədə görüşür. Həmin nöqtə kəsişmə nöqtəsidir."), card("Perpendikulyar", "{duz_perpen}", "Kəsişəndə düz bucaq yaranırsa, xətlər perpendikulyardır. Künclüyün kənarları belədir."), card("Adlandırırıq", "A nöqtəsi, MN parçası,\nABC üçbucağı", "Fiqurlara latın hərfləri ilə ad veririk. Üçbucağın təpələri A, B, C-dirsə, tərəfləri AB, BC və AC parçalarıdır.")),
@@ -6019,7 +6019,6 @@ var DEEPER = {
 	"riy-3-mechul": [card("Birlikdə tapaq", "? · 6 = 42\n42 : 6 = 7", "Vuruq gizlənib, hasil məlumdur. Hasili o biri vuruğa bölürük. Yoxla: 7 · 6 = 42."), card("Vur, yoxsa böl?", "? : 8 = 3 → vur\n24 : ? = 8 → böl", "Birincidə bölünən, yəni ən böyük ədəd gizlənib: 3 · 8 = 24. İkincidə bölən gizlənib: 24 : 8 = 3.")],
 	"riy-3-ardicil": [card("Uzun misal", "40 − 6 · 3 + 5\n40 − 18 + 5\n22 + 5 = 27", "Əvvəl vurma: 6 · 3 = 18. Sonra soldan sağa: 40 − 18 = 22, 22 + 5 = 27. Hər addımı yeni sətirdə yazsan, çaşmazsan."), card("Mötərizə nəyi dəyişir?", "36 : 4 + 5 = 14\n36 : (4 + 5) = 4", "Birincidə əvvəl bölürük: 9 + 5 = 14. İkincidə əvvəl mötərizəni hesablayırıq: 36 : 9 = 4. Ədədlər eynidir, cavablar başqa!")],
 	"riy-3-deyisen": [card("İki əməl varsa", "n = 6 olsa,\n3 · n + 4 = 18 + 4 = 22", "Əvvəl n-in yerinə 6 yazırıq. Sonra əməllər ardıcıllığını xatırlayırıq: vurma birinci, toplama ikinci."), card("Sözdən ifadəyə", "📚 x − 3", "Rəfdə x kitab vardı, 3-ü götürüldü. Qalan kitablar: x − 3. Rəfdə 10 kitab olsaydı, 10 − 3 = 7 kitab qalardı.")],
-	"riy-3-tenlik": [card("Birlikdə həll edirik", "x + 28 = 75\nx = 75 − 28\nx = 47", "Toplanan gizlənib. Cəmdən o biri toplananı çıxırıq. Yoxlayaq: 47 + 28 = 75. Düzdür!"), card("Çıxmalı tənliklər", "x − 15 = 40, x = 55\n90 − x = 35, x = 55", "Birincidə azalan gizlənib, o, ən böyük ədəddir: 40 + 15. İkincidə çıxılan gizlənib: 90 − 35. x-in harada durduğuna bax!")],
 	"riy-3-feza": [card("Piramidanı sayaq", "{pir_dord}", "Üzlər: 1 oturacaq və 4 yan üz, cəmi 5. Tillər: 4-ü altda, 4-ü yanda, cəmi 8. Təpələr: 4-ü altda, 1-i yuxarıda, cəmi 5."), card("Prizmanı sayaq", "{pr_uc}", "Üzlər: 2 oturacaq və 3 yan üz, cəmi 5. Tillər: 3 + 3 + 3 = 9. Təpələr: 3 + 3 = 6. Qırıq xətt arxadakı tili göstərir, onu da say!")],
 	"riy-3-xasse": [card("Böyük vuruğu parçala", "7 · 14 = 7 · 10 + 7 · 4\n70 + 28 = 98", "14-ü 10 və 4 kimi ayırırıq. Hər hissəni 7-yə vurub toplayırıq. Dəftərsiz də hesablamaq olar!"), card("Dostları tap", "5 · 9 · 2 = 10 · 9 = 90", "Soldan başlamaq məcburi deyil. 5 ilə 2 dostdur, hasili 10 edir. Sonra 10-u 9-a vurmaq çox asandır.")],
 	"riy-3-vur2": [card("Birlikdə vuraq", "{alth_m_47_6_282}", "6 · 7 = 42: 2 yaz, 4 yadda. 6 · 4 = 24, üstəgəl 4 = 28. Cavab 282."), card("Səhvi tap", "47 · 6 = 242 ❌", "Yadda saxlanan 4 unudulub: 24 yazılıb, 28 yox. Əvvəl vur, sonra yadda saxladığını əlavə et. Düzgün cavab 282-dir.")],
@@ -10656,25 +10655,25 @@ var MATHS_QUESTIONS = {
 	"riy-3-tenlik": task((k) => [
 		() => {
 			const x = k.int(2, 9), y = k.int(2, 9);
-			return k.n(`Tərəzi tarazlıqdadır: x + ${y} = ${x + y}. x neçədir?`, x, `x = ${x + y} − ${y} = ${x}.`, { v: `{terezi_x_${y}_e_${x + y}}` });
+			return k.n(`Tərəzi tarazlıqdadır: x + ${y} = ${x + y}. x neçədir?`, x, `x = ${x + y} − ${y} = ${x}. Cəmdən məlum toplananı çıxırıq.`, { v: `{terezi_x_${y}_e_${x + y}}` });
 		},
 		() => {
 			const x = k.int(12, 60), y = k.int(3, 11);
-			return k.n(`x − ${y} = ${x - y}. x neçədir?`, x, `x = ${x - y} + ${y} = ${x}.`);
+			return k.n(`x − ${y} = ${x - y}. x neçədir?`, x, `x = ${x - y} + ${y} = ${x}. Fərqin üzərinə çıxılanı əlavə edirik.`);
 		},
 		() => {
 			const x = k.int(3, 20), s = x + k.int(5, 30);
-			return k.n(`${s} − x = ${s - x}. x neçədir?`, x, `x = ${s} − ${s - x} = ${x}.`);
+			return k.n(`${s} − x = ${s - x}. x neçədir?`, x, `x = ${s} − ${s - x} = ${x}. Azalandan fərqi çıxırıq.`);
 		},
 		() => k.c("Hansı tənlikdir?", "x + 8 = 15", ["7 + 8 = 15", "x + 8"], "Tənlikdə həm məchul, həm də bərabər işarəsi var.")
 	], (k) => [
 		() => {
 			const x = k.int(15, 60), y = k.int(11, 40);
-			return k.n(`x + ${y} = ${x + y}. x = ?`, x, `${x + y} − ${y} = ${x}.`);
+			return k.n(`x + ${y} = ${x + y}. x = ?`, x, `${x + y} − ${y} = ${x}. Cəmdən məlum toplananı çıxırıq.`);
 		},
 		() => {
 			const x = k.int(20, 80), y = k.int(5, 19);
-			return k.near(`y − ${y} = ${x - y}. y neçədir?`, x, `${x - y} + ${y} = ${x}.`, { traps: [Math.abs(x - 2 * y)] });
+			return k.near(`y − ${y} = ${x - y}. y neçədir?`, x, `${x - y} + ${y} = ${x}. Fərqin üzərinə çıxılanı əlavə edirik.`, { traps: [Math.abs(x - 2 * y)] });
 		},
 		() => {
 			const x = k.int(5, 30), y = k.int(31, 60);
@@ -10686,7 +10685,7 @@ var MATHS_QUESTIONS = {
 		},
 		() => {
 			const x = k.int(4, 12), g = k.int(13, 25);
-			return k.n(`${g + x} stikerin vardı. Dostuna bir neçəsini verdin, ${g} qaldı. Neçəsini verdin?`, x, `${g + x} − x = ${g}, x = ${x}.`, { v: "⭐" });
+			return k.n(`${g + x} stikerin vardı. Dostuna bir neçəsini verdin, ${g} qaldı. Neçəsini verdin?`, x, `${g + x} − x = ${g}, x = ${x}. Azalandan fərqi çıxırıq.`, { v: "⭐" });
 		}
 	]),
 	"riy-3-xetler": task((k) => [

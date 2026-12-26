@@ -48,10 +48,6 @@ export const DEEPER: Record<string, LessonCard[]> = {
     card("İki əməl varsa", "n = 6 olsa,\n3 · n + 4 = 18 + 4 = 22", "Əvvəl n-in yerinə 6 yazırıq. Sonra əməllər ardıcıllığını xatırlayırıq: vurma birinci, toplama ikinci."),
     card("Sözdən ifadəyə", "📚 x − 3", "Rəfdə x kitab vardı, 3-ü götürüldü. Qalan kitablar: x − 3. Rəfdə 10 kitab olsaydı, 10 − 3 = 7 kitab qalardı."),
   ],
-  "riy-3-tenlik": [
-    card("Birlikdə həll edirik", "x + 28 = 75\nx = 75 − 28\nx = 47", "Toplanan gizlənib. Cəmdən o biri toplananı çıxırıq. Yoxlayaq: 47 + 28 = 75. Düzdür!"),
-    card("Çıxmalı tənliklər", "x − 15 = 40, x = 55\n90 − x = 35, x = 55", "Birincidə azalan gizlənib, o, ən böyük ədəddir: 40 + 15. İkincidə çıxılan gizlənib: 90 − 35. x-in harada durduğuna bax!"),
-  ],
   "riy-3-feza": [
     card("Piramidanı sayaq", "{pir_dord}", "Üzlər: 1 oturacaq və 4 yan üz, cəmi 5. Tillər: 4-ü altda, 4-ü yanda, cəmi 8. Təpələr: 4-ü altda, 1-i yuxarıda, cəmi 5."),
     card("Prizmanı sayaq", "{pr_uc}", "Üzlər: 2 oturacaq və 3 yan üz, cəmi 5. Tillər: 3 + 3 + 3 = 9. Təpələr: 3 + 3 = 6. Qırıq xətt arxadakı tili göstərir, onu da say!"),

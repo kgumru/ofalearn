@@ -277,12 +277,12 @@ export const MATHS_QUESTIONS: Record<string, Set2> = {
     () => k.c("30 güldən n dənəsi satıldı. Qalan güllər hansı ifadədir?", "30 − n", ["30 + n", "n − 30"], "Satılanı çıxırıq.", { v: "🌹" }),
   ]),
   "riy-3-tenlik": task((k) => [
-    () => { const x = k.int(2, 9), y = k.int(2, 9); return k.n(`Tərəzi tarazlıqdadır: x + ${y} = ${x + y}. x neçədir?`, x, `x = ${x + y} − ${y} = ${x}.`, { v: `{terezi_x_${y}_e_${x + y}}` }); }, () => { const x = k.int(12, 60), y = k.int(3, 11); return k.n(`x − ${y} = ${x - y}. x neçədir?`, x, `x = ${x - y} + ${y} = ${x}.`); },
-    () => { const x = k.int(3, 20), s = x + k.int(5, 30); return k.n(`${s} − x = ${s - x}. x neçədir?`, x, `x = ${s} − ${s - x} = ${x}.`); }, () => k.c("Hansı tənlikdir?", "x + 8 = 15", ["7 + 8 = 15", "x + 8"], "Tənlikdə həm məchul, həm də bərabər işarəsi var."),
+    () => { const x = k.int(2, 9), y = k.int(2, 9); return k.n(`Tərəzi tarazlıqdadır: x + ${y} = ${x + y}. x neçədir?`, x, `x = ${x + y} − ${y} = ${x}. Cəmdən məlum toplananı çıxırıq.`, { v: `{terezi_x_${y}_e_${x + y}}` }); }, () => { const x = k.int(12, 60), y = k.int(3, 11); return k.n(`x − ${y} = ${x - y}. x neçədir?`, x, `x = ${x - y} + ${y} = ${x}. Fərqin üzərinə çıxılanı əlavə edirik.`); },
+    () => { const x = k.int(3, 20), s = x + k.int(5, 30); return k.n(`${s} − x = ${s - x}. x neçədir?`, x, `x = ${s} − ${s - x} = ${x}. Azalandan fərqi çıxırıq.`); }, () => k.c("Hansı tənlikdir?", "x + 8 = 15", ["7 + 8 = 15", "x + 8"], "Tənlikdə həm məchul, həm də bərabər işarəsi var."),
   ], (k) => [
-    () => { const x = k.int(15, 60), y = k.int(11, 40); return k.n(`x + ${y} = ${x + y}. x = ?`, x, `${x + y} − ${y} = ${x}.`); }, () => { const x = k.int(20, 80), y = k.int(5, 19); return k.near(`y − ${y} = ${x - y}. y neçədir?`, x, `${x - y} + ${y} = ${x}.`, { traps: [Math.abs(x - 2 * y)] }); },
+    () => { const x = k.int(15, 60), y = k.int(11, 40); return k.n(`x + ${y} = ${x + y}. x = ?`, x, `${x + y} − ${y} = ${x}. Cəmdən məlum toplananı çıxırıq.`); }, () => { const x = k.int(20, 80), y = k.int(5, 19); return k.near(`y − ${y} = ${x - y}. y neçədir?`, x, `${x - y} + ${y} = ${x}. Fərqin üzərinə çıxılanı əlavə edirik.`, { traps: [Math.abs(x - 2 * y)] }); },
     () => { const x = k.int(5, 30), y = k.int(31, 60); return k.c(`${y} − n = ${y - x} tənliyində n-i necə tapırıq?`, `${y} − ${y - x}`, [`${y} + ${y - x}`, `${y - x} + ${y - x}`], `n = ${x}. Azalandan fərqi çıxırıq.`); }, () => { const x = k.int(4, 9), s = k.int(3, 9); return k.c(`Bir ədədə ${s} əlavə etdim, ${x + s} alındı. Uyğun tənlik hansıdır?`, `x + ${s} = ${x + s}`, [`x − ${s} = ${x + s}`, `${x + s} + x = ${s}`], `x = ${x}.`); },
-    () => { const x = k.int(4, 12), g = k.int(13, 25); return k.n(`${g + x} stikerin vardı. Dostuna bir neçəsini verdin, ${g} qaldı. Neçəsini verdin?`, x, `${g + x} − x = ${g}, x = ${x}.`, { v: "⭐" }); },
+    () => { const x = k.int(4, 12), g = k.int(13, 25); return k.n(`${g + x} stikerin vardı. Dostuna bir neçəsini verdin, ${g} qaldı. Neçəsini verdin?`, x, `${g + x} − x = ${g}, x = ${x}. Azalandan fərqi çıxırıq.`, { v: "⭐" }); },
   ]),
   // ---------- Həndəsi fiqurlar ----------
   "riy-3-xetler": task((k) => [
