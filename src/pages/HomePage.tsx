@@ -27,7 +27,7 @@ export function HomePage() {
         <img src={hero} width={1584} height={612} alt="Əlini çənəsinə söykəyib xəyal quran qız və robot Ofi açıq kitabın başında, arxada qəsr" className="h-56 w-full object-cover object-[center_20%] sm:h-auto" />
         <div className="grid justify-items-center gap-5 px-5 py-8 text-center sm:px-10 sm:py-10">
           <h1 className="max-w-[18em] text-[clamp(2rem,1.3rem+3vw,3.4rem)]">Öyrən, kəşf{"\u00a0"}et, parlaq gələcəyə addımla!</h1>
-          <p className="max-w-[36em] text-lg text-soft">Ofa Learn uşaqlar üçün ağıllı, maraqlı və təhlükəsiz təhsil dünyasıdır.</p>
+          <p className="max-w-[36em] text-lg text-soft">Ofa Learns uşaqlar üçün ağıllı, maraqlı və təhlükəsiz təhsil dünyasıdır.</p>
           <ButtonLink to="/ev" look="sunny" size="lg">Macəraya başla <Icon name="arrow" /></ButtonLink>
         </div>
       </section>

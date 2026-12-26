@@ -1,4 +1,4 @@
-# Ofa Learn
+# Ofa Learns
 
 Azerbaijani learning platform for primary school children. React, TypeScript, Vite, Tailwind CSS, Framer Motion.
 

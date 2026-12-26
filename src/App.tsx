@@ -28,7 +28,7 @@ function PageMeta() {
   const { pathname } = useLocation();
   useEffect(() => {
     const title = titleOf(pathname);
-    document.title = title ? `${title} | Ofa Learn` : "Ofa Learn";
+    document.title = title ? `${title} | Ofa Learns` : "Ofa Learns";
     window.scrollTo(0, 0);
   }, [pathname]);
   return null;

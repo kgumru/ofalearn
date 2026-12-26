@@ -2,7 +2,7 @@
 rem Uploads the saved version of the site to GitHub, which then tests and publishes it.
 cd /d "%~dp0"
 set "PATH=%ProgramFiles%\Git\cmd;%PATH%"
-echo Uploading Ofa Learn to GitHub...
+echo Uploading Ofa Learns to GitHub...
 echo If a GitHub window shows a code, open https://github.com/login/device and type the code there.
 echo.
 git push -u origin main

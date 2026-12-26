@@ -8,7 +8,7 @@ export function PublicLayout() {
   return (
     <div className="flex min-h-dvh flex-col">
       <header className="flex items-center justify-between gap-3 px-4 py-3 sm:px-10">
-        <Link to="/" aria-label="Ofa Learn, başlanğıc səhifə"><Logo height={48} /></Link>
+        <Link to="/" className="max-[359px]:[zoom:.8]" aria-label="Ofa Learns, başlanğıc səhifə"><Logo height={48} /></Link>
         <ButtonLink to="/ev" look="outline">Bölmələr</ButtonLink>
       </header>
       <main className="flex-1"><Outlet /></main>

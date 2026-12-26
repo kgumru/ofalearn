@@ -31,13 +31,13 @@ export function LogoIcon({ size = 48, light = false }: { size?: number; light?: 
 export function Logo({ height = 56, dark = false, icon = true }: { height?: number; dark?: boolean; icon?: boolean }) {
   const id = useId();
   return (
-    <span className="inline-flex items-center gap-1.5" role="img" aria-label="Ofa Learn">
+    <span className="inline-flex items-center gap-1.5" role="img" aria-label="Ofa Learns">
       {icon && <LogoIcon size={height * 0.95} light={dark} />}
-      <svg height={height} viewBox="0 0 298 104" data-wordmark aria-hidden="true">
+      <svg height={height} viewBox="0 0 332 104" data-wordmark aria-hidden="true">
         <defs><linearGradient id={id} x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stopColor="#ffd54f" /><stop offset="1" stopColor="#f9a81a" /></linearGradient></defs>
         <text x="2" y="93" fontFamily="var(--font-display)" fontWeight="600" fontSize="66" letterSpacing="-1" strokeWidth="2.500" strokeLinejoin="round" paintOrder="stroke">
           <tspan fill={dark ? "#fff" : "#43148f"} stroke={dark ? "#fff" : "#43148f"}>Ofa</tspan>
-          <tspan dx="11" fill={dark ? "#fff" : "#1673e6"} stroke={dark ? "#fff" : "#1673e6"}>Learn</tspan>
+          <tspan dx="11" fill={dark ? "#fff" : "#1673e6"} stroke={dark ? "#fff" : "#1673e6"}>Learns</tspan>
         </text>
         <path d="M70 37C96 15 136 6 178 13l1 11C140 18 104 22 72 39c-2 1-3-1-2-2Z" fill="#fbbf24" />
         <g transform="translate(164 -4) rotate(8 24 24) scale(.52)"><path d={STAR} fill={`url(#${id})`} stroke="#ee9a12" strokeWidth="3.500" strokeLinejoin="round" /></g>
