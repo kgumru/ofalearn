@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { DEEPER } from "../../src/content/grade-3/deeper.ts";
 import { findLesson, lessonsOf, SUBJECTS } from "../../src/content/grade-3/index.ts";
 import { questionsFor } from "../../src/content/grade-3/questions.ts";
 import { TALKS } from "../../src/services/ai/demoTutor.ts";
@@ -22,6 +23,11 @@ const stars = (...e: StudentEvent[]) => summarize(e).stars;
 test("lesson ids are unique and every card has text", () => {
   assert.equal(new Set(LESSONS.map((l) => l.id)).size, LESSONS.length);
   for (const l of LESSONS) { assert.ok(l.cards.length >= 2, l.id); for (const c of l.cards) assert.ok(c.title && c.text, l.id); }
+});
+
+test("extra pages belong to real lessons and are not repeated", () => {
+  for (const [id, cards] of Object.entries(DEEPER)) assert.deepEqual(findLesson(id)?.lesson.cards.slice(-cards.length), cards, id);
+  for (const l of LESSONS) assert.equal(new Set(l.cards.map((c) => c.title)).size, l.cards.length, l.id);
 });
 
 test("every Məşq has different questions that can be solved, whatever the numbers", () => {
