@@ -50,7 +50,7 @@ function Reader({ subject, lesson }: { subject: Subject; lesson: Lesson }) {
         <Card className="grid gap-5 sm:p-9">
           <h2 className="section-title">{card.title}</h2>
           {card.visual && <p className="rounded-3xl bg-panel px-4 py-7 text-center font-display text-[clamp(1.5rem,1.1rem+2vw,2.4rem)] font-medium leading-snug text-royal"><span className={card.big ? "text-[2.2em]" : ""}><Pictures text={card.visual} /></span></p>}
-          {card.pairs && <AskAnswer pairs={card.pairs} />}
+          {card.pairs && <AskAnswer pairs={card.pairs} arrows={card.arrows} />}
           <p className="text-xl leading-relaxed">{card.text}</p>
           {card.tool === "mix" && <PaintMixer />}
           {card.tool === "carpet" && <CarpetBoard />}
