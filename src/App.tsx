@@ -1,6 +1,6 @@
 import { MotionConfig } from "framer-motion";
 import { useEffect } from "react";
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-router";
+import { BrowserRouter, Navigate, Route, Routes, useLocation, useParams } from "react-router";
 import { findLesson, findSubject } from "@/content/grade-3";
 import { PublicLayout } from "@/layouts/PublicLayout";
 import { StudentLayout } from "@/layouts/StudentLayout";
@@ -34,6 +34,11 @@ function PageMeta() {
   return null;
 }
 
+function ToPractice() {
+  const { subject, lesson } = useParams();
+  return <Navigate to={`/sinif/${subject}/${lesson}/mesq`} replace />;
+}
+
 export function App() {
   return (
     <MotionConfig reducedMotion="user">
@@ -53,8 +58,10 @@ export function App() {
             <Route path="sinif/tebiet/*" element={<Navigate to="/sinif/heyat" replace />} />
             <Route path="sinif/:subject" element={<SubjectPage />} />
             <Route path="sinif/:subject/:lesson" element={<LessonPage />} />
-            <Route path="sinif/:subject/:lesson/tapsiriq" element={<QuestionsPage key="practice" mode="practice" />} />
-            <Route path="sinif/:subject/:lesson/test" element={<QuestionsPage key="quiz" mode="quiz" />} />
+            <Route path="sinif/:subject/:lesson/mesq" element={<QuestionsPage />} />
+            {/* Exercises and test became one Məşq */}
+            <Route path="sinif/:subject/:lesson/tapsiriq" element={<ToPractice />} />
+            <Route path="sinif/:subject/:lesson/test" element={<ToPractice />} />
             <Route path="ofi" element={<TutorPage />} />
             <Route path="oyunlar" element={<GamesPage />} />
             <Route path="oyunlar/:game" element={<GamePage />} />

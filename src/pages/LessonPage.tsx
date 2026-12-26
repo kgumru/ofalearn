@@ -32,11 +32,11 @@ function Reader({ subject, lesson }: { subject: Subject; lesson: Lesson }) {
     <Card className="grid justify-items-center gap-4 text-center sm:p-10">
       <MyOfi size={150} mood="wow" />
       <h2 className="page-title">Dərsi oxudun!</h2>
-      <p className="max-w-[30em] text-lg text-soft">İndi yoxlayaq: tapşırıqlarda səhv etmək olar, hər sualı bir də cəhd edə bilərsən.</p>
+      <p className="max-w-[30em] text-lg text-soft">İndi məşq edək! Səhv etmək olar: Ofi ipucu verəcək və bir də cəhd edəcəksən.</p>
       <GainPanel gain={gain} />
       <div className="mt-2 flex flex-wrap justify-center gap-3">
         <Button look="outline" onClick={() => { setGain(null); setStep(0); }}>Yenidən oxu</Button>
-        <ButtonLink to={`/sinif/${subject.id}/${lesson.id}/tapsiriq`}>Tapşırıqlara keç<Icon name="arrow" /></ButtonLink>
+        <ButtonLink to={`/sinif/${subject.id}/${lesson.id}/mesq`}>Məşqə başla<Icon name="arrow" /></ButtonLink>
       </div>
     </Card>
   );

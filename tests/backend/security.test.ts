@@ -73,12 +73,12 @@ test("nobody can write stars, roles, purchases or activity directly", async () =
 test("the server marks tests itself, and sending twice counts once", async () => {
   const p = await parent("d@test.az"); await call(p.c, kid("leyla_1"));
   const k = await child("leyla_1");
-  const seed = 12345, right = questionsFor("riy-3-bolme", "quiz", seed).map((q) => (q.t === "order" ? q.w : q.t === "match" ? 0 : q.a));
-  const quiz = activity({ kind: "quiz", ref: "riy-3-bolme", seed, answers: [...right.slice(0, 4), 99999], score: 5 });
-  assert.deepEqual(await call(k.c, quiz), { ok: true, score: 4 });
-  assert.deepEqual(await call(k.c, quiz), { ok: true, score: 4 });
+  const seed = 12345, right = questionsFor("riy-3-bolme", seed).map((q) => (q.t === "order" ? q.w : q.t === "match" ? 0 : q.a));
+  const quiz = activity({ kind: "quiz", ref: "riy-3-bolme", seed, answers: [...right.slice(0, 8), 99999], score: 9 });
+  assert.deepEqual(await call(k.c, quiz), { ok: true, score: 8 });
+  assert.deepEqual(await call(k.c, quiz), { ok: true, score: 8 });
   assert.equal((await rows(k.c, "activities"))!.length, 1);
-  for (const bad of [{ kind: "quiz", ref: "riy-3-bolme", seed, answers: [1] }, { kind: "read", ref: "yoxdur" }, { kind: "game", ref: "soz", score: 21 }, { kind: "hediyye", ref: "x" }, { kind: "read" }]) assert.deepEqual(await call(k.c, activity(bad)), { error: "bad-request" });
+  for (const bad of [{ kind: "practice", ref: "riy-3-bolme" }, { kind: "quiz", ref: "riy-3-bolme", seed, answers: [1] }, { kind: "read", ref: "yoxdur" }, { kind: "game", ref: "soz", score: 21 }, { kind: "hediyye", ref: "x" }, { kind: "read" }]) assert.deepEqual(await call(k.c, activity(bad)), { error: "bad-request" });
   // 10 stars from the test: a 10-star hat is fine, a second purchase is not.
   assert.equal((await call(k.c, { action: "buy", item: "bayram" })).look.hat, "bayram");
   assert.deepEqual(await call(k.c, { action: "buy", item: "benovseyi" }), { error: "not-enough" });
@@ -117,7 +117,7 @@ test("an admin sees totals but no children, and can hide a lesson", async () => 
   const a = await parent("admin@test.az");
   await fake.db.query("update public.profiles set role = 'admin' where id = $1", [a.id]);
   const { data } = await a.c.rpc("admin_stats");
-  assert.ok(data.students > 0 && data.parents > 0 && data.lessons["riy-3-bolme"].percent === 80);
+  assert.ok(data.students > 0 && data.parents > 0 && data.lessons["riy-3-bolme"].percent === 89);
   assert.ok(!JSON.stringify(data).includes("Nigar"));
   assert.deepEqual([await rows(a.c, "students"), await rows(a.c, "activities")], [[], []]);
   await a.c.from("lessons").update({ published: false }).eq("id", "men-3-artiq");

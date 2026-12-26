@@ -5,21 +5,21 @@ import { Icon } from "@/components/ui/Icon";
 import { useLater } from "@/hooks/useLater";
 import type { Answer, ChoiceQ, MatchQ, NumberQ, OrderQ, Question } from "@/utils/questions";
 
-/** done: answered. reveal: show which answer was right. */
-type Props<T> = { q: T; done: boolean; reveal: boolean; answer: (a: Answer) => void };
+/** done: answered. reveal: show which answer was right. tried: the wrong first answer, on the second try. */
+type Props<T> = { q: T; done: boolean; reveal: boolean; tried?: Answer; answer: (a: Answer) => void };
 
 const BOX = "flex min-h-14 w-full items-center justify-center gap-2 rounded-button border-3 px-4 py-2 text-center text-lg font-bold transition";
 const LOOK = { idle: "border-line bg-white hover:border-violet hover:bg-panel", on: "border-royal bg-panel", right: "border-fresh bg-fresh/15 text-fresh-deep", wrong: "border-bubble bg-bubble/10 text-bubble-deep", off: "border-line bg-white opacity-60" };
 /** Pictures and single letters are easier to see when large */
 const size = (s: string) => (isPicture(s) ? "text-4xl!" : s.length === 1 ? "text-2xl!" : "");
 
-function Choice({ q, done, reveal, answer }: Props<ChoiceQ>) {
+function Choice({ q, done, reveal, tried, answer }: Props<ChoiceQ>) {
   const [picked, setPicked] = useState<number | null>(null);
   return (
     <div className={`grid gap-3 ${q.o.every((o) => o.length <= 14 || isPicture(o)) ? "grid-cols-2" : ""}`}>
       {q.o.map((o, i) => {
-        const look = !done ? "idle" : i === q.a && (reveal || i === picked) ? "right" : i === picked ? "wrong" : "off";
-        return <button key={o} type="button" disabled={done} onClick={() => { setPicked(i); answer(i); }} className={`${BOX} ${size(o)} ${LOOK[look]}`}><span><Pictures text={o} /></span>{look === "right" && <Icon name="check" />}{look === "wrong" && <Icon name="close" />}</button>;
+        const look = !done ? (i === tried ? "off" : "idle") : i === q.a && (reveal || i === picked) ? "right" : i === picked ? "wrong" : "off";
+        return <button key={o} type="button" disabled={done || i === tried} onClick={() => { setPicked(i); answer(i); }} className={`${BOX} ${size(o)} ${LOOK[look]}`}><span><Pictures text={o} /></span>{look === "right" && <Icon name="check" />}{look === "wrong" && <Icon name="close" />}</button>;
       })}
     </div>
   );

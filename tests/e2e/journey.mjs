@@ -49,34 +49,52 @@ export async function journey(page, BASE, check) {
   await page.getByRole("heading", { name: "Dərsi oxudun!" }).waitFor();
   await page.getByText("+1 ulduz").waitFor();
 
-  // Exercises, then the test.
-  await page.getByRole("link", { name: "Tapşırıqlara keç" }).click();
-  await page.getByText("1 / 4").waitFor();
-  await type(1); await button("Bir də cəhd et").click(); // wrong: another go
-  await type(1); await page.getByText("Düzgün cavab:").waitFor(); await button("Davam et").click(); // wrong again: the solution
-  for (let i = 2; i <= 4; i++) {
-    await page.getByText(`${i} / 4`).waitFor(); await solve();
-    if (i === 3) await check("/tapsiriq");
-    await button(i < 4 ? "Davam et" : "Nəticəyə bax").click();
-  }
-  await page.getByRole("heading", { name: "Tapşırıqları bitirdin!" }).waitFor();
-  await page.getByRole("link", { name: "Testə başla" }).click();
-  for (let i = 1; i <= 5; i++) {
-    await page.getByText(`${i} / 5`).waitFor(); await solve();
-    if (i === 1) await check("/test");
-    await button(i < 5 ? "Davam et" : "Nəticəyə bax").click();
-  }
-  await page.getByRole("heading", { name: "5 sualdan 5 düzgün cavab" }).waitFor();
-  await page.getByText("+15 ulduz").waitFor();
-  await check("/test-netice");
+  // Məşq: a wrong first answer brings a hint and a second try; the score counts first answers only.
+  /** lost: questions answered wrong twice. saved: wrong first, then right. */
+  const mesq = async (lost, saved = []) => {
+    for (let i = 1; i <= 6; i++) {
+      await page.getByText(`${i} / 6`, { exact: true }).waitFor();
+      if (lost.includes(i) || saved.includes(i)) {
+        await type(1); await page.getByText("İpucu:").waitFor();
+        if (i === 1) await check("/mesq-ipucu");
+        await button("Bir də cəhd et").click(); await page.getByText("İpucu:").waitFor();
+        if (i === 1) await check("/mesq-ikinci");
+      }
+      if (lost.includes(i)) { await type(1); await page.getByText("Düzgün cavab:").waitFor(); } else await solve();
+      if (saved.includes(i)) await page.getByText("Alındı! Düşünüb tapdın.").waitFor();
+      if (i === 3) await check("/mesq");
+      await button(i < 6 ? "Davam et" : "Nəticəyə bax").click();
+    }
+  };
+  await page.getByRole("link", { name: "Məşqə başla" }).click();
+  await mesq([1], [5]);
+  await page.getByRole("heading", { name: "6 sualdan 4 düzgün cavab" }).waitFor();
+  await page.getByText("Daha 1 sualı ikinci cəhddə tapdın").waitFor();
+  await page.getByText("+10 ulduz").waitFor();
+  await check("/mesq-netice");
+  // A weaker replay takes nothing away and pays nothing.
+  await button("Yenidən məşq et").click();
+  await page.getByText("Ən yaxşı nəticən: 4 / 6").waitFor();
+  await mesq([1, 5], [4]);
+  await page.getByText("Ulduzların səndə qalır!").waitFor();
+  await page.getByRole("heading", { name: "6 sualdan 3 düzgün cavab" }).waitFor();
+  assert.equal(await page.getByText(/^\+\d+ ulduz/).count(), 0);
+  await button("Yenidən məşq et").click(); await mesq([]);
+  await page.getByRole("heading", { name: "6 sualdan 6 düzgün cavab" }).waitFor();
+  await page.getByText("Yeni rekord! Əvvəl 4 / 6 idi.").waitFor();
+  await page.getByText("+5 ulduz").waitFor();
+  await check("/mesq-rekord");
 
   // Matching and word order in another subject.
-  await page.goto(BASE + "/sinif/ingilis/ing-3-yer/tapsiriq");
+  await page.goto(BASE + "/sinif/ingilis/ing-3-yer/tapsiriq"); // an old address
+  await page.waitForURL("**/ing-3-yer/mesq");
   for (const [l, r] of [["in", "içində"], ["on", "üstündə"], ["under", "altında"]]) { await button(l).click(); await button(r).click(); }
   await button("Davam et").click(); await button("in").click(); await button("Davam et").click(); await button("on").click(); await button("Davam et").click();
   for (const w of ["The", "ball", "is", "under", "the", "chair"]) await page.getByRole("group", { name: "Sözlər" }).getByRole("button", { name: w, exact: true }).click();
-  await check("/sira"); await button("Yoxla").click(); await button("Nəticəyə bax").click();
-  await page.getByRole("heading", { name: "Tapşırıqları bitirdin!" }).waitFor();
+  await check("/sira"); await button("Yoxla").click(); await button("Davam et").click();
+  await button("on").click(); await button("Bir də cəhd et").click();
+  assert.ok(await button("on").isDisabled()); // the wrong option is crossed out on the second try
+  await button("under").click(); await page.getByText("Alındı!").waitFor();
 
   // Talk with Ofi: a hint, a wrong answer that gets explained, then right answers to the end.
   await menu("/ofi");
@@ -125,7 +143,7 @@ export async function journey(page, BASE, check) {
   assert.match(await page.locator("main section img").first().getAttribute("src"), /signpost/);
   await check("/ev-2");
   await page.goto(BASE + "/neticeler", { waitUntil: "networkidle" });
-  await page.getByText("Riyaziyyat · Test, nəticə 5 / 5").waitFor();
+  await page.getByText("Riyaziyyat · Məşq, nəticə 6 / 6").waitFor();
   await check("/neticeler-2");
 
   // Təbiət is now inside Həyat bilgisi; old addresses still lead there.

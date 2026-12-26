@@ -14,17 +14,17 @@ export function missionsToday(events: StudentEvent[], now: number): Mission[] {
   const has = (...kinds: StudentEvent["kind"][]) => today.some((e) => kinds.includes(e.kind));
   return [
     { title: "Bir dərs oxu", to: "/sinif", done: has("read") },
-    { title: "Bir dərsin tapşırıqlarını və ya testini bitir", to: "/sinif", done: has("practice", "quiz") },
+    { title: "Bir dərsin Məşqini bitir", to: "/sinif", done: has("practice", "quiz") },
     { title: "Oyun oyna və ya Ofi ilə söhbət et", to: "/oyunlar", done: has("game", "talk") },
   ];
 }
 
-/** Each lesson has three steps: read, practise, pass the test */
-const stepsOf = (s: Summary, l: Lesson) => Number(s.read.has(l.id)) + Number(s.practiced.has(l.id)) + Number(isCompleted(s, l.id));
+/** Each lesson has two steps: read it, pass its Məşq */
+const stepsOf = (s: Summary, l: Lesson) => Number(s.read.has(l.id)) + Number(isCompleted(s, l.id));
 
 export function subjectProgress(subject: Subject, s: Summary) {
   const all = lessonsOf(subject);
-  const steps = all.reduce((n, l) => n + stepsOf(s, l), 0), total = all.length * 3;
+  const steps = all.reduce((n, l) => n + stepsOf(s, l), 0), total = all.length * 2;
   return { steps, total, percent: total ? Math.round((steps / total) * 100) : 0, completed: all.filter((l) => isCompleted(s, l.id)).length, lessons: all.length };
 }
 
@@ -45,9 +45,9 @@ export function recommended(s: Summary, count: number) {
     .slice(0, count);
 }
 
-/** Lessons whose latest test was under 80% */
+/** Lessons whose best result is still under two stars */
 export const needPractice = (s: Summary) =>
-  [...s.latest].flatMap(([id, r]) => { const f = findOpenLesson(id); return f && ratingOf(r.score, r.total) < 2 ? [{ ...f, ...r }] : []; }).sort((a, b) => a.score / a.total - b.score / b.total);
+  [...s.results].flatMap(([id, r]) => { const f = findOpenLesson(id); return f && ratingOf(r.score, r.total) < 2 ? [{ ...f, ...r }] : []; }).sort((a, b) => a.score / a.total - b.score / b.total);
 
 const DAYS = ["B.", "B.e.", "Ç.a.", "Ç.", "C.a.", "C.", "Ş."];
 
@@ -74,7 +74,7 @@ export function historyOf(events: StudentEvent[], count: number): HistoryRow[] {
     if (e.kind === "talk") { const t = TALKS.find((x) => x.id === e.ref); if (t) rows.push({ icon: "chat", title: t.title, note: "Ofi ilə söhbət", when: time }); continue; }
     const f = findLesson(e.ref);
     if (!f) continue;
-    const kind = e.kind === "quiz" ? `Test, nəticə ${e.score} / ${e.total}` : e.kind === "practice" ? "Tapşırıqlar bitdi" : "Dərs oxundu";
+    const kind = e.kind === "quiz" ? `Məşq, nəticə ${e.score} / ${e.total}` : e.kind === "practice" ? "Məşq bitdi" : "Dərs oxundu";
     rows.push({ icon: e.kind === "read" ? "book" : e.kind === "practice" ? "check" : "shield", title: f.lesson.title, note: `${f.subject.name} · ${kind}`, when: time });
   }
   return rows;

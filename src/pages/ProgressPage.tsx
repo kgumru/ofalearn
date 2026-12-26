@@ -16,7 +16,7 @@ import { ratingOf } from "@/utils/rewards";
 export function ProgressPage() {
   const { events, summary, level } = useStudent();
   const weak = needPractice(summary);
-  const tests = [...summary.latest].sort((a, b) => b[1].at - a[1].at).slice(0, 6);
+  const results = [...summary.results].sort((a, b) => b[1].at - a[1].at).slice(0, 6);
   return (
     <div className="grid gap-6">
       <div><h1 className="page-title">Nəticələrim</h1><p className="text-lg text-soft">Hər kiçik addım sayılır!</p></div>
@@ -45,8 +45,8 @@ export function ProgressPage() {
         <div className="grid content-start gap-6">
           <Card><h2 className="section-title mb-4">Son 7 gün</h2><WeekStars events={events} /></Card>
           <Card>
-            <div className="mb-2 flex items-center gap-3"><Trophy size={56} /><h2 className="section-title">Test nəticələri</h2></div>
-            {tests.length ? <ul className="grid gap-2">{tests.map(([id, r]) => <li key={id} className="flex items-center gap-2"><span className="min-w-0 flex-1 font-bold">{findLesson(id)!.lesson.title}</span><span className="text-sm text-soft">{r.score} / {r.total}</span><Rating value={ratingOf(r.score, r.total)} size={22} /></li>)}</ul> : <p className="text-soft">Hələ test verməmisən. Dərsi oxu, tapşırıqları et və özünü yoxla!</p>}
+            <div className="mb-2 flex items-center gap-3"><Trophy size={56} /><h2 className="section-title">Ən yaxşı Məşq nəticələrim</h2></div>
+            {results.length ? <ul className="grid gap-2">{results.map(([id, r]) => <li key={id} className="flex items-center gap-2"><span className="min-w-0 flex-1 font-bold">{findLesson(id)!.lesson.title}</span><span className="text-sm text-soft">{r.score} / {r.total}</span><Rating value={ratingOf(r.score, r.total)} size={22} /></li>)}</ul> : <p className="text-soft">Hələ məşq etməmisən. Bir dərs oxu və Məşqə başla!</p>}
           </Card>
         </div>
       </div>

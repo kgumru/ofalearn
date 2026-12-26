@@ -125,7 +125,7 @@ export const LANGUAGE_QUESTIONS: Record<string, Set2> = {
   },
   "az-3-epizod": {
     practice: ({ c, m }) => [
-      m("Söz nə deməkdir?", [["epizod", "bir hadisə"], ["xarakter", "necə adam olması"], ["ideya", "əsas fikir"]], "Bu üç söz hekayəni anlamağa kömək edir."),
+      m("Uyğunlaşdır.", [["epizod", "bir hadisə"], ["xarakter", "necə adam olması"], ["ideya", "əsas fikir"]], "Bu üç söz hekayəni anlamağa kömək edir."),
       c("Nihad yaralı quşu evə aparıb qayğısına qaldı. O necə uşaqdır?", "Mərhəmətli", ["Acgöz", "Tənbəl"], "Xarakteri hərəkətlər göstərir.", { v: "🐦" }),
       c("Ən vacib hadisə hansı epizodda olur?", "Əsas epizodda", ["Köməkçi epizodda", "Heç birində"], "Köməkçi epizodlar əsas epizodu tamamlayır."),
       c("İdeya hansıdır?", "Dost dar gündə tanınar", ["Uşaqlar parka getdi", "Qapı döyüldü"], "İdeya müəllifin demək istədiyi fikirdir, hadisə deyil.", { v: "💡" }),

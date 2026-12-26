@@ -2,7 +2,7 @@ import type { Builders, Rng } from "../../utils/questions.ts";
 import { FORMS, TUNES } from "./musiqi.ts";
 import type { Set2 } from "./questions.ts";
 
-// Listening exercises. They are used only in practice: a test must also work without sound.
+// Listening questions
 const pick = <T,>(r: Rng, list: readonly T[]) => list[r.int(0, list.length - 1)];
 
 const claps = ({ c }: Builders, r: Rng) => {

@@ -6,7 +6,8 @@ import { TALKS } from "../../src/services/ai/demoTutor.ts";
 import { parseState } from "../../src/services/student/parseState.ts";
 import type { StudentEvent } from "../../src/types/student.ts";
 import { historyOf, lastWeek, missionsToday, needPractice, recommended, subjectProgress } from "../../src/utils/progress.ts";
-import { isCorrect } from "../../src/utils/questions.ts";
+import { alike, hintFor, isCorrect, SOLVED_EXAMPLE } from "../../src/utils/questions.ts";
+import type { Question } from "../../src/utils/questions.ts";
 import { parseTune } from "../../src/utils/tune.ts";
 import { BADGES, balanceOf, gainBetween, levelOf, ratingOf, summarize } from "../../src/utils/rewards.ts";
 
@@ -23,11 +24,12 @@ test("lesson ids are unique and every card has text", () => {
   for (const l of LESSONS) { assert.ok(l.cards.length >= 2, l.id); for (const c of l.cards) assert.ok(c.title && c.text, l.id); }
 });
 
-test("every lesson has 4 exercises and 5 test questions that can be solved, whatever the numbers", () => {
-  for (const l of LESSONS) for (const mode of ["practice", "quiz"] as const) for (let seed = 1; seed <= 200; seed++) {
-    const qs = questionsFor(l.id, mode, seed * 7919), at = `${l.id} ${mode} seed ${seed}`;
-    assert.equal(qs.length, mode === "quiz" ? 5 : 4, at);
-    assert.equal(new Set(qs.map((q) => q.q + (q.v ?? "") + (q.t === "choice" ? [...q.o].sort() : ""))).size, qs.length, at);
+test("every Məşq has different questions that can be solved, whatever the numbers", () => {
+  for (const l of LESSONS) for (let seed = 1; seed <= 200; seed++) {
+    const qs = questionsFor(l.id, seed * 7919), at = `${l.id} seed ${seed}`;
+    assert.ok(qs.length >= (l.id.startsWith("men-") ? 6 : 4) && qs.length <= 9, at);
+    if (!l.id.startsWith("men-") && seed <= 20) for (const q of qs.slice(4)) assert.ok(!qs.slice(0, 4).some((x) => alike(x, q)), `${at}: ${q.q}`);
+    assert.equal(new Set(qs.map((q) => q.q + (q.v ?? "") + (q.tune ?? "") + (q.t === "choice" ? [...q.o].sort() : q.t === "order" ? [...q.w].sort() : q.t === "match" ? q.p.map(String).sort() : ""))).size, qs.length, at);
     for (const q of qs) {
       assert.ok(q.q && q.e, at);
       if (q.t === "choice") { assert.equal(new Set(q.o).size, q.o.length, `${at}: ${q.o}`); assert.ok(isCorrect(q, q.a) && !isCorrect(q, (q.a + 1) % q.o.length), at); }
@@ -38,17 +40,37 @@ test("every lesson has 4 exercises and 5 test questions that can be solved, what
   }
 });
 
-test("every tune can be played, and tests never need sound", () => {
+test("every tune can be played", () => {
   const { notes, length } = parseTune("nefes 60 p: a c5*2 - k");
   assert.deepEqual([Math.round(notes[0].hz), Math.round(notes[1].hz), notes.length, length], [440, 523, 3, 5]);
   assert.throws(() => parseTune("metal: c h"));
   for (const l of LESSONS) {
     for (const c of l.cards) if (c.tune) assert.ok(parseTune(c.tune).length < 25, l.id);
     for (let seed = 1; seed <= 50; seed++) {
-      for (const q of questionsFor(l.id, "practice", seed * 7919)) if (q.tune) assert.ok(parseTune(q.tune).length < 25, l.id);
-      assert.ok(questionsFor(l.id, "quiz", seed * 7919).every((q) => !q.tune), l.id);
+      for (const q of questionsFor(l.id, seed * 7919)) if (q.tune) assert.ok(parseTune(q.tune).length < 25, l.id);
     }
   }
+});
+
+test("hints come from the lesson, never from a solved example, and fit the question", () => {
+  for (const l of LESSONS) for (const q of questionsFor(l.id, 7919)) { const h = hintFor(q, l.cards); assert.ok(l.cards.includes(h) && h.title !== SOLVED_EXAMPLE, l.id); }
+  const word = findLesson("ing-3-pese1")!.lesson.cards, about = (q: string, right: string) => hintFor({ t: "choice", q, o: [right], a: 0, e: "" }, word).title;
+  assert.equal(about("Şəkildə kim var?", "dentist"), "dentist");
+  assert.equal(about("yanğınsöndürən", "firefighter"), "firefighter");
+});
+
+test("alike questions are recognised, different skills are not", () => {
+  const n = (q: string): Question => ({ t: "number", q, a: 1, e: "" }), c = (q: string, ...o: string[]): Question => ({ t: "choice", q, o, a: 0, e: "" });
+  assert.ok(alike(n("6 · 4 = ?"), n("7 · 8 neçədir?")));
+  assert.ok(alike(n("8 rəfin hər birində 6 kitab var. Cəmi neçə kitab var?"), n("3 səbətin hər birində 7 yumurta var. Cəmi neçə yumurta var?")));
+  assert.ok(alike(c('"aşpaz" sözünə hansı sual verilir?', "Kim?", "Nə?"), c('"park" hansı suala cavab verir?', "Nə?", "Kim?")));
+  assert.ok(!alike(n("6 + 4 = ?"), n("6 − 4 = ?")));
+  assert.ok(!alike(n("4 m neçə sm edir?"), n("3 km neçə m edir?")));
+  assert.ok(!alike(c("Hansı giriş qurğusudur?", "Skaner", "Monitor"), c("Hansı çıxış qurğusudur?", "Monitor", "Skaner")));
+});
+
+test("the same seed gives the same Məşq, so a server can mark it", () => {
+  for (const l of LESSONS) assert.deepEqual(questionsFor(l.id, 42), questionsFor(l.id, 42));
 });
 
 test("each conversation step has one right answer, and links to a real lesson", () => {
@@ -58,12 +80,22 @@ test("each conversation step has one right answer, and links to a real lesson", 
   }
 });
 
-test("stars: repeats pay nothing, tests pay only for improvement", () => {
+test("stars: a replay pays only for a better result, and nothing is ever taken away", () => {
   assert.deepEqual([0, 2, 3, 4, 5].map((n) => ratingOf(n, 5)), [0, 0, 1, 2, 3]);
   assert.equal(stars(read("az-3-isim"), read("az-3-isim")), 1);
   assert.equal(stars(practice("az-3-isim"), practice("az-3-isim")), 2);
-  assert.equal(stars(quiz("az-3-isim", 3)), 5);
-  assert.equal(stars(quiz("az-3-isim", 3), quiz("az-3-isim", 5), quiz("az-3-isim", 1), quiz("az-3-isim", 5)), 15);
+  const mesq = (score: number, at = now): StudentEvent => ({ kind: "quiz", ref: "az-3-isim", score, total: 9, at });
+  assert.deepEqual([0, 4, 5, 6, 7, 8, 9].map((n) => ratingOf(n, 9)), [0, 0, 1, 1, 2, 2, 3]);
+  for (let a = 0; a <= 9; a++) for (let b = 0; b <= 9; b++) {
+    const first = stars(mesq(a)), both = stars(mesq(a), mesq(b));
+    if (b > a) assert.ok(both > first, `${a} then ${b}`); else assert.equal(both, first, `${a} then ${b}`);
+    assert.equal(summarize([mesq(a), mesq(b)]).results.get("az-3-isim")!.score, Math.max(a, b));
+  }
+  assert.equal(stars(mesq(3), mesq(9), mesq(1), mesq(9)), 15);
+  // Results saved before the change: every old test is worth at least what it was, and old exercises keep their stars.
+  [0, 0, 0, 5, 10, 15].forEach((old, n) => assert.ok(stars(quiz("az-3-isim", n)) >= old));
+  assert.equal(stars(practice("az-3-isim"), quiz("az-3-isim", 5), mesq(9), mesq(2)), 17);
+  assert.deepEqual(summarize([quiz("az-3-isim", 4), mesq(7, now + 1)]).results.get("az-3-isim"), { score: 4, total: 5, at: now + 1 });
   assert.equal(stars(read("silinmis"), quiz("silinmis", 5)), 0);
 });
 
@@ -100,9 +132,9 @@ test("every badge can be earned, and none is given at the start", () => {
 test("progress, recommendations and weak topics", () => {
   const s = summarize([read("riy-3-cedvel"), practice("riy-3-cedvel"), quiz("riy-3-cedvel", 5), quiz("riy-3-bolme", 2)]);
   const p = subjectProgress(SUBJECTS.find((x) => x.id === "riyaziyyat")!, s);
-  assert.deepEqual([p.steps, p.total, p.completed, p.lessons], [3, 153, 1, 51]);
+  assert.deepEqual([p.steps, p.total, p.completed, p.lessons], [2, 102, 1, 51]);
   assert.deepEqual(needPractice(s).map((w) => w.lesson.id), ["riy-3-bolme"]);
-  assert.deepEqual(needPractice(summarize([quiz("riy-3-bolme", 2), quiz("riy-3-bolme", 4)])), []);
+  assert.deepEqual(needPractice(summarize([quiz("riy-3-bolme", 2), quiz("riy-3-bolme", 4), quiz("riy-3-bolme", 1)])), []); // a weaker replay changes nothing
   const next = recommended(s, SUBJECTS.length);
   assert.equal(next.length, SUBJECTS.length);
   assert.equal(next.at(-1)!.lesson.id, "riy-3-ucreqem"); // the first unfinished lesson of the book
@@ -113,7 +145,7 @@ test("week and history", () => {
   const w = lastWeek([read("az-3-isim", yesterday), game(5, yesterday)], now);
   assert.deepEqual(w.map((d) => d.count), [0, 0, 0, 0, 0, 2, 0]);
   assert.equal(w[6].label, "Ç."); // 23 December 2026 is a Wednesday
-  assert.deepEqual(historyOf([read("silinmis"), read("az-3-isim"), quiz("az-3-isim", 4)], 5).map((h) => h.note), ["Azərbaycan dili · Test, nəticə 4 / 5", "Azərbaycan dili · Dərs oxundu"]);
+  assert.deepEqual(historyOf([read("silinmis"), read("az-3-isim"), quiz("az-3-isim", 4)], 5).map((h) => h.note), ["Azərbaycan dili · Məşq, nəticə 4 / 5", "Azərbaycan dili · Dərs oxundu"]);
 });
 
 test("damaged saved data never breaks the app, and Phase 2 data still loads", () => {

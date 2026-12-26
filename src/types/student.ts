@@ -8,7 +8,8 @@ export type GameId = (typeof GAME_IDS)[number];
 
 /**
  * Everything the child finishes is one event; stars, levels and badges are worked out from the list.
- * read: explanation read. practice: exercises finished. quiz: test finished.
+ * read: explanation read. quiz: Məşq finished; score counts first answers only.
+ * practice: exercises finished, saved before exercises and test became one Məşq. Never written now, still counted.
  * talk: conversation with Ofi finished. game: round finished, score 0 to 20.
  */
 export type NewEvent =
@@ -21,7 +22,7 @@ export type StudentEvent = NewEvent & { at: number };
 export type Look = { color: string; hat: string; place: string };
 export type StudentState = { profile: Profile | null; events: StudentEvent[]; owned: string[]; look: Look };
 
-/** How a test was answered: the server rebuilds the questions from the seed and marks them itself */
+/** The first answers of a Məşq: the server rebuilds the questions from the seed and marks them itself */
 export type Proof = { seed: number; answers: (number | string[])[] };
 
 /** ready: data has arrived. offline: the last attempt to reach the server failed. waiting: steps not sent yet. */

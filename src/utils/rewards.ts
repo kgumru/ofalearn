@@ -4,10 +4,12 @@ import type { GameId, Look, StudentEvent } from "../types/student.ts";
 
 export const ratingOf = (score: number, total: number) => {
   const p = total ? score / total : 0;
-  return p >= 0.99 ? 3 : p >= 0.8 ? 2 : p >= 0.5 ? 1 : 0;
+  return p >= 0.99 ? 3 : p >= 0.75 ? 2 : p >= 0.5 ? 1 : 0;
 };
 
-export const STARS = { read: 1, practice: 2, talk: 2, quizStep: 5, missions: 5 };
+export const STARS = { read: 1, practice: 2, talk: 2, quiz: 15, missions: 5 };
+/** Every better result is worth more, up to 15 for a perfect one */
+export const quizStars = (score: number, total: number) => Math.round((score / total) * STARS.quiz);
 /** Only the first rounds of each game earn stars each day, so games never crowd out lessons. */
 export const REWARDED_ROUNDS = 3;
 export const gameStars = (score: number) => Math.floor(score / 5);
@@ -16,18 +18,22 @@ export const gameStars = (score: number) => Math.floor(score / 5);
 export const dayKey = (at: number) => Math.floor((at + 4 * 36e5) / 864e5);
 
 export type QuizResult = { score: number; total: number; at: number };
+type Score = Pick<QuizResult, "score" | "total">;
+/** Older tests had five questions, so results are compared by the share of right answers */
+export const isBetter = (a: Score, b: Score) => a.score * b.total > b.score * a.total;
 export type Summary = {
   stars: number;
   read: Set<string>; practiced: Set<string>; talks: Set<string>;
-  /** Best rating (0 to 3) of each tested lesson */
+  /** Best rating (0 to 3) of each lesson with a finished Məşq */
   best: Map<string, number>;
-  latest: Map<string, QuizResult>;
+  /** Best score of each lesson; at is the time of the latest try */
+  results: Map<string, QuizResult>;
   games: number; bestGame: Map<GameId, number>; days: number;
 };
 
-/** Replays the event list. Repeats earn nothing twice: tests pay only for improvement. */
+/** Replays the event list. Repeats earn nothing twice: Məşq pays only for a better result than before. */
 export function summarize(events: StudentEvent[]): Summary {
-  const s: Summary = { stars: 0, read: new Set(), practiced: new Set(), talks: new Set(), best: new Map(), latest: new Map(), games: 0, bestGame: new Map(), days: 0 };
+  const s: Summary = { stars: 0, read: new Set(), practiced: new Set(), talks: new Set(), best: new Map(), results: new Map(), games: 0, bestGame: new Map(), days: 0 };
   const days = new Map<number, { learn: boolean; task: boolean; fun: boolean; paid: boolean; rounds: Map<GameId, number> }>();
   const once = (set: Set<string>, ref: string, stars: number) => { if (!set.has(ref)) { set.add(ref); s.stars += stars; } };
   for (const e of events) {
@@ -40,10 +46,11 @@ export function summarize(events: StudentEvent[]): Summary {
       case "practice": once(s.practiced, e.ref, STARS.practice); day.task = true; break;
       case "talk": once(s.talks, e.ref, STARS.talk); day.fun = true; break;
       case "quiz": {
-        const rating = ratingOf(e.score, e.total), before = s.best.get(e.ref) ?? 0;
-        s.stars += Math.max(0, rating - before) * STARS.quizStep;
-        s.best.set(e.ref, Math.max(before, rating));
-        s.latest.set(e.ref, { score: e.score, total: e.total, at: e.at });
+        const old = s.results.get(e.ref);
+        const top = old && isBetter(old, e) ? old : e;
+        s.stars += quizStars(top.score, top.total) - (old ? quizStars(old.score, old.total) : 0);
+        s.best.set(e.ref, ratingOf(top.score, top.total));
+        s.results.set(e.ref, { score: top.score, total: top.total, at: e.at });
         day.task = true; break;
       }
       case "game": {
@@ -61,7 +68,7 @@ export function summarize(events: StudentEvent[]): Summary {
   return s;
 }
 
-/** A lesson is completed when its test is passed */
+/** A lesson is completed when at least half of its Məşq was answered right */
 export const isCompleted = (s: Summary, id: string) => (s.best.get(id) ?? 0) > 0;
 export const completedCount = (s: Summary) => [...s.best.values()].filter((r) => r > 0).length;
 
@@ -109,15 +116,15 @@ export const balanceOf = (stars: number, owned: string[]) => stars - ITEMS.filte
 export type BadgeIcon = "arrow" | "book" | "star" | "heart" | "trophy" | "game" | "chat" | "map" | "shield" | "smile";
 export const BADGES: { id: string; icon: BadgeIcon; name: string; how: string; test: (s: Summary) => boolean }[] = [
   { id: "ilk", icon: "arrow", name: "İlk addım", how: "Bir dərs oxu", test: (s) => s.read.size >= 1 },
-  { id: "test", icon: "shield", name: "Cəsur", how: "İlk testini keç", test: (s) => completedCount(s) >= 1 },
-  { id: "qusursuz", icon: "star", name: "Qüsursuz", how: "Bir testdən üç ulduz al", test: (s) => [...s.best.values()].includes(3) },
-  { id: "caliskan", icon: "heart", name: "Çalışqan", how: "5 dərsin tapşırıqlarını bitir", test: (s) => s.practiced.size >= 5 },
+  { id: "test", icon: "shield", name: "Cəsur", how: "Bir Məşqdə ən azı bir ulduz al", test: (s) => completedCount(s) >= 1 },
+  { id: "qusursuz", icon: "star", name: "Qüsursuz", how: "Bir Məşqdə üç ulduz al", test: (s) => [...s.best.values()].includes(3) },
+  { id: "caliskan", icon: "heart", name: "Çalışqan", how: "5 dərsin Məşqini bitir", test: (s) => new Set([...s.practiced, ...s.results.keys()]).size >= 5 },
   { id: "kesf", icon: "map", name: "Kəşfiyyatçı", how: "Doqquz fənnin hamısından dərs oxu", test: (s) => SUBJECTS.every((x) => !lessonsOf(x).length || lessonsOf(x).some((l) => s.read.has(l.id))) },
   { id: "oyuncu", icon: "game", name: "Oyun ustası", how: "10 oyun oyna", test: (s) => s.games >= 10 },
   { id: "dost", icon: "chat", name: "Ofinin dostu", how: "Ofi ilə 3 fərqli söhbət et", test: (s) => s.talks.size >= 3 },
   { id: "gunler", icon: "smile", name: "Vərdiş ustası", how: "5 fərqli gündə öyrən", test: (s) => s.days >= 5 },
-  { id: "kitab", icon: "book", name: "Kitab qurdu", how: "11 dərsin testini keç", test: (s) => completedCount(s) >= 11 },
-  { id: "dahi", icon: "trophy", name: "Sinif ulduzu", how: "Bütün dərslərin testini keç", test: (s) => SUBJECTS.flatMap(lessonsOf).every((l) => isCompleted(s, l.id)) },
+  { id: "kitab", icon: "book", name: "Kitab qurdu", how: "11 dərsin Məşqində ulduz al", test: (s) => completedCount(s) >= 11 },
+  { id: "dahi", icon: "trophy", name: "Sinif ulduzu", how: "Bütün dərslərin Məşqində ulduz al", test: (s) => SUBJECTS.flatMap(lessonsOf).every((l) => isCompleted(s, l.id)) },
 ];
 
 // ---------- what one finished activity brought ----------

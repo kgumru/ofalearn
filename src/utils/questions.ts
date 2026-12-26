@@ -8,7 +8,7 @@ type Base = {
   big?: boolean;
   /** English text the browser can read aloud */
   say?: string;
-  /** Short tune to listen to, see utils/tune.ts. Only in exercises: a test must also work without sound */
+  /** Short tune to listen to, see utils/tune.ts */
   tune?: string;
 };
 export type ChoiceQ = Base & { t: "choice"; o: string[]; a: number };
@@ -22,7 +22,7 @@ export type Answer = number | string[];
 
 export type Rng = { int: (min: number, max: number) => number; shuffle: <T>(list: readonly T[]) => T[] };
 
-/** Same seed, same questions: tests can be rebuilt and checked, also on a server later */
+/** Same seed, same questions: a Məşq can be rebuilt and checked, also on a server later */
 export function rng(seed: number): Rng {
   let s = seed >>> 0;
   const next = () => {
@@ -69,6 +69,43 @@ export function isCorrect(q: Question, a: Answer): boolean {
     case "order": return Array.isArray(a) && a.length === q.w.length && a.every((w, i) => w === q.w[i]);
     case "match": return typeof a === "number" && a <= 1; // one slip is allowed
   }
+}
+
+/** Beginnings of the words, so that different endings still match */
+const stems = (text: string) => new Set((text.toLocaleLowerCase("az").match(/\p{L}{3,}/gu) ?? []).map((w) => w.slice(0, 5)));
+
+/** The lesson card that says most about the question: Ofi shows it as a hint before the second try */
+export function hintFor<C extends { title: string; text: string; visual?: string }>(q: Question, cards: C[]): C {
+  const usable = cards.filter((c) => c.title !== SOLVED_EXAMPLE), list = usable.length ? usable : cards;
+  const words = list.map((c) => stems(`${c.title} ${c.text} ${(c.visual ?? "").replace(/\{\w+\}/g, " ")}`));
+  const asked = [...stems(`${q.q} ${answerText(q)} ${q.e}`)];
+  // A word found on every card says little; a word found on one card says a lot.
+  const points = words.map((w) => asked.reduce((n, s) => n + (w.has(s) ? 1 / words.filter((x) => x.has(s)).length : 0), 0));
+  return list[points.indexOf(Math.max(...points))];
+}
+/** Logic lessons end with a solved example of another puzzle; its answer would mislead as a hint */
+export const SOLVED_EXAMPLE = "Birlikdə həll edək";
+
+/** The question without its examples and numbers: # is a quoted example or a word with a gap, 0 a number, @ a drawing */
+function shapeOf(q: Question) {
+  const text = q.q.toLocaleLowerCase("az").replace(/["“][^"”]*["”]|\p{L}*…\p{L}*/gu, " # ").replace(/\{\w+\}/g, " @ ").replace(/= \?/g, " neçədir ").replace(/\d[\d ]*/g, " 0 ");
+  return {
+    words: new Set((text.match(/\p{L}+|[#@0]/gu) ?? []).map((w) => w.slice(0, 5))),
+    // Adding and subtracting, or metres and kilometres, are different skills.
+    signs: [...new Set(text.match(/[+−·:<>▢=≈]|(?<!\p{L})(?:mm|sm|dm|km|m|kq|q|t|ml|l)(?!\p{L})/gu) ?? [])].sort().join(),
+    example: text.includes("#"),
+  };
+}
+
+/** Do two questions ask the child the same thing, only with another example, number or wording? */
+export function alike(a: Question, b: Question) {
+  const x = shapeOf(a), y = shapeOf(b);
+  if (x.signs !== y.signs) return false;
+  const both = a.t === "choice" && b.t === "choice";
+  if (both && x.example && y.example && [...a.o].sort().join("|") === [...b.o].sort().join("|")) return true;
+  const common = [...x.words].filter((w) => y.words.has(w)).length, share = common / (x.words.size + y.words.size - common);
+  // Sums and word problems differ only in their numbers and things, so less common wording is enough.
+  return share >= (a.t === b.t && x.words.has("0") && y.words.has("0") ? 0.58 : 0.65);
 }
 
 export function answerText(q: Question): string {

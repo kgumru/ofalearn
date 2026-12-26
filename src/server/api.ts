@@ -68,15 +68,15 @@ const STUDENT: Record<string, Action | undefined> = {
   async activity(user, b, deps) {
     need(typeof b.id === "string" && UUID.test(b.id) && typeof b.ref === "string", "bad-request");
     const row: Row = { id: b.id, student_id: user, kind: b.kind, ref: b.ref, score: null, total: null, created_at: new Date().toISOString() };
-    if (b.kind === "read" || b.kind === "practice") need(!isHiddenOrUnknown(b.ref), "bad-request");
+    if (b.kind === "read") need(!isHiddenOrUnknown(b.ref), "bad-request");
     else if (b.kind === "talk") need(TALKS.some((t) => t.id === b.ref), "bad-request");
     else if (b.kind === "game") {
       need(GAME_IDS.includes(b.ref) && Number.isInteger(b.score) && b.score >= 0 && b.score <= 20, "bad-request");
       row.score = b.score;
     } else if (b.kind === "quiz") {
-      // The device sends the answers, not the score: the same test is rebuilt from its seed and marked here.
+      // The device sends the answers, not the score: the same Məşq is rebuilt from its seed and marked here.
       need(!isHiddenOrUnknown(b.ref) && Number.isInteger(b.seed) && b.seed >= 0 && Array.isArray(b.answers), "bad-request");
-      const questions = questionsFor(b.ref, "quiz", b.seed);
+      const questions = questionsFor(b.ref, b.seed);
       need(b.answers.length === questions.length && b.answers.every(isAnswer), "bad-request");
       row.score = questions.filter((q, i) => isCorrect(q, b.answers[i])).length;
       row.total = questions.length;

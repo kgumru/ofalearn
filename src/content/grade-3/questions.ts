@@ -1,4 +1,4 @@
-import { builders, rng, type Builders, type Question, type Rng } from "../../utils/questions.ts";
+import { alike, builders, rng, type Builders, type Question, type Rng } from "../../utils/questions.ts";
 import { ARTS } from "./questions-arts.ts";
 import { LANGUAGE_QUESTIONS } from "./questions-azdili.ts";
 import { LIFE_QUESTIONS } from "./questions-heyat.ts";
@@ -10,7 +10,7 @@ import { MATHS_QUESTIONS } from "./questions-riyaziyyat.ts";
 import { CRAFT_QUESTIONS } from "./questions-texnologiya.ts";
 import { TECH_QUESTIONS } from "./questions-informatika.ts";
 
-/** Four exercises and five test questions for every lesson. Sums get new numbers each time. */
+/** Two sets for every lesson: four warm-up questions and five more. Məşq joins them. Sums get new numbers each time. */
 export type Maker = (b: Builders, r: Rng) => Question[];
 export type Set2 = { practice: Maker; quiz: Maker };
 
@@ -214,8 +214,24 @@ const QUESTIONS: Record<string, Set2> = {
 
 };
 
-export type Mode = "practice" | "quiz";
-export function questionsFor(lessonId: string, mode: Mode, seed: number): Question[] {
-  const r = rng(seed);
-  return QUESTIONS[lessonId][mode](builders(r), r);
+/** What the child sees, whatever the order of the options, words or pairs */
+const contentOf = (q: Question) => JSON.stringify([q.q, q.v, q.tune, [...(q.t === "choice" ? q.o : q.t === "order" ? q.w : q.t === "match" ? q.p.map(String) : [])].sort()]);
+const same = (a: Question, b: Question) => contentOf(a) === contentOf(b);
+
+/** A logic lesson is one kind of puzzle on purpose, so its puzzles are always alike; this many different ones stay */
+const PUZZLES = 6;
+
+/** The questions of one Məşq: the warm-up, then only those of the second set that ask something new */
+export function questionsFor(lessonId: string, seed: number): Question[] {
+  const r = rng(seed), b = builders(r), { practice, quiz } = QUESTIONS[lessonId];
+  const warmUp = practice(b, r), rest = quiz(b, r);
+  const fresh = rest.filter((q) => !warmUp.some((x) => alike(x, q)));
+  if (!lessonId.startsWith("men-")) return [...warmUp, ...fresh];
+  for (let i = rest.length - 1; i >= 0 && warmUp.length + fresh.length < PUZZLES; i--) {
+    let q = rest[i];
+    if (fresh.includes(q)) continue;
+    for (let k = 0; k < 60 && [...warmUp, ...fresh].some((x) => same(x, q)); k++) q = quiz(b, r)[i];
+    fresh.push(q);
+  }
+  return [...warmUp, ...fresh];
 }
