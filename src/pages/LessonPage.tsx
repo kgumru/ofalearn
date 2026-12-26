@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { useState } from "react";
 import { useParams } from "react-router";
 import { MyOfi } from "@/components/brand/MyOfi";
+import { AskAnswer } from "@/components/lesson/AskAnswer";
 import { LessonTabs } from "@/components/lesson/LessonTabs";
 import { Listen, Metallophone } from "@/components/lesson/Sound";
 import { CarpetBoard, PaintMixer, SnowCutter } from "@/components/lesson/Studio";
@@ -49,6 +50,7 @@ function Reader({ subject, lesson }: { subject: Subject; lesson: Lesson }) {
         <Card className="grid gap-5 sm:p-9">
           <h2 className="section-title">{card.title}</h2>
           {card.visual && <p className="rounded-3xl bg-panel px-4 py-7 text-center font-display text-[clamp(1.5rem,1.1rem+2vw,2.4rem)] font-medium leading-snug text-royal"><span className={card.big ? "text-[2.2em]" : ""}><Pictures text={card.visual} /></span></p>}
+          {card.pairs && <AskAnswer pairs={card.pairs} />}
           <p className="text-xl leading-relaxed">{card.text}</p>
           {card.tool === "mix" && <PaintMixer />}
           {card.tool === "carpet" && <CarpetBoard />}

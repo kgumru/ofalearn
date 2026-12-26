@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router";
 import { MyOfi } from "@/components/brand/MyOfi";
+import { AskAnswer } from "@/components/lesson/AskAnswer";
 import { LessonTabs } from "@/components/lesson/LessonTabs";
 import { QuestionView } from "@/components/lesson/QuestionView";
 import { Listen } from "@/components/lesson/Sound";
@@ -39,6 +40,7 @@ const Hint = ({ card }: { card: LessonCard }) => (
   <div className="grid gap-1.5 rounded-3xl border-2 border-sunny bg-white p-4">
     <p className="flex items-center gap-2 font-extrabold text-royal"><Icon name="book" size={20} />İpucu: {card.title}</p>
     {card.visual && <p className="font-display text-xl font-medium text-royal"><Pictures text={card.visual} /></p>}
+    {card.pairs && <AskAnswer pairs={card.pairs} />}
     <p>{card.text}</p>
   </div>
 );

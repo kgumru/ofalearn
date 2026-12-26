@@ -5,6 +5,8 @@ export type LessonCard = {
   text: string;
   /** Large example shown under the title */
   visual?: string;
+  /** Questions in columns, each with its answer under it; used in place of the visual */
+  pairs?: [question: string, answer: string][];
   /** Shows the visual as a large picture */
   big?: boolean;
   /** English text the browser can read aloud */
