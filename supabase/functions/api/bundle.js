@@ -7094,7 +7094,7 @@ var LANGUAGE_QUESTIONS = {
 			match(b, r, "Qafiyələnən sözləri birləşdir.", "dağda=bağda, səhər=şəhər, quşlar=daşlar, çiçək=göyçək, gəldi=bildi", 4, "Bu sözlərin sonu oxşar səslənir."),
 			b.c("\"Baharda\" sözünə hansı söz qafiyədir?", "bazarda", ["çiçək", "meyvə"], "Baharda – bazarda: sonluqları oxşar səslənir.", { v: "🌸" }),
 			b.n("\"Bənövşə\" sözündə neçə heca var?", 3, "Bə-növ-şə.", { v: "👏" }),
-			b.m("Söz nə deməkdir?", [
+			b.m("Uyğunlaşdır.", [
 				["qafiyə", "oxşar sonluq"],
 				["ritm", "bərabər hecalar"],
 				["misra", "şeirin sətri"]

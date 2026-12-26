@@ -276,7 +276,7 @@ export const LANGUAGE_QUESTIONS: Record<string, Set2> = {
     ],
   },
   "az-3-qafiye": {
-    practice: (b, r) => [match(b, r, "Qafiyələnən sözləri birləşdir.", "dağda=bağda, səhər=şəhər, quşlar=daşlar, çiçək=göyçək, gəldi=bildi", 4, "Bu sözlərin sonu oxşar səslənir."), b.c("\"Baharda\" sözünə hansı söz qafiyədir?", "bazarda", ["çiçək", "meyvə"], "Baharda – bazarda: sonluqları oxşar səslənir.", { v: "🌸" }), b.n("\"Bənövşə\" sözündə neçə heca var?", 3, "Bə-növ-şə.", { v: "👏" }), b.m("Söz nə deməkdir?", [["qafiyə", "oxşar sonluq"], ["ritm", "bərabər hecalar"], ["misra", "şeirin sətri"]], "Bunlar şeiri nağıldan fərqləndirir.")],
+    practice: (b, r) => [match(b, r, "Qafiyələnən sözləri birləşdir.", "dağda=bağda, səhər=şəhər, quşlar=daşlar, çiçək=göyçək, gəldi=bildi", 4, "Bu sözlərin sonu oxşar səslənir."), b.c("\"Baharda\" sözünə hansı söz qafiyədir?", "bazarda", ["çiçək", "meyvə"], "Baharda – bazarda: sonluqları oxşar səslənir.", { v: "🌸" }), b.n("\"Bənövşə\" sözündə neçə heca var?", 3, "Bə-növ-şə.", { v: "👏" }), b.m("Uyğunlaşdır.", [["qafiyə", "oxşar sonluq"], ["ritm", "bərabər hecalar"], ["misra", "şeirin sətri"]], "Bunlar şeiri nağıldan fərqləndirir.")],
     quiz: ({ c, n }) => [
       c("Şeirdə misraların sonunun oxşar səslənməsi necə adlanır?", "Qafiyə", ["Haşiyə", "Fakt"], "Məsələn: dağda – bağda."),
       c("Hansı sözlər qafiyələnir?", "dəniz – təmiz", ["dəniz – gəmi", "dəniz – su"], "Hər ikisi oxşar bitir.", { v: "🌊" }),
