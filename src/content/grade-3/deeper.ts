@@ -221,7 +221,7 @@ export const DEEPER: Record<string, LessonCard[]> = {
     card("Gizli əvəzliyi tap", "Sabah gələcəyik. → biz\nNə edirsən? → sən", "Əvəzlik yazılmayıb, amma feilin sonu onu göstərir: -ik biz, -sən isə sən deməkdir."),
   ],
   "az-3-zaman": [
-    card("Bir feil, üç zaman", "oxudu · oxuyur · oxuyacaq", "Oxudu: artıq bitib. Oxuyur: indi oxuyur. Oxuyacaq: hələ başlamayıb. Feilin məsdər forması eynidir: oxumaq."),
+    card("Bir feil, üç zaman", "oxudu · oxuyur · oxuyacaq", "Oxudu: artıq bitib. Oxuyur: indi oxuyur. Oxuyacaq: hələ başlamayıb. Feilin məsdər forması: Oxumaq (nə etmək?)"),
     card("Birlikdə tapaq", "Uşaqlar qar adamı düzəltdi. ⛄", "Feili tap: düzəltdi. Sual ver: nə etdi? Hərəkət baş verib, deməli keçmiş zamandır."),
   ],
   "az-3-sexszaman": [
