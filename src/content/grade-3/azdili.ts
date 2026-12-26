@@ -187,7 +187,7 @@ export const LANGUAGE: Record<string, Lesson[]> = {
       card("Cəm", "biz yazırıq · siz yazırsınız · onlar yazırlar", "Feilin sonuna baxıb əvəzliyi demədən də kimin yazdığını bilirik."),
       card("Uyğun olsun", "Biz gedirik. ✅ Biz gedirsən. ❌", "Əvəzlik və feilin sonu bir-birinə uyğun olmalıdır.")),
     lesson("zaman", "Feilin zamanları", "Dünən, indi, sabah",
-      card("Keçmiş zaman", "nə etdi? – yazdı, yazmışdır", "Hərəkət artıq baş verib."),
+      card("Keçmiş zaman", "nə etdi? nə etmişdir? nə edib? – yazdı, yazmışdır, yazıb", "Hərəkət artıq baş verib."),
       card("İndiki zaman", "nə edir? – yazır", "Hərəkət indi baş verir."),
       card("Gələcək zaman", "nə edəcək? – yazacaq, yazar", "Hərəkət hələ baş verməyib, sonra olacaq."),
       card("Kömək edən sözlər", "dünən → indi → sabah", "Cümlədə belə söz varsa, zamanı tez tapırsan.")),
