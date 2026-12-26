@@ -211,9 +211,9 @@ var LANGUAGE = {
 		}, {
 			title: "Kömək edən sözlər",
 			pairs: [
-				["dünən", "keçmiş"],
-				["indi", "indiki"],
-				["sabah", "gələcək"]
+				["dünən", "(keçmiş)"],
+				["indi", "(indiki)"],
+				["sabah", "(gələcək)"]
 			],
 			arrows: true,
 			text: "Cümlədə belə söz varsa, zamanı tez tapırsan."
