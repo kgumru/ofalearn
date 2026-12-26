@@ -189,7 +189,7 @@ export const LANGUAGE: Record<string, Lesson[]> = {
     lesson("zaman", "Feilin zamanları", "Dünən, indi, sabah",
       { title: "Keçmiş zaman", pairs: [["nə etdi?", "yazdı"], ["nə etmişdir?", "yazmışdır"], ["nə edib?", "yazıb"]], text: "Hərəkət artıq baş verib." },
       card("İndiki zaman", "nə edir? – yazır", "Hərəkət indi baş verir."),
-      card("Gələcək zaman", "nə edəcək? – yazacaq, yazar", "Hərəkət hələ baş verməyib, sonra olacaq."),
+      { title: "Gələcək zaman", pairs: [["nə edəcək?", "yazacaq"], ["nə edər?", "yazar"]], text: "Hərəkət hələ baş verməyib, sonra olacaq." },
       card("Kömək edən sözlər", "dünən → indi → sabah", "Cümlədə belə söz varsa, zamanı tez tapırsan.")),
     lesson("sexszaman", "Feilin şəxsə və zamana görə dəyişməsi", "Kök + zaman + şəxs",
       card("Üç hissə", "çalış + ır + sınız", "Feilin kökünə əvvəlcə zaman, sonra şəxs şəkilçisi qoşulur."),

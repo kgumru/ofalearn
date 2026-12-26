@@ -204,7 +204,11 @@ var LANGUAGE = {
 				["nə edib?", "yazıb"]
 			],
 			text: "Hərəkət artıq baş verib."
-		}, card("İndiki zaman", "nə edir? – yazır", "Hərəkət indi baş verir."), card("Gələcək zaman", "nə edəcək? – yazacaq, yazar", "Hərəkət hələ baş verməyib, sonra olacaq."), card("Kömək edən sözlər", "dünən → indi → sabah", "Cümlədə belə söz varsa, zamanı tez tapırsan.")),
+		}, card("İndiki zaman", "nə edir? – yazır", "Hərəkət indi baş verir."), {
+			title: "Gələcək zaman",
+			pairs: [["nə edəcək?", "yazacaq"], ["nə edər?", "yazar"]],
+			text: "Hərəkət hələ baş verməyib, sonra olacaq."
+		}, card("Kömək edən sözlər", "dünən → indi → sabah", "Cümlədə belə söz varsa, zamanı tez tapırsan.")),
 		lesson$7("sexszaman", "Feilin şəxsə və zamana görə dəyişməsi", "Kök + zaman + şəxs", card("Üç hissə", "çalış + ır + sınız", "Feilin kökünə əvvəlcə zaman, sonra şəxs şəkilçisi qoşulur."), card("Oxuyaq", "yaz-dı-m: keçmiş zaman, mən\nyaz-acaq-san: gələcək zaman, sən", "Hər hissə bir məlumat verir."), card("Üçüncü şəxsin təki", "o çalışır · o çalışdı", "O əvəzliyi ilə işlənən feildə şəxs şəkilçisi olmur."))
 	],
 	"Hikmət xəzinəsi": [
