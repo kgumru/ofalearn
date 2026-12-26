@@ -119,9 +119,9 @@ export const MATHS: Record<string, Lesson[]> = {
       card("Robot maşını", "a → 5 · a\n3 → 15, 7 → 35", "Robota hansı ədədi versən, o, 5-ə vurub qaytarır. Dəyişən dəyişəndə cavab da dəyişir.")),
     lesson("tenlik", "Tənlik", "Tərəzini bərabərləşdir",
       card("Tənlik nədir?", "{terezi_x_3_e_10}", "Bilmədiyimiz ədədi x (iks) ilə işarə edirik. Məsələn: x + 3 = 10. Burada x məchul, yəni bilinməyən ədəd, yazılan bərabərlik isə tənlikdir."),
-      card("Hər iki tərəfdən çıx", "{terezi_x_e_7}", "Tərəzinin hər iki gözündən 3 götürsək, tarazlıq pozulmur. Qaldı x = 7."),
+      card("Hər iki tərəfdən çıx", "x + 3 = 5\n{tenlik_1}\nx + 3 − 3 = 5 − 3\n{tenlik_2}\nx = 2\n{tenlik_3}", "Tənlikdə bərabərliyin hər iki tərəfinə eyni ədədi əlavə etmək və ya çıxmaq olar. Bu zaman bərabərlik pozulmur və cavab dəyişmir. Məsələn, x + 3 = 5 tənliyində məchulun üzərinə əlavə olunan ədədi bərabərliyin hər iki tərəfindən çıxmaqla məchulu tapmaq olar."),
       card("Üç qayda", "x + 4 = 6, x = 6 − 4\nx − 5 = 2, x = 2 + 5\n10 − x = 3, x = 10 − 3", "Toplananı tapmaq üçün çıx, azalanı tapmaq üçün topla, çıxılanı tapmaq üçün azalandan fərqi çıx."),
-      card("Yoxla", "7 + 3 = 10", "Tapdığın ədədi x-in yerinə qoy. Bərabərlik doğrudursa, tənliyi həll etdin!")),
+      card("Yoxla", "x + 3 = 5, x = 2\n2 + 3 = 5", "Tapdığın ədədi x-in yerinə qoy. Bərabərlik doğrudursa, tənliyi həll etdin!")),
   ],
   "Həndəsi fiqurlar": [
     lesson("xetler", "Kəsişən və paralel düz xətlər", "Yollar görüşürmü?",

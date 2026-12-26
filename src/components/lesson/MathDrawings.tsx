@@ -111,6 +111,17 @@ const bag = (n: number[]): Art => { const all = n.flatMap((k, i) => range(k).map
 /** Balance with boxes on both sides */
 const scales = (left: string[], right: string[]): Art => { const box = (list: string[], cx: number) => list.map((t, i) => <g key={i}><rect x={cx - list.length * 14 + i * 28 + 1} y="22" width="26" height="24" rx="4" fill={/^\d/.test(t) ? "#bfdbfe" : "#fdba74"} stroke={INK} strokeWidth="2" /><T x={cx - list.length * 14 + i * 28 + 14} y={39} s={13}>{t}</T></g>); return { label: `tərəzi: ${left.join(" və ")} bərabərdir ${right.join(" və ")}`, w: 180, h: 92, em: 8, art: <>{box(left, 45)}{box(right, 135)}<path d="M8 48h74M98 48h74M45 48v14h90V48M90 62v22M70 86h40" {...line} /></> }; };
 
+/** x + 3 = 5 on a balance. Step 1: the task, step 2: three cubes leave both sides, step 3: x and two cubes are left */
+function balance(step: number): Art {
+  const cube = (x: number, i: number, out: boolean) => { const y = 38 - i * 9; return <g key={`${x}-${i}`} opacity={out ? 0.75 : 1}><rect x={x} y={y} width="9" height="9" rx="1.5" fill={out ? "#fecaca" : "#93c5fd"} stroke={out ? "#dc2626" : "#1d4ed8"} strokeWidth="1.5" strokeDasharray={out ? "2.5 1.5" : undefined} />{out && <path d={`M${x + 1.5} ${y + 1.5}l6 6m0-6-6 6`} stroke="#dc2626" strokeWidth="1.5" />}</g>; };
+  const three = (x: number) => step < 3 && range(3).map((i) => cube(x, i, step === 2));
+  return { label: ["tərəzi: x və 3 kub 5 kuba bərabərdir", "tərəzinin hər iki gözündən 3 kub götürülür", "tərəzi: x 2 kuba bərabərdir"][step - 1], w: 140, h: 82, em: 4.4, art: <>
+    <path d="M19 47q-6-14 5-20l-3-6h16l-3 6q11 6 5 20Z" fill="#fdba74" stroke={INK} strokeWidth="2" strokeLinejoin="round" /><T x={29} y={42} s={14}>x</T>
+    {three(44)}{three(89)}{range(2).map((i) => cube(step < 3 ? 103 : 99, i, false))}
+    <path d="M10 48h50M80 48h50M35 48v7h70v-7M70 55v13M54 70h32" {...line} strokeWidth={2.5} />
+  </> };
+}
+
 const shape = (label: string, d: string, extra?: ReactNode): Art => ({ label, w: 100, h: 80, em: 3.6, art: <><path d={d} fill={PALE} stroke={ROYAL} strokeWidth="3" strokeLinejoin="round" />{extra}</> });
 const solid = (label: string, art: ReactNode): Art => ({ label, w: 100, h: 100, em: 3.8, art: <g stroke={INK} strokeWidth="2.500" strokeLinejoin="round" fill="#a7f3d0">{art}</g> });
 const hidden = (d: string) => <path d={d} fill="none" strokeDasharray="4 4" strokeWidth="1.800" />;
@@ -175,6 +186,7 @@ export function mathArt(name: string): Art | undefined {
     case "olcu": return rect(v[0], v[1], p[2] ?? "sm");
     case "dama": return squares(v[0], v[1], v[2]);
     case "torba": return bag(v);
+    case "tenlik": return balance(v[0]);
     // terezi_x_3_e_10: x and 3 on the left, 10 on the right
     case "terezi": { const e = p.indexOf("e"); return scales(p.slice(0, e), p.slice(e + 1)); }
     default: return undefined;
