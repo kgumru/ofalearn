@@ -16,7 +16,7 @@ export function ClassroomPage() {
     <div className="grid gap-6">
       <section className="grid overflow-hidden rounded-card bg-panel sm:grid-cols-[1.6fr_1fr]">
         <div className="grid content-center gap-3 p-6 sm:p-8">
-          <h1 className="page-title">Mənim sinfim</h1>
+          <h1 className="page-title">Dərslərim</h1>
           <p className="text-lg text-soft">Bir fənn seç və yola çıx!</p>
           <ul className="flex flex-wrap items-center gap-2" aria-label="Siniflər">
             <li className="rounded-full bg-royal px-4 py-1.5 font-extrabold text-white">3-cü sinif</li>
