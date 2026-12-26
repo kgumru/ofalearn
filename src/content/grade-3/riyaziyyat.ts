@@ -118,7 +118,7 @@ export const MATHS: Record<string, Lesson[]> = {
       card("Yerinə qoy", "a = 4 olsa,\n5 + a = 5 + 4 = 9", "Dəyişənin qiymətini hərfin yerinə yaz və hesabla."),
       card("Robot maşını", "a → 5 · a\n3 → 15, 7 → 35", "Robota hansı ədədi versən, o, 5-ə vurub qaytarır. Dəyişən dəyişəndə cavab da dəyişir.")),
     lesson("tenlik", "Tənlik", "Tərəzini bərabərləşdir",
-      card("Tənlik nədir?", "{terezi_x_3_e_10}", "Bilmədiyimiz ədədi x (iks) ilə işarə edirik. x + 3 = 10. İçində məchul olan belə bərabərliyə tənlik deyilir."),
+      card("Tənlik nədir?", "{terezi_x_3_e_10}", "Bilmədiyimiz ədədi x (iks) ilə işarə edirik. Məsələn: x + 3 = 10. Burada x məchul, yəni bilinməyən ədəd, yazılan bərabərlik isə tənlikdir."),
       card("Hər iki tərəfdən çıx", "{terezi_x_e_7}", "Tərəzinin hər iki gözündən 3 götürsək, tarazlıq pozulmur. Qaldı x = 7."),
       card("Üç qayda", "x + 4 = 6, x = 6 − 4\nx − 5 = 2, x = 2 + 5\n10 − x = 3, x = 10 − 3", "Toplananı tapmaq üçün çıx, azalanı tapmaq üçün topla, çıxılanı tapmaq üçün azalandan fərqi çıx."),
       card("Yoxla", "7 + 3 = 10", "Tapdığın ədədi x-in yerinə qoy. Bərabərlik doğrudursa, tənliyi həll etdin!")),
